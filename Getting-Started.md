@@ -13,7 +13,7 @@ A pre-setup Intellij project is provided which contains tasks to run and test th
 
 3. Open the **source** directory in IntelliJ as an existing project. Say yes to importing Gradle settings.
 
-4. Under project settings (File > Project Structure > Project), select version 17 as the project SDK and language level.
+4. Under project settings (File > Project Structure > Project), select version 21 as the project SDK and language level.
 <img src="https://github.com/UQdeco2800/game-engine/blob/main/assets/wiki/intellij_version.png" width="850"/>
 
 5. Run or edit the game using the provided build tasks.
