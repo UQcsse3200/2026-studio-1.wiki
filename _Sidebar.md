@@ -1,6 +1,9 @@
 # Table of Contents
 [Home](./)
 
+## Game Development
+[Enemies](Enemies)
+
 ## Game Engine
 [Getting Started](Getting-Started)
 
