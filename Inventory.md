@@ -1,22 +1,22 @@
-## Overview
+# Overview
 The Inventory system stores, manages, and lets players interact with items in the game through a visual UI grid.
 
-## Core Workflow
+# Core Workflow
 * **Storage & Management:** Stores items in an indexed collection for fast slot access. Automatically manages quantities, merges duplicate items into stacks up to a limit, and handles full-capacity checks.
 * **World Interaction:** Allows the player to pick up items found in the world into the inventory, and drop stored items back onto the map.
 * **UI Display:** Shows stored items and their quantities on an interactive grid, allowing the player to select slots and trigger actions.
 * **Item Actions & Effects:** Triggers specific effects when an item is consumed or activated (e.g., restoring player health).
 
-## Team Dependencies
+# Team Dependencies
 * **Loot Generation:** Provides base item data (mock items used during initial development).
 * **Health / Combat:** Receives usage events from consumable items for testing effects.
 
-## Behind The Scenes:
+# Behind The Scenes:
 
-### Storage & Management:
+## Storage & Management:
 The `Inventory` class manages the items currently stored by the player. It extends `Entities` and maintains a collection representing the available inventory slots.
 
-#### Inventory Storage
+### Inventory Storage
 
 Inventory slots are represented using a Java `Map`, where:
 
@@ -32,7 +32,7 @@ The `Inventory` class also maintains two variables for tracking inventory capaci
 
 These values allow the inventory to determine whether it has available space before adding an item and whether it currently contains any items before performing removal operations.
 
-#### Adding Items
+### Adding Items
 
 The `Inventory` class provides an `add` method for placing an item into the inventory.
 
@@ -50,7 +50,7 @@ When adding an item, the system will:
 
 Items that cannot be stacked, such as weapons, occupy their own slot.
 
-#### Getting / Selecting Items
+### Getting / Selecting Items
 
 The `Inventory` class provides a `get` method for retrieving an item from a particular slot.
 
@@ -63,7 +63,7 @@ Slot selection input is handled by the player input system. Once a slot number i
 
 The `Inventory` class is responsible for retrieving the item, while keyboard input and the item's actual behaviour are handled by their respective systems.
 
-#### Removing Items
+### Removing Items
 
 The `Inventory` class provides a `remove` method for removing an item from a particular inventory slot.
 
