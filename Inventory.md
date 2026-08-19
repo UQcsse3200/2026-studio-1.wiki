@@ -10,3 +10,6 @@ The Inventory system stores, manages, and lets players interact with items in th
 ## Team Dependencies
 * **Loot Generation:** Provides base item data (mock items used during initial development).
 * **Health / Combat:** Receives usage events from consumable items for testing effects.
+
+## Behind The Scenes:
+### Storage & Management:
