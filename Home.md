@@ -6,6 +6,8 @@ You can use the navigation bar on the right to find the page you're looking for.
 ## Game Development Links:
 * [Enemies](Enemies)
 
+* [PlatformerComponent](PlatformerComponent)
+
 ## Game Engine Links:
 * Entities and Components
   * [Entity Component System (ECS)](Entity-Component-System-(ECS))
