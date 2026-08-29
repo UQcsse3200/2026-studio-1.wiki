@@ -21,14 +21,14 @@ This is changed depending on which direction the player moves with direction bei
 From this when the dash key 'L' is pressed, a horizontal vector is applied in the given direction of the direction the player last moved.
 
 `case Keys.L:
-        if (direction.equals("Left")) {
-          dashDirection.add(Vector2Utils.LEFT); // Adds to the x vector to the left
-        } else {
-          dashDirection.add(Vector2Utils.RIGHT); // Adds to the x vector to the right
-        }
-        triggerDashEvent();
-        dashed = true;
-        return true;`
+    if (direction.equals("Left")) {
+    dashDirection.add(Vector2Utils.LEFT); // Adds to the x vector to the left
+    } else {
+    dashDirection.add(Vector2Utils.RIGHT); // Adds to the x vector to the right
+    }
+    triggerDashEvent();
+    dashed = true;
+    return true;`
 
 The triggerDashEvent() function then sends this direction through the events system: 
 
@@ -40,6 +40,7 @@ The triggerDashEvent() function then sends this direction through the events sys
   }`
 
 This triggers the dash event and passes dashDirection to the listener for this event:
+
 `entity.getEvents().addListener("dash", this::dash);`
 
 # Applying the Dash
