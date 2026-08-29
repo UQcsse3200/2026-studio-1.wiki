@@ -1,7 +1,7 @@
 # Purpose
 This feature allows the Player to dash in the direction they are facing.
 
-#How it works
+# How it works
 
 The dash is given an initial direction of "Right"
 `private String direction = "Right";`
@@ -42,7 +42,7 @@ The triggerDashEvent() function then sends this direction through the events sys
 This triggers the dash event and passes dashDirection to the listener for this event:
 `entity.getEvents().addListener("dash", this::dash);`
 
-#Applying the Dash
+# Applying the Dash
 The dash creates an impulse vector by scaling the dash direction by dashspeed then the linear impulse vector is applied to the player's body. 
 
 `void dash(Vector2 direction) {
