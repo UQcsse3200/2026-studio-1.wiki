@@ -45,3 +45,35 @@ For example:
 ```java
 WeaponItem sword =
     new WeaponItem("Basic Sword", WeaponType.SWORD, 10, 1, 1);
+```
+
+
+
+# Loot Generation and Inventory Connection
+
+The loot generation system was connected to the inventory so that the items created in the game can actually be collected and stored by the player.
+
+When a loot item is created, it is attached to the loot entity using `LootPickupComponent`. When the player touches the loot, the item is passed to the player's `InventoryComponent`.
+
+This works for the different item types used in the game:
+
+- Weapons such as swords and bows are added to the inventory.
+- Consumables such as potions are added to the inventory with their quantity.
+- Currency such as gold coins is added to the player's stored gold.
+
+The basic flow is:
+
+```text
+Loot is generated
+      ↓
+LootFactory creates the loot entity
+      ↓
+LootPickupComponent handles the pickup
+      ↓
+Player touches the loot
+      ↓
+InventoryComponent receives the item
+      ↓
+Item is stored in the inventory
+```
+
