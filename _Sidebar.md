@@ -4,9 +4,11 @@
 ## Game Development
 [Enemies](Enemies)
 
-[Status Effects](Status-Effects)
-
-[Melee Attacks](Melee-Attack)
+<details>
+<summary> Types of attacks </summary>
+  * [Status Effects](Status-Effects)
+  * [Melee Attacks](Melee-Attack)
+</details>
 
 [PlatformerComponent](PlatformerComponent)
 
