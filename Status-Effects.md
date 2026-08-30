@@ -9,9 +9,9 @@ Health effects are used to make a numerical change to the entity's current healt
 
 ## Usages
 This can be used for:
-- Regeneration potions (`time > 0`, positive `healthChange`)
-- Instant health potions or food (`time = 0`, positive `healthChange`)
-- Poison potions or attacks (`time > 0`, negative `healthChange`)
+- Regeneration potions (`time > 0`, `healthChange > 0`)
+- Instant health potions or food (`time = 0`, `healthChange > 0`)
+- Poison potions or attacks (`time > 0`, `healthChange < 0`)
 
 ## Example
 ```java
