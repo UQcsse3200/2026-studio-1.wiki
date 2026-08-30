@@ -14,9 +14,9 @@ The Inventory system stores, manages, and lets players interact with items in th
 # Behind The Scenes:
 
 ## Storage & Management:
-The `Inventory` class manages the items currently stored by the player. It extends `Entities` and maintains a collection representing the available inventory slots.
+The `Inventory` class manages the items currently stored by the player. It extends `Component` and maintains a collection representing the available inventory slots.
 
-<img width="598" height="448" alt="image" src="https://github.com/user-attachments/assets/c26c0859-468c-4eae-990b-840c805b362c" />
+
 
 ### Inventory Storage
 
