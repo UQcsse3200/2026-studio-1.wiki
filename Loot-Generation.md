@@ -49,6 +49,101 @@ WeaponItem sword =
 
 
 
+# Consumable Items
+
+## Overview
+
+Consumable items are items the player can use for an immediate effect. There are three of them:
+
+| Consumable | Sprite | Effect |
+|---|---|---|
+| Health Potion | `Health.png` | Restores health, up to the player's maximum |
+| Damage Potion | `Poison.png` | Multiplies attack damage for a set time, then reverts |
+| Speed Potion | `Strength.png` | Multiplies movement speed for a set time, then reverts |
+
+## ConsumableItem
+
+`ConsumableItem` extends `Item`, in the same way `WeaponItem` does, and adds two properties:
+
+- `consumableType` - which consumable it is
+- `effect` - what happens when it is used
+
+All consumables have the item type `ItemType.CONSUMABLE`. Each one also carries its own sprite, so
+nothing else has to look up a texture:
+
+```java
+ConsumableType.HEALTH_POTION.getTexturePath();  // "images/Health.png"
+```
+
+Rather than one class deciding every behaviour with a switch, each item holds an effect object.
+`HealEffect` restores health and `BuffEffect` starts a timed stat change. Adding a new consumable
+later means writing a new effect class, not editing an existing one.
+
+## Using a consumable
+
+`ConsumableUseComponent` is added to the player and listens for a `useItem` event carrying an
+inventory slot number:
+
+```java
+entity.getEvents().trigger("useItem", slot);
+```
+
+An effect reports whether it actually did anything, and the item is only removed if it did. So a
+health potion used at full health has no effect and stays in the inventory.
+
+```text
+"useItem" is triggered with a slot
+      ↓
+ConsumableUseComponent reads that slot from the inventory
+      ↓
+The item's effect is applied
+      ↓
+Did the effect do anything?
+      ↓  yes                    ↓  no
+One is removed from the stack   The item is left alone
+```
+
+## Buffs
+
+`PlayerBuffComponent` applies temporary stat changes and reverts them on its own. It uses the
+`GameTime` service, the same way `WaitTask` does, so there is no separate timer in the codebase.
+
+It remembers the player's normal stats when it is created, then sets each buffed stat to its normal
+value multiplied by every active buff. Starting a buff and ending one both use that same rule, so
+overlapping buffs work and nothing drifts.
+
+Buff state can be read from outside, so a buff timer UI can be added later:
+
+- `buffApplied` and `buffExpired` events, each carrying the `ActiveBuff`
+- `getActiveBuffs()` for the current list
+- `ActiveBuff.getRemainingSeconds(currentTime)` for a countdown
+
+## Item values and tiers
+
+Heal amount, buff strength and duration are stored in `configs/consumables.json` and loaded into
+`ConsumableConfig` / `ConsumableConfigs`, following the same pattern as `NPCConfigs`. Values are not
+hardcoded.
+
+`ConsumableGenerator` builds an item at a given loot tier, matching `WeaponGenerator`:
+
+```java
+ConsumableItem potion =
+    new ConsumableGenerator().generateConsumable(ConsumableType.HEALTH_POTION, 2);
+```
+
+Healing multiplies by tier. For buffs, only the part above 1.0 grows, so a configured 1.5x becomes
+2.0x at tier 2. Items above tier 1 get a tier in their name, because the inventory stacks items by
+name and a weak potion should not merge with a strong one.
+
+## Rendering
+
+Consumables are dropped and collected through the existing `LootFactory`, the same as weapons, so
+walking over one adds it to the inventory. They are drawn with `BobbingTextureRenderComponent`,
+which floats the sprite up and down so a dropped item reads as collectable. The float is applied
+when drawing rather than by moving the entity, so the pickup area stays where the item was placed.
+
+
+
 # Loot Generation and Inventory Connection
 
 The loot generation system was connected to the inventory so that the items created in the game can actually be collected and stored by the player.
