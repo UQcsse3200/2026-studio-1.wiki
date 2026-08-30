@@ -2,7 +2,7 @@
 
 # Overview
 
-Enemies (and potentially the player) can perform melee attacks against nearby entities. A melee attack checks the distance between the attacker and a target, applies damage via the target's `CombatStatsComponent` if the target is in range and the attack is off cooldown, and can optionally apply knockback. This mirrors the pattern used by [[Status Effects](https://github.com/UQcsse3200/2026-studio-1/wiki/Status-Effects)](https://github.com/UQcsse3200/2026-studio-1/wiki/Status-Effects), where a single configurable component drives a family of related behaviours (e.g. the skeleton warrior's basic melee attack), and other components can react to the outcome via the event system rather than being coupled directly into the attack logic.
+Enemies (and potentially the player) can perform melee attacks against nearby entities. A melee attack checks the distance between the attacker and a target, applies damage via the target's `CombatStatsComponent` if the target is in range and the attack is off cooldown, and can optionally apply knockback. This mirrors the pattern used by [Status Effects](https://github.com/UQcsse3200/2026-studio-1/wiki/Status-Effects), where a single configurable component drives a family of related behaviours (e.g. the skeleton warrior's basic melee attack), and other components can react to the outcome via the event system rather than being coupled directly into the attack logic.
 
 # Melee Attack Component
 
@@ -54,7 +54,7 @@ Triggered on the attacking entity (typically by an AI task, e.g. a melee attack 
 
 ## `meleeAttackHit`
 
-Fired by `MeleeAttackComponent` after a successful attack (target was in range, attack was off cooldown, and damage was applied). This allows other components to react to a successful melee hit without being coupled into `MeleeAttackComponent` itself — for example, a `PoisonOnHitComponent` or `StoneOnHitComponent` attached to the same entity could subscribe to `meleeAttackHit` to apply an additional [[status effect](https://github.com/UQcsse3200/2026-studio-1/wiki/Status-Effects)](https://github.com/UQcsse3200/2026-studio-1/wiki/Status-Effects) to the target on top of the base melee damage.
+Fired by `MeleeAttackComponent` after a successful attack (target was in range, attack was off cooldown, and damage was applied). This allows other components to react to a successful melee hit without being coupled into `MeleeAttackComponent` itself — for example, a `PoisonOnHitComponent` or `StoneOnHitComponent` attached to the same entity could subscribe to `meleeAttackHit` to apply an additional [status effect](https://github.com/UQcsse3200/2026-studio-1/wiki/Status-Effects) to the target on top of the base melee damage.
 
 # Configuration
 
