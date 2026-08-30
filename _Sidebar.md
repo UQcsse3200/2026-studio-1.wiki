@@ -4,6 +4,8 @@
 ## Game Development
 [Enemies](Enemies)
 
+[Status Effects](Status Effects)
+
 [PlatformerComponent](PlatformerComponent)
 
 [Loot Generation](Loot-Generation)
