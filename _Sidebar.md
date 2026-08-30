@@ -5,7 +5,9 @@
 [Enemies](Enemies)
 
 [Status Effects](Status-Effects)
+
 [Melee Attacks](Melee-Attack)
+
 [PlatformerComponent](PlatformerComponent)
 
 [Loot Generation](Loot-Generation)
