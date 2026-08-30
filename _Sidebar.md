@@ -4,7 +4,7 @@
 ## Game Development
 [Enemies](Enemies)
 
-[Status Effects](Status Effects)
+[Status Effects](Status-Effects)
 
 [PlatformerComponent](PlatformerComponent)
 
