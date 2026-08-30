@@ -29,6 +29,7 @@ Speed effects apply a multiplier to the entity's current speed for the given amo
 This can be used for:
 - Slowing attacks (`0 < speedMultiplier < 1`)
 - Freezing attacks (`speedMultiplier = 0`)
+- Speed potions (`speedMultiplier > 1`)
 
 ## Example
 ```java
