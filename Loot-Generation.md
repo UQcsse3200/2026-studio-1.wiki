@@ -78,7 +78,8 @@ Item is stored in the inventory
 ```
 
 
-#Currency Items
+# Currency Items
+
 ## Overview
 
 The Currency Item introduces gold as an in-game currency and adds a visible Gold Coin entity to the game world. Gold is managed through `InventoryComponent`, while the coin itself is created using `GoldCoinFactory`.
