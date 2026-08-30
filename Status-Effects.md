@@ -7,7 +7,7 @@ public HealthEffectComponent(int time, int healthChange) {}
 ```
 Health effects are used to make a numerical change to the entity's current health. This can be done over time by providing an integer to the time argument. This will be the number of updates the effect will take to apply the full amount of health change specified in the healthChange argument. Providing a positive `healthChange` value will increase the entity's health, while a negative value will decrease its health. Giving a `time` of 0 will apply the `healthChange` value instantly.
 
-## For example,
+## Example
 ```java
 new HealthEffectComponent(5, 50)
 ```
@@ -25,7 +25,7 @@ public SpeedEffectComponent(int time, float speedMultiplier) {}
 ```
 Speed effects apply a multiplier to the entity's current speed for the given amount of `time` (in number of updates). Providing a `speedMultiplier` of `0` will freeze the entity. A `speedMultiplier > 1` will increase the entity's speed (speeding up). A `speedMultiplier < 1` will decrease the entity's speed (slowing down).  Giving a `time` value of 0 will apply the `healthChange` value instantly.
 
-## For example,
+## Example
 ```java
 new SpeedEffectComponent(5, 0.5)
 ```
