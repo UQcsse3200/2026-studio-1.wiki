@@ -58,6 +58,24 @@ Invalid values result in an `IllegalArgumentException`.
 
 
 
+# Currency Items
+
+## Overview
+
+The Currency Item introduces gold as an in-game currency and adds a visible Gold Coin entity to the game world. Gold is managed through `InventoryComponent`, while the coin itself is created using `GoldCoinFactory`.
+
+## Implementation
+
+* **`GoldCoinFactory`** creates the Gold Coin entity and attaches an `AnimationRenderComponent`.
+* The coin uses `gold_coin.atlas` for a spinning animation .
+* **`ForestGameArea`** loads the Gold Coin assets and spawns a coin at the center.
+* **`InventoryComponent`** manages the player's gold balance.
+* **`InventoryComponentTest`** tests the currency management functionality.
+
+## Current Status
+
+The Gold Coin is created and spawned in the game world, and the player's gold balance can be managed through the inventory system. The connection between collecting the physical coin and automatically adding gold to the inventory is being handled by another team.
+
 
 
 # Weapon Items
@@ -183,6 +201,7 @@ when drawing rather than by moving the entity, so the pickup area stays where th
 
 
 
+
 # Loot Generation and Inventory Connection
 
 The loot generation system was connected to the inventory so that the items created in the game can actually be collected and stored by the player.
@@ -212,22 +231,18 @@ Item is stored in the inventory
 ```
 
 
-# Currency Items
 
-## Overview
+# Testing
 
-The Currency Item introduces gold as an in-game currency and adds a visible Gold Coin entity to the game world. Gold is managed through `InventoryComponent`, while the coin itself is created using `GoldCoinFactory`.
+The loot generation and inventory connection was tested by running the game and checking each type of generated loot.
 
-## Implementation
+1. Run the game and enter the Forest area.
+2. Locate the generated coins, weapons and consumable items.
+3. Move the player over each item to pick it up.
+4. Check that the item disappears from the game world after being collected.
+5. Open the player's inventory and check that the collected item has been added.
+6. Repeat this for coins, weapons and consumable items to confirm that all loot types are correctly connected to the Inventory system.
 
-* **`GoldCoinFactory`** creates the Gold Coin entity and attaches an `AnimationRenderComponent`.
-* The coin uses `gold_coin.atlas` for a spinning animation .
-* **`ForestGameArea`** loads the Gold Coin assets and spawns a coin at the center.
-* **`InventoryComponent`** manages the player's gold balance.
-* **`InventoryComponentTest`** tests the currency management functionality.
+## Expected Result
 
-## Current Status
-
-The Gold Coin is created and spawned in the game world, and the player's gold balance can be managed through the inventory system. The connection between collecting the physical coin and automatically adding gold to the inventory is being handled by another team.
-
-
+Coins, weapons and consumable items should all be collectible by the player. After being collected, each item should be stored correctly in the player's inventory.
