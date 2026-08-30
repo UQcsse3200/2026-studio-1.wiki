@@ -6,6 +6,8 @@
 
 [PlatformerComponent](PlatformerComponent)
 
+[Loot Generation](Loot-Generation)
+
 ## Game Engine
 [Getting Started](Getting-Started)
 
