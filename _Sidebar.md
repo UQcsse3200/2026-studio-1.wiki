@@ -6,7 +6,9 @@
 
 <details>
 <summary> Types of attacks </summary>
+
   * [Status Effects](Status-Effects)
+
   * [Melee Attacks](Melee-Attack)
 </details>
 
