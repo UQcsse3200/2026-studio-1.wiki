@@ -70,7 +70,7 @@ Update speed takes walkDirection and uses it as an impulse for the player charac
     dashing = true;
   }
 ```
-When the 'L' key is pressed, the "dashing" listener directs the programme to running the "dash" function.
+When the 'L' key is pressed, the "dashing" listener directs the programme to running the "dash" function, the direction of the dash is determined in the entity's KeyboardPlayerInputComponent through the direction (which keeps track what direction the player is moving) and dashDirection (which is the Vector 2 that's given to the PlayerActions component) variables.
 
 ```
 private void ctrlChanged(boolean pressed) {
