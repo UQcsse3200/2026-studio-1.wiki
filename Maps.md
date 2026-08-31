@@ -1,0 +1,20 @@
+The Map System provides the spatial foundation for levels: a grid of typed tiles loaded from structured JSON files, the collision derived from that tile data, and the shared components other systems use to read map and spawn information.
+
+## Pages
+
+### Tile-Based Level Map
+- **[Tile-Based Level Map](Tile-Based-Level-Map)** | overview: the format, tile types, and layers.
+- **[Tile-Based Level Map: Technical Reference](Tile-Based-Level-Map-Reference)** | classes, API, file format, and diagrams.
+
+### Reusable Map Components
+- **[Reusable Map Components](Reusable-Map-Components)** | shared `TileType`/`CollisionType`, the `MapLoader` interface, and spawn-point data structures.
+
+### Collision Layer
+- **[Collision Layer](Collision-Layer)** | turning tile data into Box2D colliders, and hazard-tile damage.
+
+### Integration
+- **[Maps Migration Guide](Forest-to-Level-Migration)** | what changed when the game moved from `ForestGameArea` to `LevelGameArea`, and how it affects other teams.
+
+## Contributing a page
+
+Adding a map-related page? Create your wiki page, then add a bullet to the matching section above so it's discoverable. Keep page names in `Title-Case-With-Hyphens` so the links resolve.
