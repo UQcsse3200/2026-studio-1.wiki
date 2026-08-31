@@ -113,9 +113,3 @@ click listener already fires (e.g. `resumeClicked`, `restartClicked`,
 `mainMenuClicked` for the pause menu), so keyboard and mouse confirmation
 both funnel into the same downstream logic in `PauseMenuActions` /
 `MainMenuActions`. It has no effect when the volume slider is selected.
-
-## Note
-Keyboard input requires the game window to have focus. If keyboard
-navigation doesn't respond immediately after launching, click into the game
-window first — this is standard OS-level focus behaviour, not specific to
-this feature.
