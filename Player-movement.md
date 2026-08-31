@@ -105,4 +105,4 @@ private void slide(boolean pressed) {
 ```
 When the slide listener is triggered by the player pressing or releasing "SHIFT_LEFT", then the `slide(boolean pressed)` function is triggered which alters the texture of the character and calls `slidingAction(Vector2 direction)` which applies a linearImpulse to the player.
 
-For both crouching and sliding, the textures for them need to be loaded through the `ResourceServices` class into the current game area.
+For both crouching and sliding, the textures for them (CROUCH_TEXTURE and SLIDE_TEXTURE respectively) need to be loaded through the `ResourceServices` class into the current game area.
