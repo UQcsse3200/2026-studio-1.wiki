@@ -20,7 +20,7 @@ It is used for slide feature for player. Pressed is used to make sure the key fo
     body.applyLinearImpulse(impulse, body.getWorldCenter(), true);
   }
 
-Impulse is used to give a player a impulse, it can make player looked faster. 
+Impulse is used to give a player a impulse, it can make player looked faster. Slide should be worked when player walking, so it need not use something to  record the last direction and only make player smaller.
 
 In other way, slide is crouch + dash. It will be looked like slide.
 
