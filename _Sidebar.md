@@ -10,6 +10,12 @@
   * [Status Effects](Status-Effects)
 
   * [Melee Attacks](Melee-Attack)
+<details> 
+<summary>Testing Plans </summary>
+
+  * [Melee Attack Testing Plan](Melee-Attack-Testing-Plan)
+
+</details>
 </details>
 
 [PlatformerComponent](PlatformerComponent)
