@@ -28,7 +28,7 @@ The platform works like the trees and walls already in the game — same physics
 ```
 GridPoint2 minPos = new GridPoint2(0, 4);
 ```
-It is used to stop trees and ghosts from spawning on top of the platform.
+It is used to stop trees and ghosts from spawning below or on top of the platform.
 
 ```
 private static final GridPoint2 PLAYER_SPAWN = new GridPoint2(4, 4);
