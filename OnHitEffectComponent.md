@@ -2,7 +2,7 @@
 
 # Overview
 
-Some enemies should have a chance to apply a bonus effect — poison, stun, or similar — when they successfully land a hit, on top of the base damage already dealt. `OnHitEffectComponent` provides this: it subscribes to one or more configured attack events (e.g. `meleeAttack` and/or a future `rangedAttackHit`), rolls a probability on each hit, and on success applies a health-over-time (or instant) effect to the target. This mirrors the pattern used by [[Status Effects](https://github.com/UQcsse3200/2026-studio-1/wiki/Status-Effects)](https://github.com/UQcsse3200/2026-studio-1/wiki/Status-Effects) and [[Melee Attacks](https://github.com/UQcsse3200/2026-studio-1/wiki/Melee-Attack)](https://github.com/UQcsse3200/2026-studio-1/wiki/Melee-Attack) — a single configurable component reacting to an event, decoupled from the component that fired it.
+Some enemies should have a chance to apply a bonus effect — poison, stun, or similar — when they successfully land a hit, on top of the base damage already dealt. `OnHitEffectComponent` provides this: it subscribes to one or more configured attack events (e.g. `meleeAttack` and/or a future `rangedAttackHit`), rolls a probability on each hit, and on success applies a health-over-time (or instant) effect to the target. This mirrors the pattern used by [Status Effects](https://github.com/UQcsse3200/2026-studio-1/wiki/Status-Effects) and [Melee Attacks](https://github.com/UQcsse3200/2026-studio-1/wiki/Melee-Attack) — a single configurable component reacting to an event, decoupled from the component that fired it.
 
 # On Hit Effect Component
 
@@ -45,7 +45,7 @@ An entity can only carry one component of a given class, so an enemy needing two
 
 ## Configured hit events (`hitEventNames`)
 
-`OnHitEffectComponent` does not fire an event of its own — it only listens. Any event listed in `hitEventNames` (e.g. `meleeAttack`, fired by [[MeleeAttackComponent](https://github.com/UQcsse3200/2026-studio-1/wiki/Melee-Attack)](https://github.com/UQcsse3200/2026-studio-1/wiki/Melee-Attack) after a successful hit) triggers `onAttackHit(Entity target)`.
+`OnHitEffectComponent` does not fire an event of its own — it only listens. Any event listed in `hitEventNames` (e.g. `meleeAttack`, fired by [MeleeAttackComponent](https://github.com/UQcsse3200/2026-studio-1/wiki/Melee-Attack) after a successful hit) triggers `onAttackHit(Entity target)`.
 
 # Configuration
 
