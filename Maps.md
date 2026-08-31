@@ -13,7 +13,7 @@ The Map System provides the spatial foundation for levels: a grid of typed tiles
 - **[Collision Layer](Collision-Layer)** | turning tile data into Box2D colliders, and hazard-tile damage.
 
 ### Integration
-- **[Maps Migration Guide](Forest-to-Level-Migration)** | what changed when the game moved from `ForestGameArea` to `LevelGameArea`, and how it affects other teams.
+- **[Maps Migration Guide](Maps-Migration-Guide)** | what changed when the game moved from `ForestGameArea` to `LevelGameArea`, and how it affects other teams.
 
 ## Contributing a page
 
