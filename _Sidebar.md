@@ -28,7 +28,15 @@
 
 [Player Movement](Player-Movement)
 
-[Maps](Maps)
+<details>
+  <summary>Maps</summary>
+
+  * [Overview](Maps)
+  * [Tile-Based Level Map](Tile-Based-Level-Map)
+  * [Reusable Map Components](Reusable-Map-Components)
+  * [Collision Layer](Collision-Layer)
+  * [Maps Migration Guide](Forest-to-Level-Migration)
+</details>
 
 ## Game Engine
 [Getting Started](Getting-Started)
