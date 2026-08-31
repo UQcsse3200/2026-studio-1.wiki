@@ -16,6 +16,8 @@
 
 [Loot Generation](Loot-Generation)
 
+[Player Movement](Player-Movement)
+
 ## Game Engine
 [Getting Started](Getting-Started)
 
