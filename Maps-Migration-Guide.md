@@ -42,9 +42,9 @@ The death-screen check in `render()` now calls `levelGameArea.isPlayerDead()` (s
 
 ## What `LevelGameArea.create()` does
 
-```
+```mermaid
 flowchart TB
-  A["mapLoader.load(&quot;maps/demo.json&quot;)"] --> B[loadAssets]
+  A["mapLoader.load('maps/demo.json')"] --> B[loadAssets]
   B --> C[spawnTerrain — render tiles]
   C --> D[spawnCollisions — colliders from tile data]
   D --> E[spawnPlayer — at map player spawn]
