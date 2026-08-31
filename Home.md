@@ -16,7 +16,7 @@ You can use the navigation bar on the right to find the page you're looking for.
 
 * [Maps](Maps)
 
-  * [Maps Migration Guide](Forest-to-Level-Migration) (ForestGameArea to LevelGameArea) ⟵ **!! what you are probably looking for !!**
+  * [Maps Migration Guide](Maps-Migration-Guide) (ForestGameArea to LevelGameArea) ⟵ **!! what you are probably looking for !!**
 
   * [Tile-Based Level Map](Tile-Based-Level-Map)
   * [Reusable Map Components](Reusable-Map-Components)
