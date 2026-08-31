@@ -28,6 +28,8 @@
 
 [Player Movement](Player-Movement)
 
+[Maps](Maps)
+
 ## Game Engine
 [Getting Started](Getting-Started)
 
