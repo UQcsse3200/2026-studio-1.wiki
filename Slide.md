@@ -20,4 +20,20 @@ It is used for slide feature for player. Pressed is used to make sure the key fo
     body.applyLinearImpulse(impulse, body.getWorldCenter(), true);
   }
 
-impulse is used to 
+Impulse is used to give a player a impulse, it can make player looked faster. 
+
+In other way, slide is crouch + dash. It will be looked like slide.
+
+```
+  private void timerforslide(){
+    if(sliding!=true)
+      return;
+
+    SlideTimer += Gdx.graphics.getDeltaTime();
+    if(SlideTimer >= SlideMaxTime){//finish slide
+      sliding = false;
+      textureRenderComponent.setTexture(NORMAL_TEXTURE);
+    }
+  }
+```
+It is a timer for slide. It can record the time of slide. When timer is over the max time of slide , slide should be finished. So, sliding will be marked as false and use textureRenderComponent.setTexture to change the body of player to be normal.
