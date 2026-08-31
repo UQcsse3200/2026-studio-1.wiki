@@ -35,7 +35,7 @@
   * [Tile-Based Level Map](Tile-Based-Level-Map)
   * [Reusable Map Components](Reusable-Map-Components)
   * [Collision Layer](Collision-Layer)
-  * [Maps Migration Guide](Forest-to-Level-Migration)
+  * [Maps Migration Guide](Maps-Migration-Guide)
 </details>
 
 ## Game Engine
