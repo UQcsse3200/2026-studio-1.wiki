@@ -18,6 +18,10 @@
 </details>
 </details>
 
+[On Hit Effect Component](On-Hit-Effect-Component)
+
+[Melee Attack Task](Melee-Attack-Task)
+
 [PlatformerComponent](PlatformerComponent)
 
 [Loot Generation](Loot-Generation)
