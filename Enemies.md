@@ -19,7 +19,7 @@ Other possible types of enemies are:
 - poseidon
 - zeus
 
-### Entity animations
+# Entity animations
 
 Entity animations are handled using an `AnimationController` which directly extends from a `Component`. As of now there are the following `AnimationController` classes:- 
 
