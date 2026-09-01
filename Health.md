@@ -70,8 +70,21 @@ The death state is handled by a dedicated `DeathStateComponent`, which works wit
 
 ### Death Event
 
-The `"death"` event separates death detection from other player behaviour.
+The `"death"` event is used to separate death detection from other player behaviour.
 
-`DeathStateComponent` detects when the player's health reaches 0 and triggers the `"death"` event. `PlayerActions` listens for this event and disables player actions after death.
+`DeathStateComponent` is responsible for detecting when the player dies, while other components can listen for the `"death"` event and respond independently.
 
-That’s enough. It explains the logic clearly without making the wiki longer than it needs to be.
+For example, `PlayerActions` listens for the event and prevents the player from continuing normal actions after death.
+
+```text
+CombatStatsComponent
+        ↓
+   Health reaches 0
+        ↓
+DeathStateComponent
+        ↓
+    "death" event
+        ↓
+   PlayerActions
+        ↓
+Player actions disabled
