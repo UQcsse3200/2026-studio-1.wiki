@@ -12,4 +12,4 @@ This `update` function checks the current animation state, the entity's velocity
 
 ### Credits
 
-Credits for the animated skeleton sprites are given to [Immunity](https://itch.io/profile/immunitys) on itch.io
+Credits for the [animated skeleton sprites](https://immunitys.itch.io/skeletons-pack-1) are given to [Immunity](https://itch.io/profile/immunitys) on itch.io
