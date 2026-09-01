@@ -1,0 +1,1 @@
+Entity animations are handled using an `AnimationController` which directly extends from a `Component`. 
