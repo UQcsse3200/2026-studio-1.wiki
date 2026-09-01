@@ -8,13 +8,6 @@ This is largely thanks to the _PlatformWanderTask_, which extends off WanderTask
 Using dual raycasts downwards, the ground can be detected by the entity using the task and reset its wandering starting point from the ground instead of the air. It also waits to be grounded before attempting to move.
 The Platform Wander Task, and by extension the Platform Base NPC, are built around the use of the Physics Engine's gravity, and therefore will have unintended effects in environments without it.
 #### Tests:
-JUnit tests have mock components and services to ensure that gravity has an effect on the NPC and is working as intended.
-JUnit also tests PlatformWanderTask for the wanderStart event is still sent just as if it were its superclass.
-Otherwise manual testing must be done for more active functionality:
-* `>debug on` for enemy collision boxes, wander start position (small magenta box) and floor raycasts (dual while lines downwards).
-* Check NPC properly falls to the ground without strange movement.
-* Ensure NPC is not moving in any direction other than down while in the air.
-* Wander start position should be on the ground, and if airborne, attached to the NPC.
 
 Other possible types of enemies are:
 - skeleton warrior
@@ -32,3 +25,18 @@ Other possible types of enemies are:
 Entity animations are handled using an `AnimationController` which directly extends from a `Component`. As of now there are the following `AnimationController` classes:- 
 
 * [SkeletonAnimationController](SkeletonAnimationController)
+
+# Entity Attack Types and Effects
+
+Enemies have two types of attacks and an attachable special effect which is handled using `OnHitEffectComponent` which directly extends from a `Component`. The following are the attack classes and OnHitEffectComponent are:
+
+* [Melee-Attacks](https://github.com/UQcsse3200/2026-studio-1/wiki/Melee-Attacks)
+* [Range-Attack](https://github.com/UQcsse3200/2026-studio-1/wiki/Range-Attack))
+* [On-Hit-Effect-Component](https://github.com/UQcsse3200/2026-studio-1/wiki/On-Hit-Effect-Component)
+
+The following are the special Effect classes that add additional damage to the attacks above:
+
+* [Status-Effects](https://github.com/UQcsse3200/2026-studio-1/wiki/Status-Effects)
+
+The [MeleeAttackTask](Melee-Attack-Task) creates an AI task to detect when the enemy is within the reasonable range to attack it's target.
+
