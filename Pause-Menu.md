@@ -15,6 +15,58 @@ When paused:
 
 Additional menu features and visual improvements may be added later.
 
+## Menu Actions
+
+The pause menu and main menu use a display/action split: display components fire events, 
+and a separate actions component listens for those events and performs the actual behaviour 
+(changing screens, restarting the game, etc.).
+
+### Core Workflow
+
+- **Event Firing:** `PauseMenuDisplay` doesn't perform any logic itself — clicking Resume, 
+  Restart, or Main Menu just fires `resumeClicked`, `restartClicked`, or `mainMenuClicked` 
+  through the entity's event system.
+- **Action Handling:** `PauseMenuActions` listens for these events and performs the actual 
+  behaviour — toggling `isPaused`, or triggering `restartGame`.
+- **Restart:** `MainGameActions` listens for `restartGame` and calls 
+  `game.setScreen(GdxGame.ScreenType.MAIN_GAME)`, which rebuilds the entire game screen — 
+  regenerating the terrain, entities, and player state (including resetting health to full).
+
+### Team Dependencies
+
+- **PauseMenuDisplay:** Must fire the correct event names (`resumeClicked`, `restartClicked`, 
+  `mainMenuClicked`) for `PauseMenuActions` to respond to.
+- **MainGameScreen:** Owns the `ForestGameArea` and service registration that gets rebuilt 
+  on restart; any changes to how the game area is constructed affect restart behaviour.
+
+### Behind The Scenes
+
+Displays fire named events rather than acting directly, keeping button UI decoupled from 
+game logic:
+
+    private void restart() {
+      entity.getEvents().trigger("restartClicked");
+    }
+
+`PauseMenuActions` listens and performs the actual action:
+
+    entity.getEvents().addListener("restartClicked", this::restart);
+
+    private void restart() {
+      pauseMenu.toggleIsPaused();
+      entity.getEvents().trigger("restartGame");
+    }
+
+`MainGameActions` rebuilds the screen on restart:
+
+    private void onRestart() {
+      game.setScreen(GdxGame.ScreenType.MAIN_GAME);
+    }
+
+**Note:** An earlier version reset only the player's health in-place (via `CombatStatsComponent`) 
+to avoid regenerating the map on restart. This was reverted so that restart fully regenerates 
+the game area, matching the original ticket scope.
+
 ## Keyboard Navigation
 
 # Overview
