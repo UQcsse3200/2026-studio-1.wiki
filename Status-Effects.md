@@ -20,6 +20,7 @@ new HealthEffectComponent(5, 50)
 (providing `time = 5` and `healthChange = 50`) will increase the entity's health by 50 points over 5 update cycles: 10 hp per update for 5 updates.
 
 ## Testing
+### `HealthEffectComponentTest`
 Tests were created to ensure the following:
 - Poison gets applied over time
 - Regen gets applied over time
