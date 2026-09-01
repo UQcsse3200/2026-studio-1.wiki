@@ -28,8 +28,6 @@
 
 [Player Movement](Player-Movement)
 
-[Entity Animations](Entity-Animations)
-
 <details>
   <summary>Maps</summary>
 
