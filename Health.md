@@ -40,3 +40,38 @@ The sound assets are loaded using the existing `ResourceService` and are trigger
 |---|---|
 | Normal damage | `player-hit.ogg` |
 | Crowned ghost damage | `player-hit-crown.ogg` |
+
+---
+
+## Death State
+
+The player enters a death state when their health reaches **0 HP**.
+
+The death state is handled by a dedicated `DeathStateComponent`, which works with the existing `CombatStatsComponent` health system. The component listens for health updates and checks whether the player's health has reached zero.
+
+- The death state is triggered when player health reaches **0**.
+- Death is only triggered **once** to prevent repeated death events.
+- A `"death"` event is triggered so other player components can respond.
+- `PlayerActions` responds to the `"death"` event and disables player actions after death.
+- The death state works alongside the existing **YOU DIED** screen and game-over behaviour.
+
+### Death State Flow
+
+| Step | Behaviour |
+|---|---|
+| 1 | Player takes damage |
+| 2 | `CombatStatsComponent` updates the player's health |
+| 3 | The `updateHealth` event is triggered |
+| 4 | `DeathStateComponent` checks the new health value |
+| 5 | If health is `0` or below, the player is marked as dead |
+| 6 | A `"death"` event is triggered |
+| 7 | `PlayerActions` disables player actions after death |
+| 8 | The existing death screen displays **YOU DIED** |
+
+### Death Event
+
+The `"death"` event separates death detection from other player behaviour.
+
+`DeathStateComponent` detects when the player's health reaches 0 and triggers the `"death"` event. `PlayerActions` listens for this event and disables player actions after death.
+
+That’s enough. It explains the logic clearly without making the wiki longer than it needs to be.
