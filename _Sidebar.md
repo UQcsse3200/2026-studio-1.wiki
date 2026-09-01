@@ -9,7 +9,7 @@
 
   * [Status Effects](Status-Effects)
 
-  * [Melee Attacks](Melee-Attack-Task)
+  * [Melee Attacks](Melee-Attacks)
 <details> 
 <summary>Testing Plans </summary>
 
