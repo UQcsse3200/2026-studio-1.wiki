@@ -1,5 +1,5 @@
 ## Introduction
-This page is to represent how the player is able to move through the world as largely implemented by the `PlayerActions` class where the input to the class is processed by the `KeyboardPlayerInputComponent` and is sent to the `PlayerActions` component by triggering an event. There's 5 main methods of moving for the player: walking, sneaking/crouching, jumping, dashing and sliding.
+This page is to represent how the player is able to move through the world as largely implemented by the `PlayerActions` class where the input to the class is processed by the `KeyboardPlayerInputComponent` and is sent to the `PlayerActions` component by triggering an event. There's 6 main methods of moving for the player: walking, sneaking/crouching, jumping, dashing, wall jumping and sliding.
 
 # Listeners
 ```
@@ -18,7 +18,7 @@ This page is to represent how the player is able to move through the world as la
 ```
 The `PlayerActions` component is able to process input from the `KeyboardPlayerInputComponent` by adding listeners that are able to check when the key inputs for the actions are logged. Then the corresponding function is called that handles the event.
 
-# Walking and jumping
+# Walking jumping and wall jumping
 ```
 void walk(Vector2 direction) {
     this.walkDirection = direction;
@@ -43,7 +43,7 @@ When the listener detects a corresponding key input (A or D for walking) then th
     }
   }
 ```
-Moving being true plays the corresponding sound through `playMovementSound()` and triggers the `updateSpeed()` function. If the player jumps (key input = 'W') then `updateSpeed()` is called too. See [PlatformerComponent](https://github.com/UQcsse3200/2026-studio-1/wiki/PlatformerComponent) for more info.
+Moving being true plays the corresponding sound through `playMovementSound()` and triggers the `updateSpeed()` function. If the player jumps (or wall jumps) (key input = 'W') then `updateSpeed()` is called too. See [PlatformerComponent](https://github.com/UQcsse3200/2026-studio-1/wiki/PlatformerComponent) for more info.
 
 ```
 private void updateSpeed() {
