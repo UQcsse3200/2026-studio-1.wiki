@@ -47,5 +47,5 @@ The following are the special Effect classes that add additional damage to the a
 
 The [MeleeAttackTask](Melee-Attack-Task) creates an AI task to detect when the enemy is within the reasonable range to attack it's target.
 
-# Enemy Inventories
-Enemies are given an `InventoryComponent` to store the items and amount of gold that they will drop on their death.
+# Enemy Inventories and Deaths
+Enemies are given an `InventoryComponent` to store the items and amount of gold that they will drop on their death. On their deaths, any weapons, consumables, or currency in the enemy's inventory will be dropped for the player to be able to pick up.
