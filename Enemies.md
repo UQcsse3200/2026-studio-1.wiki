@@ -5,7 +5,7 @@ Enemies will be made with modularity in mind, meaning swappable and equippable w
 ### Base Enemy Movement:
 Using the Platform Base NPC Factory, NPCs built with the purpose of existing and interacting in a platforming environment can be created.
 This is largely thanks to the _PlatformWanderTask_, which extends off WanderTask to replicate its behavior in a horizontally based game environment.
-Using dual raycasts downwards, the ground can be detected by the entity using the task and reset its wandering starting point from the ground instead of the air. It also waits to be grounded before attempting to move.
+Using dual raycasts downwards, the ground can be detected by the entity using the task and reset its wandering starting point from the ground instead of the air. It also waits to be grounded before attempting to move, and attempts to stay on the ground while it's on a platform.
 The Platform Wander Task, and by extension the Platform Base NPC, are built around the use of the Physics Engine's gravity, and therefore will have unintended effects in environments without it.
 #### Tests:
 JUnit tests have mock components and services to ensure that gravity has an effect on the NPC and is working as intended.
