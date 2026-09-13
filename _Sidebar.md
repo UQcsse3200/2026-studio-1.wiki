@@ -9,6 +9,7 @@
 
   * [Status Effects](Status-Effects)
   * [Melee Attacks](Melee-Attacks)
+  * [Ranged Attacks](Range-Attack)
   * [On Hit Effect Component](On-Hit-Effect-Component)
   * [Melee Attack Task](Melee-Attack-Task)
 
