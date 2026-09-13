@@ -11,6 +11,7 @@
   * [Melee Attacks](Melee-Attacks)
   * [On Hit Effect Component](On-Hit-Effect-Component)
   * [Melee Attack Task](Melee-Attack-Task)
+
 <details> 
 <summary>Testing Plans </summary>
 
@@ -20,7 +21,11 @@
 
 [PlatformerComponent](PlatformerComponent)
 
-[Loot Generation](Loot-Generation)
+<details>
+<summary> Loot </loot>
+
+* [Loot Generation](Loot-Generation)
+* [Potions](Potions)
 
 [Player Movement](Player-Movement)
 
