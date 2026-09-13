@@ -49,3 +49,17 @@ The [MeleeAttackTask](Melee-Attack-Task) creates an AI task to detect when the e
 
 # Enemy Inventories and Deaths
 Enemies are given an `InventoryComponent` to store the items and amount of gold that they will drop on their death. On their deaths, any weapons, consumables, or currency in the enemy's inventory will be dropped for the player to be able to pick up.
+
+## Testing
+### `InventoryComponentTest`
+Tests were created to ensure that removing gold gets declined if it would result in a negative net gold balance
+
+### `ItemDropComponentTest`
+Tests were created to ensure the following:
+- Calling `dropGold()` on an entity with a positive gold balance should spawn a new gold coin entity with that balance
+- Calling `dropGold()` fails if the entity has zero gold
+
+### `CombatStatsComponentTests`
+Tests were created to ensure the following:
+- When an entity gets its health set to zero, the death event should be called
+- The death event should not get called if the entity's health gets set to a positive value
