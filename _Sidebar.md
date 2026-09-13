@@ -22,7 +22,7 @@
 [PlatformerComponent](PlatformerComponent)
 
 <details>
-<summary> Loot </loot>
+<summary> Loot </summary>
 
 * [Loot Generation](Loot-Generation)
 * [Potions](Potions)
