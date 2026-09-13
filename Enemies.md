@@ -63,3 +63,9 @@ Tests were created to ensure the following:
 Tests were created to ensure the following:
 - When an entity gets its health set to zero, the death event should be called
 - The death event should not get called if the entity's health gets set to a positive value
+
+### `EnemyDeathComponentTest`
+Tests were created to ensure the following:
+- If an enemy dies, it should drop loot
+- An enemy's death event triggers the disposal of that enemy
+- An enemy's death event still triggers the disposal of that enemy if it does not have an `ItemDropComponent`
