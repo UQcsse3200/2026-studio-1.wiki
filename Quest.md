@@ -1,0 +1,216 @@
+# Quests
+## Introduction
+There's 4 components to the quest system, the static `Quest` class, the `QuestGiverComponent`, the `QuestDisplay` component and the different types of quest classes themselves. The static `Quest` class is responsible for keeping track of all the `QuestGiverComponent` components in the game through the `uniqueNPCID` arrayList, keeping track of all the quests that are in the game through the XJumpTracker arraylist (where X represents that quest-type in particular) and keeping track of wheither a `QuestGiverComponent` has already been allocated a quest.
+
+Keep in mind that at present, a `QuestGiverComponent` component can only have 1 quest assigned to it at a time.
+## How the quest system works
+Firstly, a NPC Entity is given a `QuestGiverComponent`, which in its constructor, sends a function call to the static `Quest` class and is given a uniqueNPCID  and given space in questActiveForNPCID, uniqueNPCID and XQuestTracker (where X represents all of the quest-types). This uniqueNPCID is what identifies this QuestGiverComponent to the static `Quest`. Here's how this plays out in code:
+```
+public class QuestGiverComponent  extends Component {
+    public int uniqueNPCID;
+    public QuestGiverComponent(){
+        uniqueNPCID = Quest.giveOutUniqueNPCID();
+    }
+...
+```
+Which makes a call to Quest which looks like:
+```
+public class Quest {
+    private static ArrayList<Integer> uniqueNPCID = new ArrayList<Integer>();
+    //The unique NPCID lets us know if the NPC has a quest is active.
+    private static ArrayList<Boolean> questActiveForNPCID = new ArrayList<Boolean>();
+
+    //Quest trackers
+    private static ArrayList<JumpQuest> jumpQuestTracker = new ArrayList<JumpQuest>();
+    ...
+    //Statistics tracker
+    private static int globalJumps = 1;
+    ...
+    public static int giveOutUniqueNPCID(){
+        int uniqueID = uniqueNPCID.size();
+        uniqueNPCID.add(uniqueID);
+        questActiveForNPCID.add(false);
+        //Add space for a possible jump quest later on.
+        jumpQuestTracker.add(uniqueID, null);
+        ...
+        return uniqueID;
+    }
+```
+## Logging a quest
+To log a quest, the `QuestGiverComponent` calls logXQuest (where X is the quest-type) which calls the static `Quest` class which allocates a quest.
+Here's how this looks in code (we'll be using the JumpQuest as an example of a quest-type:
+```
+public class QuestGiverComponent  extends Component {
+...
+public boolean logJumpQuest(String Reward, int jumpsToDo){
+        if(Quest.logJumpQuest(uniqueNPCID, jumpsToDo)){
+            return true;
+        }else{
+            return false;
+        }
+    }
+```
+Note: Reward is not included right now and will be included later on.
+Here's what Quest.logJumpQuest(uniqueNPCID, jumpsToDo) makes reference to in the code.
+````
+public class Quest {
+...
+public static boolean logJumpQuest(int NPCId, int jumpsToDo){
+        if(questActiveForNPCID.get(NPCId)){
+            return false;
+        }else {
+            jumpQuestTracker.set(NPCId, new JumpQuest(globalJumps,jumpsToDo));
+            questActiveForNPCID.set(NPCId, true);
+            return true;
+        }
+    }
+...
+````
+As we can see, the static `Quest` class check if the `QuestGiverComponent` as has a quest active and if not, allocates them a quest through the `jumpQuestTracker` using their uniqueNPCID.
+
+## Checking if a quest is complete
+What happens here is that the `QuestGiverComponent` makes a call to the static `Quest` class and that class makes a call to the QuestGiverComponent's allocated quest which recursively returns the progress amount as a percentage. Here's how that looks in code (taking the JumpQuest as a example).
+````
+public int checkJumpQuestComplete(){
+        if(Quest.checkJumpQuestComplete(uniqueNPCID)==-1){
+            throw new  NullPointerException("A QuestGiver component tried to call checkJumpQuestComplete when " +
+                    "there isn't a quest to check the progress of i.e. it returned null");
+        }else{
+            return Quest.checkJumpQuestComplete(uniqueNPCID);
+        }
+    }
+````
+And here's what's happening with Quest.checkJumpQuestComplete(uniqueNPCID) in `Quest`:
+````
+public static int checkJumpQuestComplete(int NPCId){
+        if(jumpQuestTracker.get(NPCId)!= null) {
+            return jumpQuestTracker.get(NPCId).checkQuestProgress();
+        }else{
+            //There is no jumpQuest to check because it wasn't set up
+            return -1;
+        }
+    }
+````
+The static class `Quest` makes a call to the JumpQuest instance that is accessed by using the uniqueNPCID of the `QuestGiverComponent`. Here's what the function `jumpQuestTracker.get(NPCId).checkQuestProgress()` looks like from the perspective of the JumpQuest object.
+````
+public class JumpQuest {
+...
+    //Gives out the quest progress in a percentage
+    public int checkQuestProgress(){
+        if((globalJumps/jumpsToDoTotal)*100 >100){
+            //To avoid giving out over 100%
+            return 100;
+        }
+        return (int) ((globalJumps/jumpsToDoTotal)*100);
+    }
+...
+}
+````
+As we can see, the quest does some mathematics to turn the progress into a percentage and returns it recursively to the `QuestGiverComponent`.
+## Clearing a quest
+This requires the `QuestGiverComponent` to call the static `Quest` class to clear a specific quest type. Here's what it looks like in code, keeping in mind that this is looking at JumpQuest specifically in this example.
+
+````
+public class QuestGiverComponent  extends Component {
+...
+public void clearJumpQuest(){
+        Quest.clearJumpQuest(uniqueNPCID);
+    }
+````
+And how this looks in the static `Quest` class is:
+````
+public static void clearJumpQuest(int NPCId){
+        jumpQuestTracker.set(NPCId,null);
+        questActiveForNPCID.set(NPCId,false);
+    }
+````
+The `QuestGiverComponent` is now able to take on a new quest because it's old one has been cleared.
+
+## How the quests are displayed
+Note: Currently there is only one hard coded quest that is attached to the `QuestDisplay` component but in the real game, the quest-box will take several active quests from the `Quest` class.
+
+The `QuestDisplay` component creates the UI background through the addActors() function while the component checks every update for new quests to display and draw onto the box. Here's how that looks in code.
+
+````
+@Override
+  public void update(){
+    jumpQuestsToDisplay = Quest.getJumpQuests();
+    questTable.clear();
+    addActors();
+    if(jumpQuestsToDisplay!= null) {
+      for (int i = 0; i < jumpQuestsToDisplay.size(); i++) {
+        if(jumpQuestsToDisplay.get(i)!=null) {
+          jumpQuestsToDisplay.get(i).checkGlobalJumps();
+          Label questToDisplay = new Label("Jump Quest: " + jumpQuestsToDisplay.get(i).checkQuestProgress()+"%", skin);
+          questTable.add(questToDisplay).left().padTop(i * 5).row();
+        }
+      }
+    }
+  }
+````
+As you can see, it continuously checks with `Quest` to see if there's any new quests to display or get rid of and it then draws them.
+
+# How to make your own quest-type
+Here's how to importantly create your own quest-type to make sure that it works well with the pre-existing system in place.
+
+## Statistics tracking
+If you want to track any statistics for your quest (enemies killed, steps walked, etc...), please put them in under the heading `//Statistics tracker` in the static `Quest` class. It should be around the `private static int globalJumps = 1;` already in place.
+````
+public class Quest {
+...
+//Statistics tracker
+    private static int globalJumps = 1;
+...
+````
+Put your statistics above in the code! ^^^
+
+Also make sure to create a function (or keep the statistic variable public) so that you can increment/decrement it where-ever in the code you need to do so.
+## Where to put your quest-type class
+Please put your quest-type class in the following path `source/core/src/main/com/csse3200/game/Quests` ideally so that it's easier to keep track of all the quest-types.
+
+## Functions in the quest-type itself
+There should be functions to check the progress of the quest and a way to check whatever statistics you put into the static `Quests` class.
+
+## Additions to the Quest class
+You should add an Arraylist<(Your quest-type here)> to the `Quest Trackers` section so that the `Quest` class can keep track of the quest-types going on. Here's the section in particular:
+
+````
+public class Quest {
+...
+//Quest trackers
+    private static ArrayList<JumpQuest> jumpQuestTracker = new ArrayList<JumpQuest>();
+...
+````
+Put your <quest-type>QuestTracker above! ^^^
+
+Also make sure to add your Arraylist to the `giveOutUniqueNPCID()` function as `(quest-type)QuestTracker.add(uniqueID, null);` so that it's initalized for logging a quest there later.
+##Adding in quest-type specific functions
+Make sure to **add in functions** in the static class `Quest` that are able to **log the quest-type**, **check the progress of the quest type** **get quest-type ArrayList** and **clear the quest-type** from the ArrayList <(quest-type)> you created.
+
+In the function to log the quest type, what you need to do is check if the NPCID already has a class allocated to them and if so then return false. Otherwise set the place in the quest-type ArrayList given by the NPCId to a new object of your quest-type. Also make sure to set the NPCID indexed place in `questActiveForNPCID` to true.
+
+In the function to clear the quest type, make sure to set the (quest-type)QuestTracker at the NPCID as the index, to null as to get rid of the quest. Also make sure to set `questActiveForNPCID` at the NPCID index to false.
+
+For checking the progress of the quest, it should just make sure that the (quest-type)QuestTracker at index NPCID isn't null and then call the quest-type function for checking the progress.
+
+##Letting the quest be displayed from the quest-box
+In the update method of `QuestDisplay` make sure to get(quest-type)Quests and then write a for loop to display them similar to how the JumpQuest does it in the code now:
+
+````
+@Override
+  public void update(){
+    jumpQuestsToDisplay = Quest.getJumpQuests();
+    questTable.clear();
+    addActors();
+    if(jumpQuestsToDisplay!= null) {
+      for (int i = 0; i < jumpQuestsToDisplay.size(); i++) {
+        if(jumpQuestsToDisplay.get(i)!=null) {
+          jumpQuestsToDisplay.get(i).checkGlobalJumps();
+          Label questToDisplay = new Label("Jump Quest: " + jumpQuestsToDisplay.get(i).checkQuestProgress()+"%", skin);
+          questTable.add(questToDisplay).left().padTop(i * 5).row();
+        }
+      }
+    }
+  }
+````
+If you're having trouble following this (which is genuinely understandable) then please look towards how the JumpQuest is implemented in the game and use that as a reference for creating your new quest-type.
