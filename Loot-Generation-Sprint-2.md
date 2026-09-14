@@ -77,8 +77,17 @@ The weapon rendering changes were tested alongside the player movement and inven
 - Weapon combat integrates with the existing combat statistics and buff systems.
 
 ### Weapon Tiers
-- Added tier-based weapon statistics and damage scaling.
-- Higher tier weapons provide stronger statistics while remaining less common through loot weighting.
+- Added three weapon tiers: Tier 1, Tier 2 and Tier 3.
+- Added tier-specific damage, attack speed, knockback and range values for swords and bows.
+- Updated `WeaponItem` so tiered weapons use the statistics associated with their tier.
+- Updated `WeaponItem.getDamage()` to return the damage associated with the weapon's tier.
+- Updated `WeaponGenerator` to generate tiered swords and bows.
+- Added a visual tier indicator to the weapon display.
+- The weapon display shows the weapon name, type, tier and damage.
+- Added unit tests for weapon tier statistics, damage scaling and tiered weapon generation.
+- Added tests for the tier loot weights of 60, 30 and 10.
+- Ran the game locally and verified the Tier 1 sword display shows Tier 1 and 10 damage.
+
 
 ### Shields and Blocking
 - Added a shield component for blocking incoming damage.
@@ -94,6 +103,7 @@ The Sprint 2 features were tested together in the running game to verify that lo
 - Potions and Loot Spawning (#90)
 - Weapon Rendering and Bow Motion (#92)
 - Weapon Combat Functionality (#123)
+- Weapon Tier and Damage Scaling (#95)
 - Shield / Blocking (#100)
 
 ## Related Documentation
