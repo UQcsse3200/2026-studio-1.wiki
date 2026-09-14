@@ -49,7 +49,7 @@ public void updateJump(Vector2 MAX_SPEED) {
   }
 ```
 
-##Wall jump
+## Wall jump
 The wall jump works by checking if the player is near a wall by using a raycast to the left and right from the player's position. The distance between the player and the raycast hit point is calculated and set to `left`/`right`. If the raycast.point hits something and the distance is within the `distanceThreshold` then the wall jump is counted. The String is then sent to the `jump(Vector2 direction)` where it's processed
 ```
 // Will return LEFT if can wall jump from the left, return RIGHT if can wall
