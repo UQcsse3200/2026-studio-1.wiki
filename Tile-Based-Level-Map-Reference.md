@@ -76,15 +76,17 @@ A missing, unreadable, malformed, or structurally invalid map throws `MapLoadExc
     "=": { "type": "PLATFORM", "texture": "images/platform_px.png" },
     "^": { "type": "HAZARD",   "texture": "images/hazard_px.png" }
   },
+"entityLegend": {
+    "P": {"type": "PLAYER"},
+    "S": {"type": "ENEMY","enemyType": "skeleton"},
+    "R": {"type": "ENEMY","enemyType": "ranged-skeleton"},
+    "L": {"type": "LOOT"}
+},
   "layers": {                      // drawn back-to-front; rows top->bottom
     "background": ["....", "...."],
-    "terrain":    ["####", "#  #"]
+    "terrain":    ["####", "#  #"],
+    "entities:    [" S    L   P "]
   },
-  "spawns": {                      // tile coords: bottom-left origin, y up
-    "player":  { "x": 1, "y": 1 },
-    "enemies": [ { "type": "ghost", "x": 2, "y": 1 } ],
-    "loot":    [ { "x": 3, "y": 1 } ]
-  }
 }
 ```
 
@@ -99,6 +101,9 @@ the `collision` layer if present, otherwise `terrain`.
 flowchart LR
   A["background<br/>(drawn first)"] --> B["terrain<br/>(walls / platforms / hazards)"] --> C["foreground<br/>(drawn last, over the player)"]
 ```
+
+## Entity Layer
+In sprint two the entity layer was added. Older maps that use the coordinate based spawns system are still supported and are dominant, but this allows for the location of the entities to be explicitly chosen rather than calculating coordinates.
 
 ## Tile types
 
