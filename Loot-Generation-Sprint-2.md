@@ -76,7 +76,7 @@ The weapon rendering changes were tested alongside the player movement and inven
 - Weapon damage is routed through the equipped weapon rather than only using the player's base attack.
 - Weapon combat integrates with the existing combat statistics and buff systems.
 
-### Weapon Tiers
+### Weapon Tier and Damage Scaling
 - Added three weapon tiers: Tier 1, Tier 2 and Tier 3.
 - Added tier-specific damage, attack speed, knockback and range values for swords and bows.
 - Updated `WeaponItem` so tiered weapons use the statistics associated with their tier.
