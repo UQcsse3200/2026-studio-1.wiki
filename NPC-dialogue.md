@@ -1,0 +1,1 @@
+just to get link. the information will be written by 12:00am at 15/09/2026
