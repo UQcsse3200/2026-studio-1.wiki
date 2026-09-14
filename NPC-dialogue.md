@@ -82,6 +82,12 @@ It creates a black background. It create a 1x1 pixel with RGBA8888. Format.pixma
   }
 ```
 speakerLabel, dialogueLabel and continueLabel are used for speakerrname, information of dialogue and "[E] Next". They are used to compose dialogue box. 
+
+```
+  @Override
+  protected void draw(SpriteBatch batch) {}
+```
+It is necessary even it will not used in DiaplayDialogue.java because it extends UIComponent. Without it, system will report an error when try to run the game.
 ```
     Vector2 npcPosition = entity.getCenterPosition();
 
