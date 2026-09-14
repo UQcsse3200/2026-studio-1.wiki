@@ -1,12 +1,10 @@
 ```
 public static Entity createTravelerNPC() {
-  final float floorCollisionScale = 0.45f;
+  final float floorCollisionScale = 0.05f;
   final float playerHeight = 1000f / 792f;
-
   AITaskComponent aiComponent =
       new AITaskComponent()
-          .addTask(new PlatformWanderTask(new Vector2(2f, 2f), 2f, floorCollisionScale));
-
+          .addTask(new PlatformWanderTask(new Vector2(0.5f, 0.5f), 2f, floorCollisionScale));
   Entity npc =
       new Entity()
           .addComponent(new PhysicsComponent())
@@ -15,8 +13,7 @@ public static Entity createTravelerNPC() {
           .addComponent(new HitboxComponent().setLayer(PhysicsLayer.NPC))
           .addComponent(aiComponent)
           .addComponent(new CombatStatsComponent(50, 0))
-          .addComponent(new TextureRenderComponent("images/npc_traveler.png"));
-
+          .addComponent(new TextureRenderComponent("images/enemies/npc_traveler.png"));
   npc.getComponent(TextureRenderComponent.class).scaleEntity();
   npc.scaleHeight(playerHeight);
   PhysicsUtils.setScaledCollider(npc, 0.9f, 0.7f);
@@ -32,10 +29,10 @@ private void spawnTravelerNPC() {
 ```
 It is used to actually place the NPC into the level. It calls createTravelerNPC() to build the NPC, then spawnEntityAt() places it at a fixed position, so it's always in the same spot.
 ```
-private static final GridPoint2 TRAVELER_NPC_SPAWN = new GridPoint2(5, 5);
+private static final GridPoint2 TRAVELER_NPC_SPAWN = new GridPoint2(4, 13);
 ```
 This is where the NPC spawns.
 ```
-"images/npc_traveler.png",
+"images/enemies/npc_traveler.png",
 ```
 Added an image for NPC
