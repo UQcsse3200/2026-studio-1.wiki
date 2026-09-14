@@ -26,6 +26,12 @@ You can use the navigation bar on the right to find the page you're looking for.
   * [Reusable Map Components](Reusable-Map-Components)
   * [Collision Layer](Collision-Layer)
 
+* [Inventory](Inventory)
+
+* [Shops](Shops)
+
+* [Pet](Pet)
+
 ## Game Engine Links:
 * Entities and Components
   * [Entity Component System (ECS)](Entity-Component-System-(ECS))
