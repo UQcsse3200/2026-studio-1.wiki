@@ -143,6 +143,21 @@ The weapon rendering changes were tested alongside the player movement and inven
 - Shield behaviour includes activation and duration handling.
 - Shield functionality integrates with the player's health and combat systems.
 
+### Item Sell Prices
+
+Generated weapons and consumable loot are assigned sell prices based on their tier. This allows loot collected during gameplay to retain its value when later sold through the shop.
+
+- Sword: 10 × tier
+- Bow: 8 × tier
+- Dagger: 6 × tier
+- Health Potion: 10 × tier
+- Damage Potion: 15 × tier
+- Speed Potion: 15 × tier
+
+### Loot Visual Scaling
+
+Weapon and consumable loot sprites are rendered at a consistent smaller size so that they are visually proportionate to the player and surrounding map. The scaling preserves each item's texture aspect ratio, preventing tall weapon sprites such as swords from appearing disproportionately large.
+
 ## Integration
 
 The Sprint 2 features were tested together in the running game to verify that loot, inventory, weapons, combat, potions and shields work together.
