@@ -82,3 +82,26 @@ It creates a black background. It create a 1x1 pixel with RGBA8888. Format.pixma
   }
 ```
 speakerLabel, dialogueLabel and continueLabel are used for speakerrname, information of dialogue and "[E] Next". They are used to compose dialogue box. 
+```
+    Vector2 npcPosition = entity.getCenterPosition();
+
+    Vector2 playerPosition = player.getCenterPosition();
+
+    float distance = npcPosition.dst(playerPosition);
+
+    if (distance <= dialogueDistance) {
+      if (!playerInRange) {
+        playerInRange = true;
+        nextDialogue();
+      }
+      if (Gdx.input.isKeyJustPressed(Input.Keys.E)) {
+        nextDialogue();
+      }
+    } else {
+      if (playerInRange) {
+        playerInRange = false;
+        endDialogue();
+      }
+    }
+```
+get the distance between npc and player. If the distance is lower than the number we set, npc will start dialogue with npc. If the distance is bigger that the number, it will end the dialogue. When doing dialogue, press keyE will continue doing dialogue and show next information of dialogue.
