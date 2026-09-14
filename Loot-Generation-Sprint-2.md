@@ -9,18 +9,67 @@ The work connects the existing item, inventory, combat and terrain systems so th
 ## Main Features
 
 ### Loot Generation
-- Added weighted loot generation for weapons and consumables.
-- Loot is spawned at the map's defined loot spawn points.
-- Loot generation uses seeded randomisation so the same seed can reproduce the same results.
-- Generated weapons have their tier applied before being spawned.
-- Loot connects directly to the existing inventory system when collected.
+
+Loot in a level is chosen by a weighted loot table and scattered over random ground tiles, and it changes every run.
+
+**The loot table (`LootTable`)**
+- One table holds every potion and weapon at tiers 1 to 3, plus the shield.
+- Each entry has a weight, and it is picked with a probability of its weight over the total. Rarity is simply a smaller weight: tier 1 is weighted 60, tier 2 is 30 and tier 3 is 10, so a tier 3 item turns up about once every ten rolls. The shield is weighted 10.
+- A rolled item comes out with its tier already applied.
+- The table's random numbers come from a seed, so the same seed always rolls the same items.
+
+**Where loot goes**
+- A map can list its own loot spots under `spawns.loot` in its JSON. Those are always used first, so a map author can place loot by hand.
+- None of the current maps list any, so `LevelGameArea` scatters **8 items over random ground tiles** instead. `LootSpawnFinder` finds every tile loot can rest on: an open tile with a floor, wall or platform directly below it. That rule keeps loot out of walls, out of mid-air and off hazards, and ladder tiles are skipped.
+- `LootPlacement.pickRandomSpots` shuffles those tiles and takes 8 different ones, so no two items share a tile.
+- The shield is always placed on the first chosen spot, so it cannot be missed. Every other spot gets one item rolled from the table.
+- A map with no open ground at all falls back to a starter row of one of everything beside the player.
+
+**Different every run, but replayable**
+- A new seed is picked every time a level loads, so the loot changes from run to run.
+- The seed is written to the game log as `Loot seed for <map name>: <seed>`. If a run shows a bug, that seed reproduces the exact same loot and positions.
+
+```mermaid
+flowchart TD
+    A[Level loads] --> B[Pick a new loot seed and log it]
+    B --> C{Does the map list loot spots?}
+    C -- yes --> D[Use the map's loot spots]
+    C -- no --> E[LootSpawnFinder finds every open tile standing on ground]
+    E --> F[pickRandomSpots takes 8 different tiles at random]
+    F --> G{Any tiles found?}
+    G -- no --> H[Starter row beside the player]
+    G -- yes --> I[Shield on the first spot]
+    D --> I
+    I --> J[Every other spot gets one item rolled from LootTable]
+```
+
+**Classes**
+
+| Class | Responsibility |
+|---|---|
+| `LootTable` | Weighted, seeded table of potions, weapons and the shield. `createDefault(seed)` builds the standard table |
+| `LootSpawnFinder` | Finds every tile on a map where loot can rest on the ground |
+| `LootPlacement` | Picks random distinct spots, and pairs each spot with a rolled item |
+| `LevelGameArea` | Chooses the spots for a level, logs the seed and spawns the loot |
+
+**Testing**
+- `LootTableTest`: same seed gives the same loot, a different seed gives different loot, entries are picked in proportion to their weight, higher tiers are rarer, every potion can drop, and invalid entries are rejected.
+- `LootSpawnFinderTest`: loot goes on tiles above floors and platforms, never inside walls, in mid-air, on hazards, on ladders or on the bottom row.
+- `LootPlacementTest`: one item per spot, the requested number of distinct random spots, every candidate used when there are fewer, the same seed picks the same spots, a different seed picks different ones, and the map's own spot list is never reordered.
+- On the real starting map (`level1-greek.json`) the ground rule finds 409 valid tiles spread across the whole level, so loot is spread out rather than bunched together.
+
+**Known limitation:** the ground rule only checks a tile and the one beneath it, so a tile inside a sealed pocket of wall can still be chosen. Maps that need exact control can list their own loot spots.
 
 ### Potions and Consumables
-- Added Regeneration and Resistance potions.
-- Updated the existing Speed and Damage buffs to work with the weapon damage pipeline.
-- Added potion sprites and connected each potion type to the correct image.
-- Added timed effects and expiry behaviour.
-- Added tests covering potion behaviour and expiry.
+
+Full details are on the [Potions](Potions) page.
+
+- Added **Regeneration** (heals once per second) and **Resistance** (reduces incoming damage) potions, bringing the total to five.
+- Fixed the buff potions doing nothing in the running game: the player was missing `PlayerBuffComponent`, so there was nothing to apply them to.
+- Replaced accidental stacking with a deliberate rule: one buff per stat, the strongest wins, drinking the same potion again refreshes its timer, and a weaker potion is left in the inventory.
+- Gave every potion its own 32x32 sprite. Previously the Damage potion drew the poison sprite and the Speed potion drew the strength sprite.
+- Exposed the damage, speed and incoming damage multipliers for the weapon, movement and shield systems to read. Health, Regeneration and the Damage potion (for melee) work in game now. Speed, Resistance and the Damage potion on arrows and daggers are waiting on those systems to read the values.
+- Tests cover every potion, the stacking rule, expiry, tier scaling and the player's setup.
 
 ### Weapon Rendering
 - Equipped weapons attach to the player's hand and follow player movement.
