@@ -4,9 +4,9 @@ An entity's ability to ranged attack needs something to decide when an attack sh
 
 ## Ranged Attack Task Component
 
-\`\`\`
+```
 public RangedAttackTask(Entity target, int priority, float range) {}
-\`\`\`
+```
 
 `RangedAttackTask` extends `DefaultTask` and implements `PriorityTask`. It is responsible for:
 
@@ -23,11 +23,11 @@ This can be used for:
 
 ## Example
 
-\`\`\`
+```
 aiComponent
     .addTask(new ChaseTask(target, 10, 8f, 12f))
     .addTask(new RangedAttackTask(target, 15, 6f));
-\`\`\`
+```
 
 (providing `target`, `priority = 15`, and `range = 6f`) creates a ranged attack task that becomes eligible once the target is within 6 units, and, being higher priority, takes over from the chase task at that range.
 
@@ -41,7 +41,7 @@ Priority depends only on current range, checked fresh each call, cooldown plays 
 Triggered once when the task starts (target enters range). No listener currently attached anywhere.
 
 `rangedAttack`
-Triggered every frame the task is active, with `target` as payload. See [Ranged Attacks](https://github.com/UQcsse3200/2026-studio-1/wiki/Ranged-Attacks) for how `RangedAttackComponent` resolves this (applies damage/knockback if off cooldown).
+Triggered every frame the task is active, with `target` as payload. This **no longer resolves as an instant hit**. See [[Ranged Attacks](https://github.com/UQcsse3200/2026-studio-1/wiki/Ranged-Attacks)](https://github.com/UQcsse3200/2026-studio-1/wiki/Ranged-Attacks) for the current behaviour: if `RangedAttackComponent` is off cooldown and the target is in range, it fires a real arrow projectile instead of applying damage directly — the arrow flies independently, and its own `ProjectileHitComponent` resolves damage/knockback later, on actual (Box2D) contact. A miss (out of range, blocked by an obstacle, target moved) is possible now in a way it wasn't with the old instant-hit check, which is also why cooldown resets on firing rather than on a landed hit.
 
 ## Configuration
 
