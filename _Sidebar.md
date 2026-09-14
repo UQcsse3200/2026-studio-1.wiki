@@ -43,6 +43,12 @@
   * [Maps Migration Guide](Maps-Migration-Guide)
 </details>
 
+[Inventory](Inventory)
+
+[Shops](Shops)
+
+[Pet](Pet)
+
 ## Game Engine
 [Getting Started](Getting-Started)
 
