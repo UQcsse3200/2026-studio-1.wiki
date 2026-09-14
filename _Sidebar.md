@@ -21,7 +21,7 @@
 
 [PlatformerComponent](PlatformerComponent)
 
-[Quests](Quests)
+[Questa](Quest)
 
 <details>
 <summary> Loot </summary>
