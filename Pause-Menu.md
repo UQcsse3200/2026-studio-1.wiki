@@ -39,7 +39,7 @@ and a separate actions component listens for those events and performs the actua
 ### Team Dependencies
 
 - **PauseMenuDisplay:** Must fire the correct event names (`resumeClicked`, `restartClicked`, 
-  `mainMenuClicked`, 'SettingsClicked', 'saveClicked') for `PauseMenuActions` to respond to.
+  `mainMenuClicked`, `SettingsClicked`, `saveClicked`) for `PauseMenuActions` to respond to.
 - **MainGameScreen:** Owns the `ForestGameArea` and service registration that gets rebuilt 
   on restart or load to the saved game state; any changes to how the game area is constructed affect restart behaviour.
 
@@ -139,7 +139,7 @@ slider is the currently selected item. They adjust `musicVol` by a fixed
 step, clamped between 0 and 1, via `musicSlider.setValue()` — which fires the
 slider's existing `ChangeListener`, so the actual audio volume and the
 on-screen percentage label update through the same path as a mouse drag,
-rather than duplicating that logic. The navigateLeft() and navigateRight() also takes
+rather than duplicating that logic. The `navigateLeft()` and `navigateRight()` also takes
 long press in account to adjust the volume too.
 
 ## Keyboard vs. Mouse Highlighting
