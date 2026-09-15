@@ -29,7 +29,7 @@ A melee charger. Idles/patrols within its aggro radius; once the player is notic
 
 ![Minotaur Sprite](https://img.itch.zone/aW1nLzE2NjE3ODAuZ2lm/original/oqX6ZH.gif)
 
-Real animation states: Idle, Move, Taunt, Attack1-4, Damage1-2, Death. No dedicated "charge" animation exists in this pack — "Taunt" is used as the charge-cue substitute instead.
+Real animation states: Idle, Move, Taunt, Attack1-4, Damage1-2, Death.
 - Loot: Stocked at spawn via `InventoryComponent`, dropped via `ItemDropComponent` on death — see [Loot Generation](Loot-Generation-Sprint-2).
 
 **Centaur**
@@ -43,7 +43,8 @@ A ranged charger — the mobile, hit-and-run counterpart to the stationary Range
 
 ![Centaur Sprite](https://img.itch.zone/aW1nLzUzODIyOTMuZ2lm/original/1eh4D7.gif)
 
-Real animation states: idle, movement, attack, charge, damage, kick, death — this pack does have a dedicated "charge" animation, unlike Minotaur's.
+Real animation states: idle, movement, attack, charge, damage, kick, death. 
+
 - Distinguishing behaviour vs. Ranged Skeleton: lands a damage-boosted shot while charging, rather than dealing flat damage at range indefinitely.
 
 **Cyclops (mini-boss)**
@@ -97,6 +98,7 @@ Enemies have two types of attacks and an attachable special effect which is hand
 * [Melee-Attacks](https://github.com/UQcsse3200/2026-studio-1/wiki/Melee-Attacks)
 * [Range-Attack](https://github.com/UQcsse3200/2026-studio-1/wiki/Range-Attack))
 * [On-Hit-Effect-Component](https://github.com/UQcsse3200/2026-studio-1/wiki/On-Hit-Effect-Component)
+* [Charge-Action](https://github.com/UQcsse3200/2026-studio-1/wiki/Charge-Component-and-Task)
 
 The following are the special Effect classes that add additional damage to the attacks above:
 
