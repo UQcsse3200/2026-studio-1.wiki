@@ -149,7 +149,7 @@ Tests were used to ensure the following situations were working:
 
 ---
 
-## `MeleeAttackTask` Tests
+# `MeleeAttackTask` Tests
 
 Testing was done to ensure `MeleeAttackTask` correctly decides when a melee attack should occur and triggers it via the event system rather than acting directly.
 
