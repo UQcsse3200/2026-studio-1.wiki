@@ -1,4 +1,4 @@
-## Level 2 — Climb Mount Olympus
+## Level 2: Climb Mount Olympus
 
 ### Regions
 
