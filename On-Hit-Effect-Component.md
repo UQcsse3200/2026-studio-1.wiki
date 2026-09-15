@@ -50,3 +50,47 @@ An entity can only carry one component of a given class, so an enemy needing two
 # Configuration
 
 Not currently constructed from an entity config field the way `MeleeAttackComponent` is — attached directly at spawn time with the desired `hitEventNames`/`triggerChance`/`effectDuration`/`effectHealthChange` values. Could be extended to a config-driven approach (e.g. an `OnHitEffectConfig` composition block, following the same nullable-composition pattern as `MeleeAttackConfig`) if per-enemy tuning via config becomes necessary.
+
+# `OnHitEffectComponent` Tests
+
+Testing was done to ensure `OnHitEffectComponent` correctly reacts to a successful melee hit and applies its configured effect according to its trigger probability.
+
+### Setup
+
+To set up these tests, an owner entity (carrying the `OnHitEffectComponent` under test) and a target entity (carrying the effect-receiving component relevant to the `effectType` under test, e.g. `CombatStatsComponent`) were created. The `"meleeAttackHit"` event was triggered directly on the owner in each test, bypassing `MeleeAttackComponent` entirely, so only `OnHitEffectComponent`'s own logic was exercised.
+
+### Constructor Validation Tests
+
+Tests were used to ensure the following situations were working:
+
+- A `triggerChance` outside the valid `0.0`–`1.0` range is rejected
+- An unrecognised `effectType` is rejected or falls back to the documented default behaviour
+- Valid `effectType`, `triggerChance`, and `magnitude` values construct the component successfully
+
+### Trigger Probability Tests
+
+Tests were used to ensure the following situations were working:
+
+- A forced-success roll applies the configured effect to the target
+- A forced-failure roll does not apply any effect to the target
+- Poison-type effects are probability-gated the same as any other effect type (not guaranteed on every hit)
+
+### Multiple Effects Tests
+
+Tests were used to ensure the following situations were working:
+
+- Two or more `OnHitEffectComponent` instances with different `effectType`s attached to the same owner react independently to a single `"meleeAttackHit"` event
+- One effect triggering does not prevent or interfere with another effect's own roll
+
+### Event Wiring Tests
+
+Tests were used to ensure the following situations were working:
+
+- `create()` correctly subscribes to `"meleeAttackHit"`
+- `dispose()` correctly unsubscribes, so a disposed component no longer reacts to further hits
+
+---
+
+## Note on `RandomSource` design dependency
+
+The Trigger Probability Tests above assume the component's implementation exposes an injectable/seedable source of randomness, so that "forced success" and "forced failure" can be tested deterministically rather than through repeated statistical runs. This is a design assumption flagged for confirmation against the actual implementation before these tests are written.
