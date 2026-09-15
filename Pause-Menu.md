@@ -6,12 +6,16 @@ Players can:
 - resume the game
 - restart the current level
 - quit to the main menu
+- change settings (for now only volume)
+- check key binds for the game
+- save game state
 
 When paused:
 
 - player movement is stopped
 - enemy movement is stopped
 - gameplay timers are stopped
+- animations freezes (except loot item bobbing effect)
 
 Additional menu features and visual improvements may be added later.
 
@@ -35,9 +39,9 @@ and a separate actions component listens for those events and performs the actua
 ### Team Dependencies
 
 - **PauseMenuDisplay:** Must fire the correct event names (`resumeClicked`, `restartClicked`, 
-  `mainMenuClicked`) for `PauseMenuActions` to respond to.
+  `mainMenuClicked`, 'SettingsClicked', 'saveClicked') for `PauseMenuActions` to respond to.
 - **MainGameScreen:** Owns the `ForestGameArea` and service registration that gets rebuilt 
-  on restart; any changes to how the game area is constructed affect restart behaviour.
+  on restart or load to the saved game state; any changes to how the game area is constructed affect restart behaviour.
 
 ### Behind The Scenes
 
@@ -72,7 +76,7 @@ the game area, matching the original ticket scope.
 # Overview
 Both the Pause Menu and Main Menu support keyboard navigation in addition to
 mouse interaction, letting players move between menu options, adjust the
-volume slider, and confirm a selection without a mouse.
+volume sliders (master, music, effects), and confirm a selection without a mouse.
 
 # Core Workflow
 * **Input Detection:** Listens for Up, Down, Left, Right, Enter, and Space,
@@ -129,16 +133,14 @@ into its navigable items, wrapping with modulo arithmetic:
 selectedIndex = (selectedIndex + 1) % itemCount;
 ```
 
-In the Pause Menu, `itemCount` is `buttons.length + 1` to include the volume
-slider as the final item.
-
 ## Volume Adjustment
 `navigateLeft()` and `navigateRight()` only take effect when the volume
 slider is the currently selected item. They adjust `musicVol` by a fixed
 step, clamped between 0 and 1, via `musicSlider.setValue()` — which fires the
 slider's existing `ChangeListener`, so the actual audio volume and the
 on-screen percentage label update through the same path as a mouse drag,
-rather than duplicating that logic.
+rather than duplicating that logic. The navigateLeft() and navigateRight() also takes
+long press in account to adjust the volume too.
 
 ## Keyboard vs. Mouse Highlighting
 Since both keyboard navigation and mouse hover can highlight a menu item, a
@@ -162,6 +164,7 @@ time.
 ## Confirmation
 `confirmSelection` maps `selectedIndex` onto the same events each button's
 click listener already fires (e.g. `resumeClicked`, `restartClicked`,
-`mainMenuClicked` for the pause menu), so keyboard and mouse confirmation
+`mainMenuClicked`, 'saveClicke', 'settingsClicked', 'audioClicked', 'keybindsClicked' 
+for the pause menu), so keyboard and mouse confirmation
 both funnel into the same downstream logic in `PauseMenuActions` /
 `MainMenuActions`. It has no effect when the volume slider is selected.
