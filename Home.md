@@ -25,6 +25,8 @@ You can use the navigation bar on the right to find the page you're looking for.
   * [Tile-Based Level Map](Tile-Based-Level-Map)
   * [Reusable Map Components](Reusable-Map-Components)
   * [Collision Layer](Collision-Layer)
+  * [Level 1: Out of the Underworld](Maps-Level-1)
+  * [Level 2: Climb Mount Olympus](Maps-Level-2)
 
 * [Inventory](Inventory)
 
