@@ -1,8 +1,10 @@
-# Level 1: Out of the Underworld
+## Level 1: Out of the Underworld
 
+<div align="center">
+  <img width="397" height="678" alt="image" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level1-images/level1-map-v3.png" />
+</div>
 
-
-### 2.1 Regions
+### Regions
 
 Level 1 is split into four vertical bands (rows counted from the top of the authored grid):
 
@@ -17,7 +19,7 @@ The catacombs are a "normal" platformer maze (many small rooms connected by door
 The cavern above the crust seam is the opposite on purpose: one big open space with terraced
 ledges, so the traversal feel changes noticeably once the player crosses the seam.
 
-### 2.2 Tile set
+### Tile set
 
 | Symbol | Tile | Type | Notes |
 |---|---|---|---|
@@ -37,26 +39,38 @@ ledges, so the traversal feel changes noticeably once the player crosses the sea
 | `G` | Bronze gate | WALL | Locked door, opened with the bronze key |
 
 Level 1 has 68 legend symbols in total; the table above is the terrain-relevant subset. The rest
-are decorative props and pickups (see 2.4).
+are decorative props and pickups.
 
-**Images to attach here (tile swatches), one after another under this table:**
-- `level1-tile-wall-limestone.png` — the `W` wall
-- `level1-tile-wall-cracked.png` — the `w` wall variant
-- `level1-tile-floor-marble.png` — the `M` floor
-- `level1-tile-platform-bone-ledge.png` — the `=` cavern ledge
-- `level1-tile-hazard-river-styx.png` — the `S` hazard
-- `level1-tile-hazard-spikes.png` — the `X` hazard
-- `level1-tile-ladder-bronze.png` — the `r` ladder
-- `level1-tile-gate-bronze.png` — the `G` locked gate
+<div align="center">
+  <img width="140" alt="Limestone wall (W)" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level1-images/level1-tile-wall-limestone.png" />
+  <img width="140" alt="Cracked limestone wall (w)" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level1-images/level1-tile-wall-cracked.png" />
+  <img width="140" alt="Marble floor (M)" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level1-images/level1-tile-floor-marble.png" />
+  <img width="140" alt="Bone ledge platform (=)" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level1-images/level1-tile-platform-bone-ledge.png" />
+  <br/>
+  <sub><code>W</code> limestone wall &nbsp;&bull;&nbsp; <code>w</code> cracked variant &nbsp;&bull;&nbsp; <code>M</code> marble floor &nbsp;&bull;&nbsp; <code>=</code> bone ledge</sub>
+</div>
 
-### 2.3 The lift
+<div align="center">
+  <img width="140" alt="River Styx hazard (S)" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level1-images/level1-tile-hazard-river-styx.png" />
+  <img width="140" alt="Bronze spikes hazard (X)" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level1-images/level1-tile-hazard-spikes.png" />
+  <img width="140" alt="Bronze ladder (r)" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level1-images/level1-tile-ladder-bronze.png" />
+  <img width="140" alt="Bronze gate (G)" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level1-images/level1-tile-gate-bronze.png" />
+  <br/>
+  <sub><code>S</code> river Styx &nbsp;&bull;&nbsp; <code>X</code> bronze spikes &nbsp;&bull;&nbsp; <code>r</code> bronze ladder &nbsp;&bull;&nbsp; <code>G</code> locked bronze gate</sub>
+</div>
+
+### The lift
 
 A lift connects the catacombs (y = 43) to the cavern (y = 30), running through the crust seam.
 It's the only way across the seam other than the ladders inside each region.
 
-**Image to attach here:** `level1-tile-lift-car.png` — the lift car prop.
+<div align="center">
+  <img width="140" alt="Lift car prop" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level1-images/level1-tile-lift-car.png" />
+  <br/>
+  <sub>The lift car that rides between the catacombs and the cavern.</sub>
+</div>
 
-### 2.4 Actors and items
+### Actors and items
 
 | Sprite | Role |
 |---|---|
@@ -70,15 +84,23 @@ It's the only way across the seam other than the ladders inside each region.
 | Bolt | High-terrace pickup near the exit tunnel |
 | Hoplon (shield) | Optional treasury pickup |
 
-**Images to attach here:**
-- `level1-hero-hoplite.png` — player sprite for this map
-- `level1-enemy-skeleton-hoplite.png` — standard enemy
-- `level1-enemy-cerberus.png` — cavern guardian
-- `level1-enemy-shade.png` — cavern enemy
-- `level1-item-key.png` — bronze key
-- `level1-item-chest.png` — vault chest
+<div align="center">
+  <img width="160" alt="Hero hoplite" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level1-images/level1-hero-hoplite.png" />
+  <img width="160" alt="Skeleton hoplite enemy" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level1-images/level1-enemy-skeleton-hoplite.png" />
+  <img width="160" alt="Cerberus enemy" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level1-images/level1-enemy-cerberus.png" />
+  <br/>
+  <sub>Hero (hoplite) &nbsp;&bull;&nbsp; skeleton hoplite, the standard catacomb enemy &nbsp;&bull;&nbsp; Cerberus, the cavern guardian</sub>
+</div>
 
-### 2.5 User flow (the intended route)
+<div align="center">
+  <img width="160" alt="Shade enemy" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level1-images/level1-enemy-shade.png" />
+  <img width="160" alt="Bronze key item" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level1-images/level1-item-key.png" />
+  <img width="160" alt="Vault chest item" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level1-images/level1-item-chest.png" />
+  <br/>
+  <sub>Shade, a cavern enemy &nbsp;&bull;&nbsp; the bronze key &nbsp;&bull;&nbsp; the vault chest that holds it</sub>
+</div>
+
+### User flow (the intended route)
 
 1. Spawn at the stele of the hero before you. Take their xiphos.
 2. East through the spike run under a swinging blade, to a locked bronze gate.
