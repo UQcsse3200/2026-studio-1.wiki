@@ -113,6 +113,5 @@ if (purchased) {
 The Upgrades tab's catalog is synced from the real `UpgradeNode` list on
 setup, replacing a placeholder listing the Shop originally shipped with.
 
-A note on the debug screen
-
+A note on the debug screen:
 There's a separate, developer-only Upgrades screen (opened via the F1 debug terminal, upgrades command) for quickly inspecting tier/countdown state without navigating the Shop. It is deliberately view-only — it was originally purchasable using a mock currency, which meant it could be used to bypass the Shop's real economy entirely. That purchase path was removed; the Shop is now the only way to actually buy an upgrade.
