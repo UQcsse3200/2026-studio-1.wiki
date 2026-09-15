@@ -6,10 +6,6 @@ Enemies (and potentially the player) can perform melee attacks against nearby en
 
 # Melee Attack Component
 
-```
-public MeleeAttackComponent(float range, float cooldown, float knockback) {}
-```
-
 `MeleeAttackComponent` extends `Component` directly. It is responsible for:
 
 - Listening for a `"meleeAttack"` event targeting this entity.
@@ -31,10 +27,6 @@ This can be used for:
 - Enemies with negligible knockback (`knockback = 0`) that simply damage the target on hit
 
 ## Example
-
-```
-new MeleeAttackComponent(1.5f, 1.0f, 2.0f)
-```
 
 (providing `range = 1.5f`, `cooldown = 1.0f`, and `knockback = 2.0f`) creates a melee attack that can hit targets within 1.5 units, can only be used once per second, and pushes the target back with a force of 2.0 on a successful hit.
 
@@ -59,3 +51,22 @@ Fired by `MeleeAttackComponent` after a successful attack (target was in range, 
 # Configuration
 
 Melee attack stats are configured through composition rather than inheritance. An entity config (e.g. `SkeletonConfig extends BaseEntityConfig`) can declare a nullable `MeleeAttackConfig melee` field alongside sibling blocks such as `RangedAttackConfig` and `SpecialAttackConfig`. An enemy that should not perform melee attacks simply leaves this field `null`; an enemy that should, provides a `MeleeAttackConfig` with the desired `range`, `cooldown`, and `knockback` values, which are used to construct the entity's `MeleeAttackComponent` at spawn time.
+
+# Weapon-Sourced Damage (Sprint 2 bug fix)
+
+The component previously computed `weapon.getDamage()` in the constructor but never actually applied it during `attemptAttack()` — melee attacks always used a different damage source. This is now fixed: `resolveAttack()` reads `weapon.getDamage()` at resolution time.
+
+# Charge Multiplier Hook (Sprint 2)
+
+If the entity has a `ChargeComponent` attached, its damage multiplier is applied on top of the weapon's base damage:
+
+```
+public class MeleeAttackComponent extends Component implements CombatBehaviour {
+}
+```
+
+`getDamageMultiplier()` is safe to call unconditionally — it returns `1.0f` (no change) whenever the entity isn't charging, so entities without `ChargeComponent` (the player, Skeleton, Cyclops) are entirely unaffected.
+
+# Who Uses This
+
+Skeleton, Minotaur, Cyclops, Cerberus, and the player all use `MeleeAttackComponent`. Minotaur has a `ChargeComponent` attached and hits this hook directly. Centaur also has a `ChargeComponent` (see [Enemies](Enemies)), but resolves its attacks through `RangedAttackComponent`, not this one — its charge multiplier is applied on the ranged-resolution path instead, documented separately.
