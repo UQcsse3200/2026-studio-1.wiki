@@ -164,7 +164,7 @@ time.
 ## Confirmation
 `confirmSelection` maps `selectedIndex` onto the same events each button's
 click listener already fires (e.g. `resumeClicked`, `restartClicked`,
-`mainMenuClicked`, 'saveClicke', 'settingsClicked', 'audioClicked', 'keybindsClicked' 
+`mainMenuClicked`, `saveClicked`, `settingsClicked`, `audioClicked`, `keybindsClicked`
 for the pause menu), so keyboard and mouse confirmation
 both funnel into the same downstream logic in `PauseMenuActions` /
 `MainMenuActions`. It has no effect when the volume slider is selected.
