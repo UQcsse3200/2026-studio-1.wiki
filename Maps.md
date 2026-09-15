@@ -17,6 +17,7 @@ The Map System provides the spatial foundation for levels: a grid of typed tiles
 
 ### Level 1: Out of the Underworld
 - [Maps Level 1](Maps-Level-1)
+- [Maps Level 2](Maps-Level-2)
 
 ## Contributing a page
 
