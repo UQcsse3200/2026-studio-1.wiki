@@ -14,10 +14,6 @@
   * [On Hit Effect Component](On-Hit-Effect-Component)
   * [Melee Attack Task](Melee-Attack-Task)
 
-<details> 
-<summary>Testing Plans </summary>
-  * [Melee Attack Testing Plan](Melee-Attack-Testing-Plan)
-</details>
 </details>
 
 [PlatformerComponent](PlatformerComponent)
