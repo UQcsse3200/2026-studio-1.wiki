@@ -2,7 +2,11 @@
 
 # Overview
 
-An entity's ability to melee attack (see [Melee Attacks](https://github.com/UQcsse3200/2026-studio-1/wiki/Melee-Attack) needs something to decide *when* an attack should be attempted. `MeleeAttackTask` is a `PriorityTask` that does this for an entity with a `MeleeAttackComponent`: once a target comes within striking distance, it triggers the `meleeAttack` event rather than attacking directly, keeping attack decision-making (this task) and attack execution (`MeleeAttackComponent`) separate. It follows the same `DefaultTask`/`PriorityTask` structure as `ChaseTask`, so it slots into `AITaskComponent`'s priority-based task selection alongside existing tasks without special casing.
+An entity's ability to melee attack (see [Melee Attacks](Melee-Attacks)) needs something to decide *when* an attack should be attempted. 
+
+`MeleeAttackTask` is a `PriorityTask` that does this for an entity with a `MeleeAttackComponent`: once a target comes within striking distance, it triggers the `meleeAttack` event rather than attacking directly, keeping attack decision-making (this task) and attack execution (`MeleeAttackComponent`) separate. 
+
+It follows the same `DefaultTask`/`PriorityTask` structure as `ChaseTask`, so it slots into `AITaskComponent`'s priority-based task selection alongside existing tasks without special casing.
 
 # Melee Attack Task Component
 
@@ -48,7 +52,7 @@ Cooldown readiness is deliberately **not** checked when computing priority — o
 
 ## `meleeAttack`
 
-Triggered by this task on the owning entity, with `target` as payload, once the target is within `attackRange`, off cooldown, and still alive. See [Melee Attacks](https://github.com/UQcsse3200/2026-studio-1/wiki/Melee-Attack) for how `MeleeAttackComponent` resolves this event.
+Triggered by this task on the owning entity, with `target` as payload, once the target is within `attackRange`, off cooldown, and still alive. See [Melee Attacks](Melee-Attacks) for how `MeleeAttackComponent` resolves this event.
 
 # Configuration
 
