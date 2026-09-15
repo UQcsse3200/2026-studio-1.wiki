@@ -1,7 +1,7 @@
 ## Level 1: Out of the Underworld
 
 <div align="center">
-  <img width="397" height="678" alt="image" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level1-images/level1-map-v3.png" />
+  <img width="397" height="678" alt="image" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level1-images/level1-overview.png" />
 </div>
 
 ### Regions
