@@ -2,6 +2,10 @@ The Map System provides the spatial foundation for levels: a grid of typed tiles
 
 ## Pages
 
+### Levels
+- **[Level 1: Out of the Underworld](Maps-Level-1)** | Greek catacombs and the river Styx: regions, tile set, actors, and the intended route.
+- **[Level 2: Climb Mount Olympus](Maps-Level-2)** | the ascent from the foothills to the palace: bands, tile set, actors, and the intended route.
+
 ### Tile-Based Level Map
 - **[Tile-Based Level Map](Tile-Based-Level-Map)** | overview: the format, tile types, and layers.
 - **[Tile-Based Level Map: Technical Reference](Tile-Based-Level-Map-Reference)** | classes, API, file format, and diagrams.
@@ -14,10 +18,6 @@ The Map System provides the spatial foundation for levels: a grid of typed tiles
 
 ### Integration
 - **[Maps Migration Guide](Maps-Migration-Guide)** | what changed when the game moved from `ForestGameArea` to `LevelGameArea`, and how it affects other teams.
-
-### Level 1: Out of the Underworld
-- [Maps Level 1](Maps-Level-1)
-- [Maps Level 2](Maps-Level-2)
 
 ## Contributing a page
 
