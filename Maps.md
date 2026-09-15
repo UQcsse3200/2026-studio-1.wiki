@@ -15,6 +15,9 @@ The Map System provides the spatial foundation for levels: a grid of typed tiles
 ### Integration
 - **[Maps Migration Guide](Maps-Migration-Guide)** | what changed when the game moved from `ForestGameArea` to `LevelGameArea`, and how it affects other teams.
 
+### Level 1: Out of the Underworld
+- [Maps Level 1](Maps-Level-1)
+
 ## Contributing a page
 
 Adding a map-related page? Create your wiki page, then add a bullet to the matching section above so it's discoverable. Keep page names in `Title-Case-With-Hyphens` so the links resolve.
