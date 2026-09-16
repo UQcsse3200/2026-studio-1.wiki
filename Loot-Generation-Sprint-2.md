@@ -20,7 +20,11 @@ Loot in a level is chosen by a weighted loot table and scattered over random gro
 
 **Where loot goes**
 - A map can list its own loot spots under `spawns.loot` in its JSON. Those are always used first, so a map author can place loot by hand.
-- None of the current maps list any, so `LevelGameArea` scatters **8 items over random ground tiles** instead. `LootSpawnFinder` finds every tile loot can rest on: an open tile with a floor, wall or platform directly below it. That rule keeps loot out of walls, out of mid-air and off hazards, and ladder tiles are skipped.
+- None of the current maps list any, so `LevelGameArea` scatters **8 items over random ground tiles** instead. `LootSpawnFinder` finds every tile loot can rest on. A tile counts when:
+  - it is open space, with a floor, wall or platform directly below it, so loot is never inside a wall, floating in mid-air or on a hazard
+  - the tile directly above it is not a floor or wall, so loot never ends up in a gap sealed inside the ground
+  - the player can get to it from their spawn, found by a breadth-first search over the tiles the player can move through, so walled-off pockets are skipped
+  - it is not a ladder tile
 - `LootPlacement.pickRandomSpots` shuffles those tiles and takes 8 different ones, so no two items share a tile.
 - The shield is always placed on the first chosen spot, so it cannot be missed. Every other spot gets one item rolled from the table.
 - A map with no open ground at all falls back to a starter row of one of everything beside the player.
@@ -34,7 +38,7 @@ flowchart TD
     A[Level loads] --> B[Pick a new loot seed and log it]
     B --> C{Does the map list loot spots?}
     C -- yes --> D[Use the map's loot spots]
-    C -- no --> E[LootSpawnFinder finds every open tile standing on ground]
+    C -- no --> E[LootSpawnFinder finds every open, reachable tile standing on ground]
     E --> F[pickRandomSpots takes 8 different tiles at random]
     F --> G{Any tiles found?}
     G -- no --> H[Starter row beside the player]
@@ -48,17 +52,19 @@ flowchart TD
 | Class | Responsibility |
 |---|---|
 | `LootTable` | Weighted, seeded table of potions, weapons and the shield. `createDefault(seed)` builds the standard table |
-| `LootSpawnFinder` | Finds every tile on a map where loot can rest on the ground |
+| `LootSpawnFinder` | Finds every tile on a map where loot can rest on the ground and the player can reach it |
 | `LootPlacement` | Picks random distinct spots, and pairs each spot with a rolled item |
 | `LevelGameArea` | Chooses the spots for a level, logs the seed and spawns the loot |
 
 **Testing**
 - `LootTableTest`: same seed gives the same loot, a different seed gives different loot, entries are picked in proportion to their weight, higher tiers are rarer, every potion can drop, and invalid entries are rejected.
-- `LootSpawnFinderTest`: loot goes on tiles above floors and platforms, never inside walls, in mid-air, on hazards, on ladders or on the bottom row.
+- `LootSpawnFinderTest`: loot goes on tiles above floors and platforms, never inside walls, in mid-air, on hazards, on ladders, on the bottom row, in a gap sealed inside the ground, under a low ceiling, or in a room the player cannot reach. A map with no player spawn still uses every room.
 - `LootPlacementTest`: one item per spot, the requested number of distinct random spots, every candidate used when there are fewer, the same seed picks the same spots, a different seed picks different ones, and the map's own spot list is never reordered.
-- On the real starting map (`level1-greek.json`) the ground rule finds 409 valid tiles spread across the whole level, so loot is spread out rather than bunched together.
+- On the real starting map (`level1-greek.json`) the finder returns 334 valid tiles spread across the whole level, none of them with solid ground above, so loot is spread out and always reachable.
 
-**Known limitation:** the ground rule only checks a tile and the one beneath it, so a tile inside a sealed pocket of wall can still be chosen. Maps that need exact control can list their own loot spots.
+**Known limitation:** reachability follows open tiles rather than jumps, so a ledge the player cannot actually jump up to can still be chosen. Maps that need exact control can list their own loot spots.
+
+**Fixed:** loot used to spawn inside gaps sealed in the ground between a map's areas, because only the tile below a spot was checked. The tile-above and reachability checks were added to fix this ([#194](https://github.com/UQcsse3200/2026-studio-1/issues/194), PR [#195](https://github.com/UQcsse3200/2026-studio-1/pull/195)).
 
 ### Potions and Consumables
 
