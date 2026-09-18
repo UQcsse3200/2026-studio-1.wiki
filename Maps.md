@@ -2,6 +2,9 @@ The Map System provides the spatial foundation for levels: a grid of typed tiles
 
 ## Pages
 
+### Formatting
+- **[Map Format](Map-Format)** | Guide for the "*New*" Map Formatting System
+
 ### Levels
 - **[Level 1: Out of the Underworld](Maps-Level-1)** | Greek catacombs and the river Styx: regions, tile set, actors, and the intended route.
 - **[Level 2: Climb Mount Olympus](Maps-Level-2)** | the ascent from the foothills to the palace: bands, tile set, actors, and the intended route.
