@@ -38,6 +38,7 @@
   * [Reusable Map Components](Reusable-Map-Components)
   * [Collision Layer](Collision-Layer)
   * [Maps Migration Guide](Maps-Migration-Guide)
+  * [Maps Format](Maps-Format)
   * [Level 1: Out of the Underworld](Maps-Level-1)
   * [Level 2: Climb Mount Olympus](Maps-Level-2)
 </details>
