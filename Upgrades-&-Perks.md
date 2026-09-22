@@ -27,12 +27,7 @@ and once it fully expires it resets and can be bought again from scratch.
 ## Team Dependencies
 * **Shop (Team 3):** Owns the Shop window, the card grid, and the real
   currency (`InventoryComponent`). Upgrades' data plugs into their existing
-  catalog/purchase system rather than building a separate one.
-* **Combat:** `CombatStatsComponent` fires an `"enemyKilled"` event on the
-  attacker whenever something dies — this is what Regen on Kill listens
-  for, and what expires the kill-count-based Action upgrades.
-* **Pause Menu / Death Screen:** Upgrade timers read `PauseMenuComponent`
-  and `DeathStateComponent` directly to freeze correctly.
+  catalog/purchase system rather than a separate one.
 
 ## Behind The Scenes
 
@@ -42,13 +37,12 @@ Movement), and one of two expiry types:
 
 ```
 Buy once -> Tier 1, active for 5 kills.
-Buy again before it expires -> Tier 2, active for 8 kills (not just 5 again).
+Buy again before it expires -> Tier 2, active for 8 kills.
 Kills run out -> resets fully to Tier 0, buyable again from Tier 1.
 ```
 
 TIME-based upgrades work the same way, but with seconds instead of kills —
-and critically, each tier *adds* to whatever time is currently remaining,
-rather than resetting to a flat total:
+and critically, each tier *adds* to whatever time is currently remaining:
 
 ```
 Buy with 4s left, +10s increment -> 14s remaining (not a flat "10" or "20").
@@ -78,22 +72,6 @@ time it fires:
 ```
 player.getEvents().addListener("enemyKilled", this::onEnemyKilled);
 ```
-
-### Freezing timers on pause/death
-Upgrade timers are ticked every frame, but the tick is skipped entirely —
-not reset, just skipped — whenever the game is paused or the player is
-dead:
-
-```
-if (!paused && !playerDead) {
-  node.tickTime(delta);
-}
-```
-
-Since the countdown value is never touched while frozen, it naturally
-resumes from the exact same number once both conditions clear again — no
-separate "resume" logic needed.
-
 ### Shop integration
 `ShopDisplay` doesn't know anything about upgrade tiers or effects
 directly — it calls `UpgradeNode.purchaseNextTier()` on a successful real
