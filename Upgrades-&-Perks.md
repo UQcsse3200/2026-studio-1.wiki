@@ -24,6 +24,16 @@ and once it fully expires it resets and can be bought again from scratch.
   moment it activates or changes tier, and reverses that effect the moment
   it expires.
 
+## The 5 Upgrades
+
+| Upgrade | Category | Tiers | Effect per tier | Expires by |
+|---|---|---|---|---|
+| Sword Damage | Action | 3 | +5 / +10 / +15 base attack (replaces, doesn't stack) | Kills (2 / 5 / 8) |
+| Attack Speed | Action | 3 | Attack cooldown ×0.8 / ×0.6 / ×0.4 | Kills (2 / 5 / 8) |
+| Shield Durability | Defence | 3 | Absorbs the next 3 / 5 / 8 hits, no health lost | Time (or absorbing all hits) |
+| Regen on Kill | Defence | 2 | Heals 5 / 10 HP on every kill, capped at max health | Time |
+| Player Speed+ | Movement | 3 | Movement speed ×1.15 / ×1.3 / ×1.5 | Time |
+
 ## Team Dependencies
 * **Shop (Team 3):** Owns the Shop window, the card grid, and the real
   currency (`InventoryComponent`). Upgrades' data plugs into their existing
