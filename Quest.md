@@ -193,7 +193,7 @@ In the function to clear the quest type, make sure to set the (quest-type)QuestT
 
 For checking the progress of the quest, it should just make sure that the (quest-type)QuestTracker at index NPCID isn't null and then call the quest-type function for checking the progress.
 
-##Letting the quest be displayed from the quest-box
+## Letting the quest be displayed from the quest-box
 In the update method of `QuestDisplay` make sure to get(quest-type)Quests and then write a for loop to display them similar to how the JumpQuest does it in the code now:
 
 ````
