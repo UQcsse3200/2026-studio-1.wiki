@@ -87,6 +87,7 @@ if (purchased) {
 
 The Upgrades tab's catalog is synced from the real `UpgradeNode` list on
 setup, replacing a placeholder listing the Shop originally shipped with.
+
 ---
 
 # Perks
