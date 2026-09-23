@@ -31,7 +31,7 @@ You can use the navigation bar on the right to find the page you're looking for.
 
 * [Pause Menu](https://github.com/UQcsse3200/2026-studio-1/wiki/Pause-Menu)
 
-* [Perks and Upgrades](https://github.com/UQcsse3200/2026-studio-1/wiki/Upgrades-&-Perks)
+* [Upgrades and Perks](https://github.com/UQcsse3200/2026-studio-1/wiki/Upgrades-&-Perks)
 
 ## Game Engine Links:
 * Entities and Components
