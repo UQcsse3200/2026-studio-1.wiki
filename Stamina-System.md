@@ -72,6 +72,11 @@ The current stamina value is sent through the entity event system using the `upd
 
 The stamina display uses this value to update the stamina bar shown to the player.
 
+## UML Diagram
+
+<img width="501" height="466" alt="image" src="https://github.com/user-attachments/assets/a0ec4091-d6be-4a94-9356-d82ddb9c76f2" />
+
+
 ## Testing
 
 Unit tests have been implemented for the `StaminaComponent`.
