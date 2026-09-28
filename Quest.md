@@ -127,24 +127,143 @@ public static void clearJumpQuest(int NPCId){
 The `QuestGiverComponent` is now able to take on a new quest because it's old one has been cleared.
 
 ## How the quests are displayed
-Note: Currently there is only one hard coded quest that is attached to the `QuestDisplay` component but in the real game, the quest-box will take several active quests from the `Quest` class.
 
-The `QuestDisplay` component creates the UI background through the addActors() function while the component checks every update for new quests to display and draw onto the box. Here's how that looks in code.
+The `QuestDisplay` component creates the UI background through the `refreshQuestTable` function while the component checks every update for new quests to display and draw onto the box. Here's how that looks in code.
 
 ````
-@Override
-  public void update(){
+ /** Updates the quest list and handles the quest menu toggle. */
+  @Override
+  public void update() {
+
     jumpQuestsToDisplay = Quest.getJumpQuests();
+    enemiesKilledQuestsToDisplay = Quest.getEnemiesKilledQuests();
+    goldSpentQuestsToDisplay = Quest.getGoldSpentQuests();
+    shieldsCollectedQuestsToDisplay = Quest.getShieldsCollectedQuests();
+
+    refreshQuestTable();
+  }
+/** Refreshes the completed and remaining quest sections. */
+private void refreshQuestTable() {
     questTable.clear();
-    addActors();
-    if(jumpQuestsToDisplay!= null) {
-      for (int i = 0; i < jumpQuestsToDisplay.size(); i++) {
-        if(jumpQuestsToDisplay.get(i)!=null) {
-          jumpQuestsToDisplay.get(i).checkGlobalJumps();
-          Label questToDisplay = new Label("Jump Quest: " + jumpQuestsToDisplay.get(i).checkQuestProgress()+"%", skin);
-          questTable.add(questToDisplay).left().padTop(i * 5).row();
+
+    Label title = new Label("QUEST", skin, "large");
+    questTable.add(title).left().padBottom(10f).row();
+
+    // Completed quests section
+    Label completedTitle = new Label("COMPLETED", skin);
+    questTable.add(completedTitle).left().padBottom(5f).row();
+
+    if (!completedJumpQuests.isEmpty()) {
+      for (JumpQuest quest : completedJumpQuests) {
+        Label completedQuest = new Label("✓ Jump Quest", skin);
+        questTable.add(completedQuest).left().row();
+      }
+    }
+    if (!completedEnemiesKilledQuest.isEmpty()) {
+      for (EnemiesKilledQuest quest : completedEnemiesKilledQuest) {
+        Label completedQuest = new Label("✓ Enemies Killed Quest", skin);
+        questTable.add(completedQuest).left().row();
+      }
+    }
+    if (!completedGoldSpentQuest.isEmpty()) {
+      for (GoldSpentQuest quest : completedGoldSpentQuest) {
+        Label completedQuest = new Label("✓ Gold Spent Quest", skin);
+        questTable.add(completedQuest).left().row();
+      }
+    }
+    if (!completedShieldsCollectedQuest.isEmpty()) {
+      for (ShieldsCollectedQuest quest : completedShieldsCollectedQuest) {
+        Label completedQuest = new Label("✓ Shields Collected Quest", skin);
+        questTable.add(completedQuest).left().row();
+      }
+    }
+    if (completedEnemiesKilledQuest.isEmpty()
+        && completedJumpQuests.isEmpty()
+        && completedGoldSpentQuest.isEmpty()
+        && completedShieldsCollectedQuest.isEmpty()) {
+      Label noCompleted = new Label("No completed quests", skin);
+      questTable.add(noCompleted).left().row();
+    }
+
+    // Remaining quests section
+    Label remainingTitle = new Label("REMAINING", skin);
+    questTable.add(remainingTitle).left().padTop(10f).padBottom(5f).row();
+
+    boolean hasRemainingQuests = false;
+
+    if (jumpQuestsToDisplay != null) {
+      for (JumpQuest quest : jumpQuestsToDisplay) {
+        if (quest != null) {
+
+          int progress = quest.checkQuestProgress();
+
+          if (progress >= 100) {
+            completedJumpQuests.add(quest);
+          } else {
+            hasRemainingQuests = true;
+
+            Label questToDisplay = new Label("• Jump Quest - " + progress + "%", skin);
+
+            questTable.add(questToDisplay).left().row();
+          }
         }
       }
+    }
+    if (enemiesKilledQuestsToDisplay != null) {
+      for (EnemiesKilledQuest quest : enemiesKilledQuestsToDisplay) {
+        if (quest != null) {
+
+          int progress = quest.checkQuestProgress();
+
+          if (progress >= 100) {
+            completedEnemiesKilledQuest.add(quest);
+          } else {
+            hasRemainingQuests = true;
+            Label questToDisplay = new Label("• Enemies Killed Quest - " + progress + "%", skin);
+
+            questTable.add(questToDisplay).left().row();
+          }
+        }
+      }
+    }
+    if (goldSpentQuestsToDisplay != null) {
+      for (GoldSpentQuest quest : goldSpentQuestsToDisplay) {
+        if (quest != null) {
+
+          int progress = quest.checkQuestProgress();
+
+          if (progress >= 100) {
+            completedGoldSpentQuest.add(quest);
+          } else {
+            hasRemainingQuests = true;
+            Label questToDisplay = new Label("• Gold Spent Quest - " + progress + "%", skin);
+
+            questTable.add(questToDisplay).left().row();
+          }
+        }
+      }
+    }
+    if (shieldsCollectedQuestsToDisplay != null) {
+      for (ShieldsCollectedQuest quest : shieldsCollectedQuestsToDisplay) {
+        if (quest != null) {
+
+          int progress = quest.checkQuestProgress();
+
+          if (progress >= 100) {
+            completedShieldsCollectedQuest.add(quest);
+          } else {
+            hasRemainingQuests = true;
+            Label questToDisplay = new Label("• Shields Collected Quest - " + progress + "%", skin);
+
+            questTable.add(questToDisplay).left().row();
+          }
+        }
+      }
+    }
+
+    if (!hasRemainingQuests) {
+      Label noRemaining = new Label("No remaining quests", skin);
+      questTable.add(noRemaining).left().row();
     }
   }
 ````
@@ -194,23 +313,72 @@ In the function to clear the quest type, make sure to set the (quest-type)QuestT
 For checking the progress of the quest, it should just make sure that the (quest-type)QuestTracker at index NPCID isn't null and then call the quest-type function for checking the progress.
 
 ## Letting the quest be displayed from the quest-box
-In the update method of `QuestDisplay` make sure to get(quest-type)Quests and then write a for loop to display them similar to how the JumpQuest does it in the code now:
-
+You will need to add an ArrayList of quests to display and a Set of completed quests.
+````
+  private ArrayList<JumpQuest> jumpQuestsToDisplay;
+  private ArrayList<EnemiesKilledQuest> enemiesKilledQuestsToDisplay;
+  private ArrayList<GoldSpentQuest> goldSpentQuestsToDisplay;
+  private ArrayList<ShieldsCollectedQuest> shieldsCollectedQuestsToDisplay;
+  //Your quest ArrayList goes here
+````
+````
+  private final Set<JumpQuest> completedJumpQuests = new HashSet<>();
+  private final Set<EnemiesKilledQuest> completedEnemiesKilledQuest = new HashSet<>();
+  private final Set<GoldSpentQuest> completedGoldSpentQuest = new HashSet<>();
+  private final Set<ShieldsCollectedQuest> completedShieldsCollectedQuest = new HashSet<>();
+  //Your quest Set goes here
+````
+In the `create()` function, set your ArrayList there:
 ````
 @Override
-  public void update(){
+  public void create() {
+    super.create();
     jumpQuestsToDisplay = Quest.getJumpQuests();
-    questTable.clear();
-    addActors();
-    if(jumpQuestsToDisplay!= null) {
-      for (int i = 0; i < jumpQuestsToDisplay.size(); i++) {
-        if(jumpQuestsToDisplay.get(i)!=null) {
-          jumpQuestsToDisplay.get(i).checkGlobalJumps();
-          Label questToDisplay = new Label("Jump Quest: " + jumpQuestsToDisplay.get(i).checkQuestProgress()+"%", skin);
-          questTable.add(questToDisplay).left().padTop(i * 5).row();
+    enemiesKilledQuestsToDisplay = Quest.getEnemiesKilledQuests();
+    goldSpentQuestsToDisplay = Quest.getGoldSpentQuests();
+    shieldsCollectedQuestsToDisplay = Quest.getShieldsCollectedQuests();
+    //Your ArrayList goes here
+````
+Do the same in the `update()` function.
+````
+/** Updates the quest list and handles the quest menu toggle. */
+  @Override
+  public void update() {
+
+    jumpQuestsToDisplay = Quest.getJumpQuests();
+    enemiesKilledQuestsToDisplay = Quest.getEnemiesKilledQuests();
+    goldSpentQuestsToDisplay = Quest.getGoldSpentQuests();
+    shieldsCollectedQuestsToDisplay = Quest.getShieldsCollectedQuests();
+    //Put your ArrayList here
+````
+In the refreshQuestList function, add in this for your completedXQuests at the top to display completed quests.
+````
+if (!completedXQuests.isEmpty()) {
+      for (XQuests quest : completedXQuests) {
+        Label completedQuest = new Label("✓ X Quest", skin);
+        questTable.add(completedQuest).left().row();
+      }
+    }
+````
+Later on in the function, add in this for your X in-progress quests.
+````
+if (XQuestsToDisplay != null) {
+      for (XQuest quest : XQuestsToDisplay) {
+        if (quest != null) {
+
+          int progress = quest.checkQuestProgress();
+
+          if (progress >= 100) {
+            completedXQuests.add(quest);
+          } else {
+            hasRemainingQuests = true;
+
+            Label questToDisplay = new Label("• X Quest - " + progress + "%", skin);
+
+            questTable.add(questToDisplay).left().row();
+          }
         }
       }
     }
-  }
 ````
 If you're having trouble following this (which is genuinely understandable) then please look towards how the JumpQuest is implemented in the game and use that as a reference for creating your new quest-type.
