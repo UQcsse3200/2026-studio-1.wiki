@@ -130,3 +130,22 @@ Tests were created to ensure the following:
 - If an enemy dies, it should drop loot
 - An enemy's death event triggers the disposal of that enemy
 - An enemy's death event still triggers the disposal of that enemy if it does not have an `ItemDropComponent`
+
+# Spawning Enemies with the Terminal
+
+To spawn enemies with the terminal, the `spawn` command must be used.
+The spawn command spawns an enemy of the type given in the first argument after the `spawn` keyword.
+All enemies spawned with this method will be spawned at the player's current position.
+
+Example use:
+- Press `F1` to enable the terminal.
+- Type "spawn skeleton" making the terminal display `>spawn skeleton`.
+- Press `Enter` and the skeleton should spawn at exactly the players position.
+
+Spawn type arguments are determined by the current map, with the core group of enemies being:
+- 'skeleton' or 'enemy-skeleton-hoplite'
+- 'rangedskeleton' or 'ranged-skeleton'
+- 'cyclops'
+- 'minotaur'
+- 'centaur' or 'enemy-centaur'
+- And even 'npc:traveler' works as their entity is spawned in the same manner.
