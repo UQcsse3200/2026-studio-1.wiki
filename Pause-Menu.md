@@ -6,7 +6,7 @@ Players can:
 - resume the game
 - restart the current level
 - quit to the main menu
-- change settings (for now only volume)
+- change settings
 - check key binds for the game
 - save game state
 
