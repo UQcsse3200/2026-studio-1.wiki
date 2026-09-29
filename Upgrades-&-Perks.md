@@ -105,16 +105,18 @@ setup, replacing a placeholder listing the Shop originally shipped with.
 ## Overview
 A permanent, milestone-earned achievement system, entirely separate from
 Upgrades. A Perk unlocks once and stays unlocked forever — there's no
-buying, no expiry, no currency involved. Progress is tracked automatically
-as the player does things in the game (e.g. dashing, killing enemies) and
+buying, no expiry, no currency involved. Progress will be tracked through the
+quest tracking system which will help in tracking statistics such as the player 
+does things in the game (e.g. dashing, killing enemies) and
 persists across sessions, the same way a game console's achievements do.
 
 ## Core Workflow
-* **Progress:** Gameplay code reports progress toward a milestone with a
-  single call, e.g. `PerkService.recordEvent("dashUsed", 1)`, wherever a
-  dash actually happens.
+* **Progress:** Through the quest tracking system, every action is registered with
+   system and calls the unlocking perk function for checking if the action amount
+   has surpassed the threshold or not.
 * **Unlocking:** Once a Perk's progress reaches its threshold, it unlocks
-  automatically and stays unlocked — there's no way to lose it again.
+  automatically and stays unlocked — there's no way to lose it again (other than 
+  the terminal command added for testing).
 * **Persistence:** Progress and unlock state are saved to disk immediately
   after every update, so they survive closing and reopening the game.
 * **Viewing:** `PerksMenuDisplay` shows every defined Perk with its current
@@ -162,8 +164,5 @@ prefs.putBoolean(perk.getId() + ".unlocked", perk.isUnlocked());
 ```
 
 ### Currently defined Perks
-* **Dash Novice** — use dash 10 times
-* **Dash Master** — use dash 100 times
-* **Wall Jumper** — perform 25 wall jumps
-* **Slayer** — defeat 50 enemies
-* **Boss Hunter** — defeat 5 bosses
+* **shieldMaster** - use shield 5 times
+* **thickSkin** - kill 10 enemies
