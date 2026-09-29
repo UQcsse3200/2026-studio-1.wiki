@@ -148,4 +148,4 @@ Spawn type arguments are determined by the current map, with the core group of e
 - 'cyclops'
 - 'minotaur'
 - 'centaur' or 'enemy-centaur'
-- And even 'npc:traveler' works as their entity is spawned in the same manner.
+- And even 'npc:traveler' would work as their entity is spawned in the same manner, but the terminal does not allow `:` characters.
