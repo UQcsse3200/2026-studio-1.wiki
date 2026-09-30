@@ -102,8 +102,7 @@ The stamina display uses this value to update the stamina bar shown to the playe
 
 ## UML Diagram
 
-<img width="501" height="466" alt="image" src="https://github.com/user-attachments/assets/a0ec4091-d6be-4a94-9356-d82ddb9c76f2" />
-
+<img width="683" height="373" alt="image" src="https://github.com/user-attachments/assets/e2e7ebab-dfed-4898-8867-c97bb2e9fe2b" />
 
 ## Testing
 
