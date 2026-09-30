@@ -104,6 +104,9 @@ The stamina display uses this value to update the stamina bar shown to the playe
 
 <img width="683" height="373" alt="image" src="https://github.com/user-attachments/assets/e2e7ebab-dfed-4898-8867-c97bb2e9fe2b" />
 
+## Sequence Diagram 
+
+
 ## Testing
 
 Unit tests have been implemented for the `StaminaComponent`.
