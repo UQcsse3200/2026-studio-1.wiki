@@ -2,7 +2,7 @@
 
 ## Overview
 
-The Stamina System allows the player to manage a limited stamina resource while using movement abilities. Stamina is consumed when the player jumps or dashes and regenerates over time after stamina has been used.
+The Stamina System allows the player to manage a limited stamina resource while using movement abilities. Stamina is consumed when the player jumps, dashes, slides and attacks and then regenerates over time after stamina has been used.
 
 The stamina value is displayed through the game's UI so that the player can monitor their remaining stamina.
 
@@ -10,7 +10,9 @@ The stamina value is displayed through the game's UI so that the player can moni
 
 - Stamina has a maximum value of **100**.
 - Jumping consumes **10 stamina**.
-- Dashing consumes **20 stamina**.
+- Dashing consumes **20 stamina**. 
+- Attacking consumes **5 stamina**.
+- Sliding consumes **15 stamina**.
 - Stamina cannot decrease below **0**.
 - The player cannot perform a stamina-consuming movement action when they do not have enough stamina.
 - Stamina regeneration is delayed after stamina is consumed.
@@ -39,6 +41,8 @@ The stamina system uses the following values:
 | Maximum Stamina | 100 |
 | Jump Cost | 10 |
 | Dash Cost | 20 |
+| Slide Cost | 15 |
+| Attack Cost | 5 |
 | Regeneration Rate | 5 per second |
 | Regeneration Delay | 3 seconds |
 
