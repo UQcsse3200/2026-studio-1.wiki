@@ -64,11 +64,35 @@ If there is insufficient stamina, the jump is not performed.
 
 This check also applies to wall jumps and double jumps.
 
+
 ### Dash Integration
 
 The dash system checks the player's available stamina before performing a dash.
 
 A successful dash consumes **20 stamina**. If the player has less than the required stamina, the dash cannot be performed.
+
+
+### Attack Integration
+
+The attack system checks the player's available stamina before performing an attack.
+
+A successful attack consumes 5 stamina. If the player does not have at least 5 stamina, the attack is not performed.
+
+The stamina check occurs before the existing attack functionality, including melee damage, weapon attacks, and the attack cooldown.
+
+The existing attack cooldown remains unchanged.
+
+
+### Slide Integration
+
+The slide system checks the player's available stamina when the slide begins.
+
+A successful slide consumes 15 stamina. If the player does not have enough stamina, the slide is not performed.
+
+Stamina is consumed once when the slide starts rather than continuously throughout the slide. The existing slide duration and movement behaviour remain unchanged.
+
+The slide is triggered by the player's L-Shift input.
+
 
 ### UI Integration
 
@@ -101,20 +125,35 @@ The tests cover:
 The regeneration test accounts for the regeneration delay before stamina begins recovering.
 
 ## Current Behaviour
+-The current stamina flow is:
 
-The current stamina flow is:
+-The player starts with 100 stamina.
 
-1. The player starts with **100 stamina**.
-2. Jumping consumes **10 stamina**.
-3. Dashing consumes **20 stamina**.
-4. Stamina cannot fall below **0**.
-5. After stamina is consumed, regeneration is delayed for **3 seconds**.
-6. After the delay, stamina regenerates at **5 per second**.
-7. Regeneration stops when stamina reaches **100**.
-8. Movement actions requiring stamina are prevented when insufficient stamina is available.
+-Jumping consumes 10 stamina.
+
+-Dashing consumes 20 stamina.
+
+-Attacking consumes 5 stamina.
+
+-Sliding using L-Shift consumes 15 stamina.
+
+-Stamina cannot fall below 0.
+
+-After stamina is consumed, regeneration is delayed for 3 seconds.
+
+-After the delay, stamina regenerates at 5 stamina per second.
+
+-Regeneration stops when stamina reaches 100.
+
+-Jumping, dashing, attacking, and sliding are prevented when the player does not have enough stamina for the respective action.
+The stamina UI is updated whenever the stamina value changes.
 
 ## Future Improvements
 
-- Integrate stamina consumption with the **Shift/slide movement**.
-- Further balance stamina costs and regeneration values based on gameplay testing.
-- Improve visual feedback when the player does not have enough stamina to perform an action.
+-Further balance stamina costs and regeneration values based on gameplay testing.
+
+-Improve visual feedback when the player does not have enough stamina to perform an action.
+
+-Improve the visual feedback associated with stamina regeneration and depletion.
+
+-Add additional stamina-related gameplay mechanics if required by future game features.
