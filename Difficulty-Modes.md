@@ -1,5 +1,3 @@
-# Difficulty Modes
-
 ## Overview
 Before a run starts, the player picks **Easy**, **Normal** or **Hard**. The choice changes how tough every enemy the map spawns is: its health, how hard it hits, how often it attacks, and how much gold it drops. The player's own character is the same in every mode.
 
