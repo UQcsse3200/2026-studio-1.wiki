@@ -25,6 +25,7 @@
 
 * [Loot Generation](Loot-Generation)
 * [Loot Generation Sprint 2](Loot-Generation-Sprint-2)
+* [Loot Generation Sprint 3](Loot-Generation-Sprint-3)
 * [Potions](Potions)
 </details>
 
