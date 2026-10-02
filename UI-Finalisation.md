@@ -56,6 +56,8 @@ The skin assets include:
 - `font-subtitle-export.fnt`
 - `font-title-export.fnt`
 
+<img width="1586" height="992" alt="Ascent bg" src="https://github.com/user-attachments/assets/b5870341-0c3c-4768-a029-d66e69e77176" />
+
 The shared UI skin is loaded by `UIComponent`:
 
 ```java
