@@ -68,6 +68,10 @@ public static boolean logJumpQuest(int NPCId, int jumpsToDo){
 ````
 As we can see, the static `Quest` class check if the `QuestGiverComponent` as has a quest active and if not, allocates them a quest through the `jumpQuestTracker` using their uniqueNPCID.
 
+Here's a UML sequence diagram to help you understand better:
+
+![UML sequence diagram for logging a JumpQuest](https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/UML%20sequence%20diagram%20for%20logging%20a%20JumpQuest.drawio.png)
+
 ## Checking if a quest is complete
 What happens here is that the `QuestGiverComponent` makes a call to the static `Quest` class and that class makes a call to the QuestGiverComponent's allocated quest which recursively returns the progress amount as a percentage. Here's how that looks in code (taking the JumpQuest as a example).
 ````
