@@ -7,7 +7,7 @@ Before a run starts, the player picks **Easy**, **Normal** or **Hard**. The choi
 - The choice lasts for the rest of the session. **Try Again** after dying keeps the same difficulty. To change it, return to the main menu and press Start again.
 
 ## Difficulty values
-Each mode is a set of multipliers. The enemy multipliers are applied to an enemy's own starting stats when it spawns.
+Each mode is a set of multipliers. The enemy multipliers are applied to an enemy's own starting stats when it spawns, and the Regen multiplier is applied to the player's Regen on Kill heal.
 
 | Multiplier | Easy | Normal | Hard |
 |---|---|---|---|
@@ -28,6 +28,16 @@ Results are rounded to whole numbers. For the enemies currently placed in the le
 | Attack cooldown (both) | 6.25s | 5s | 4s |
 | Gold per kill | 3 | 3 | 5 |
 
+## How it works
+The feature is three small classes in `com.csse3200.game.difficulty`, plus the selection screen.
+
+- **`Difficulty`**: an enum holding each mode's five multipliers (four for enemies, one for Regen on Kill). It is read-only, so tuning one mode can't change another.
+- **`DifficultyService`**: remembers the current choice (default `NORMAL`). It is a plain static holder rather than a `ServiceLocator` service, because `ServiceLocator.clear()` runs on every screen change and would reset the choice between the menu and the game.
+- **`DifficultyScaler`**: applies the current multipliers to one enemy. It is called from `EntitySpawnRegistry.create()`, the single point every map enemy is built through, so no enemy factory needs to know difficulty exists. Only entities that can attack (melee, ranged or touch) are scaled, so friendly NPCs built through the registry, such as the Traveler, are left unchanged.
+- **Regen on Kill**: `UpgradesDisplay` reads the current difficulty when Regen on Kill heals, and multiplies the heal by `regenHealMultiplier`.
+- **Selection screen**: `DifficultySelectScreen` with its display, input and actions components. Confirming a mode calls `DifficultyService.setCurrent(...)` before the game screen loads, so the level's enemies are built with that difficulty.
+
+Melee enemies need one extra step. Before every swing, `MeleeAttackComponent` reads its weapon's damage and overwrites the attacker's attack stat, which would throw away a value scaled at spawn. So the scaler also sets a `damageMultiplier` on the melee component, and that multiplier is applied to the weapon damage on every swing. Ranged arrows and touch attacks read the attack stat directly and need nothing extra.
 
 ```mermaid
 classDiagram
@@ -113,6 +123,6 @@ classDiagram
 
 ## Design decisions
 - **One set of multipliers for every enemy.** Each enemy keeps its own base stats and is scaled by the same factor, so a tougher enemy stays proportionally tougher in every mode.
-- **The player's stats are not scaled.** Higher enemy damage already cuts how many hits the player survives (10 skeleton hits on Normal, 7 on Hard). Lowering player health as well would compound with that, and the heart display, which assumes 100 health, would also need reworking.
-- **Multipliers are checked against real numbers.** Every enemy drops 3 gold, so a small multiplier disappears in rounding. Hard's original ×1.15 gave 3.45, which rounds to 3, the same as Normal. Hard now uses ×1.5 so the extra gold is visible (5 gold).
+- **The player is not scaled.** Higher enemy damage already cuts how many hits the player survives (10 skeleton hits on Normal, 7 on Hard). Lowering player health as well would compound with that, and the heart display, which assumes 100 health, would also need reworking.
+- **Multipliers are checked against real numbers.** Every enemy drops 3 gold, so a small multiplier disappears in rounding. Hard's original ×1.15 gave 3.45, which rounds to 3, the same as Normal. Hard now uses ×1.5 so the reward is visible (5 gold).
 - **Hard's reward is extra healing, not just extra gold.** Counted per sword hit, Hard's extra gold only pays for the extra hits it takes, since Normal and Hard both pay 1 coin per hit. So it doesn't reward the extra risk of bigger enemy hits. Instead, Regen on Kill heals 50% more on Hard, which directly offsets that risk.
