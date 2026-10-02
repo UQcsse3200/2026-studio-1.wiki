@@ -28,16 +28,6 @@ Results are rounded to whole numbers. For the enemies currently placed in the le
 | Attack cooldown (both) | 6.25s | 5s | 4s |
 | Gold per kill | 3 | 3 | 5 |
 
-## How it works
-The feature is three small classes in `com.csse3200.game.difficulty`, plus the selection screen.
-
-- **`Difficulty`**: an enum holding each mode's multipliers (four for enemies, one for Regen on Kill). It is read-only, so tuning one mode can't change another.
-- **`DifficultyService`**: remembers the current choice (default `NORMAL`). It is a plain static holder rather than a `ServiceLocator` service, because `ServiceLocator.clear()` runs on every screen change and would reset the choice between the menu and the game.
-- **`DifficultyScaler`**: applies the current multipliers to one enemy. It is called from `EntitySpawnRegistry.create()`, the single point every map enemy is built through, so no enemy factory needs to know difficulty exists. Only entities that can attack (melee, ranged or touch) are scaled, so friendly NPCs built through the registry, such as the Traveler, are left unchanged.
-- **Regen on Kill**: `UpgradesDisplay` reads the current difficulty when Regen on Kill heals, and multiplies the heal by `regenHealMultiplier`.
-- **Selection screen**: `DifficultySelectScreen` with its display, input and actions components. Confirming a mode calls `DifficultyService.setCurrent(...)` before the game screen loads, so the level's enemies are built with that difficulty.
-
-Melee enemies need one extra step. Before every swing, `MeleeAttackComponent` reads its weapon's damage and overwrites the attacker's attack stat, which would throw away a value scaled at spawn. So the scaler also sets a `damageMultiplier` on the melee component, and that multiplier is applied to the weapon damage on every swing. Enemies with no weapon already take their damage from the attack stat scaled at spawn, so the multiplier is skipped for them to avoid scaling twice. Ranged arrows and touch attacks also read the attack stat directly and need nothing extra.
 
 ```mermaid
 classDiagram
