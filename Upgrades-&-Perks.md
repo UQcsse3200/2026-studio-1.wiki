@@ -109,6 +109,8 @@ buying, no expiry, no currency involved. Progress will be tracked through the
 quest tracking system which will help in tracking statistics such as the player 
 does things in the game (e.g. dashing, killing enemies) and
 persists across sessions, the same way a game console's achievements do.
+A player can have at most two active perks throughout the game and can change 
+between which perks to activate whenever they die or in the main menu.
 
 ## Core Workflow
 * **Progress:** Through the quest tracking system, every action is registered with
@@ -164,5 +166,14 @@ prefs.putBoolean(perk.getId() + ".unlocked", perk.isUnlocked());
 ```
 
 ### Currently defined Perks
-* **shieldMaster** - use shield 5 times
+* **shieldMaster** - collect shield 5 times
+- Extends the shield duration by 10 seconds whenever is set active.
+
 * **thickSkin** - kill 10 enemies
+- Increases player health points by 50 (150 total HP) whenever is set active.
+
+* **snatcher** - spend 120 gold coins in shop
+- Increases loot drop on killing enemies when set active.
+
+* **timelord** - find the turtle
+- Gives player a special ability to pause the time for 5 seconds when set active.
