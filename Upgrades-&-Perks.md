@@ -137,7 +137,8 @@ PerkService.recordEvent("dashUsed", 1);
 
 If no Perk is currently listening for that event key, this is simply a
 no-op — gameplay code never needs to know or care whether a Perk system
-exists for what it just did.
+exists for what it just did. This is exactly what quest on completion calls
+to unlock a perk for the player to activate.
 
 ### Adding a new Perk needs almost no code
 Because Perks are just data (an id, name, description, an event key to
