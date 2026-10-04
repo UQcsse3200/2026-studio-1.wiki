@@ -7,6 +7,17 @@ Using the Platform Base NPC Factory, NPCs built with the purpose of existing and
 This is largely thanks to the _PlatformWanderTask_, which extends off WanderTask to replicate its behavior in a horizontally based game environment.
 Using dual raycasts downwards, the ground can be detected by the entity using the task and reset its wandering starting point from the ground instead of the air. It also waits to be grounded before attempting to move, and attempts to stay on the ground while it's on a platform.
 The Platform Wander Task, and by extension the Platform Base NPC, are built around the use of the Physics Engine's gravity, and therefore will have unintended effects in environments without it.
+
+#### UML Diagrams:
+AI Task UML Class Diagram:
+<p align="center">
+<img src="https://github.com/UQcsse3200/2026-studio-1/blob/enemies/assets/wiki/Enemies/AITaskUMLDiagram.png" width="500">
+</p>
+Task Component UML Class Diagram:
+<p align="center">
+<img src="https://github.com/UQcsse3200/2026-studio-1/blob/enemies/assets/wiki/Enemies/ComponentTaskUMLDiagram.png" width="500">
+</p>
+
 #### Tests:
 JUnit tests have mock components and services to ensure that gravity has an effect on the NPC and is working as intended.
 JUnit also tests PlatformWanderTask for the wanderStart event is still sent just as if it were its superclass.
