@@ -49,6 +49,14 @@ Examples:
 - **Sword:** each tier has more damage, reach and knockback.
 - **Dagger:** a dagger turns into a sword on its first upgrade (tier 1 dagger, then tier 2 sword, then tier 3 sword).
 
+A stone used on the tier 1 bow: the HUD shows a tier 2 bow, and one shot fires 5 arrows in a spread.
+
+![Tier 2 bow firing five arrows](images/loot-sprint-3/upgrade-stone-bow-tier2.png)
+
+A stone used on 20 tier 1 daggers: they become 20 tier 2 swords, split into two stacks of 10 because a sword stack holds 10.
+
+![Daggers upgraded into two stacks of tier 2 swords](images/loot-sprint-3/upgrade-stone-dagger-to-sword.png)
+
 ### Rules
 
 - **One stone upgrades the whole stack.** 20 tier 1 daggers become 20 tier 2 swords, not one sword.
@@ -96,6 +104,10 @@ The death drop is done by `DeathLootDropComponent` on the player (merged in [#26
 - The drop waits until after the current physics step. Death can be triggered from inside a Box2D collision callback, such as an enemy's touch attack, and the physics world is locked during that callback, so creating loot bodies there would fail.
 - On **Try Again**, the dead hero is removed and a brand-new hero is created in the same room, so it starts with a fresh inventory, not the old one. Because the room is kept, the dropped loot stays where the hero died. Dropped loot never despawns.
 
+The new hero walking back to the previous hero's loot, still lying where they died:
+
+![Dropped loot at the death spot](images/loot-sprint-3/death-loot-pile.png)
+
 The loot-side design for this was worked out in [#258](https://github.com/UQcsse3200/2026-studio-1/pull/258), which was closed once #263 delivered the same behaviour.
 
 ## Testing
@@ -110,6 +122,7 @@ The loot-side design for this was worked out in [#258](https://github.com/UQcsse
   - the `weaponUpgraded` event fires
 - `ConsumableEffectIntegrationTest`: every potion still affects the player. The stone is skipped there because it acts on a weapon.
 - `DeathLootDropComponentTest`: inventory and gold drop on death, repeated death events drop only once, and missing components do not throw.
+- **In-game playtest** on `main` after the Upgrade Stone merged: the tier 2 bow fires 5 arrows, 20 daggers become 20 tier 2 swords, dying drops every stack and all gold at the death spot, and the revived hero (with a fresh starter kit) walks back and collects them.
 
 ## Known Limitations
 
