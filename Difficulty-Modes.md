@@ -17,17 +17,6 @@ Each mode is a set of multipliers. The enemy multipliers are applied to an enemy
 | Gold dropped | ×1.0 | ×1.0 | ×1.5 |
 | Regen on Kill heal | ×1.0 | ×1.0 | ×1.5 (5 → 8, 10 → 15 per kill) |
 
-Results are rounded to whole numbers. For the enemies currently placed in the levels, with the starting sword:
-
-| | Easy | Normal | Hard |
-|---|---|---|---|
-| Skeleton health (sword hits to kill) | 20 (2) | 30 (3) | 42 (5) |
-| Skeleton hit on the player | 6 | 10 | 15 |
-| Ranged skeleton health | 13 | 20 | 28 |
-| Ranged skeleton arrow damage | 3 | 5 | 8 |
-| Attack cooldown (both) | 6.25s | 5s | 4s |
-| Gold per kill | 3 | 3 | 5 |
-
 ## How it works
 The feature is three small classes in `com.csse3200.game.difficulty`, plus the selection screen.
 
