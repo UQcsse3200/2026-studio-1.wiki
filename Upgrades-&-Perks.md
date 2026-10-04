@@ -1,8 +1,8 @@
 # Upgrades
 
 ## Overview
-Adds a purchasable, temporary upgrade system: 5 upgrades (Sword Damage,
-Attack Speed, Shield Durability, Regen on Kill, Player Speed+) that the
+Adds a purchasable, temporary upgrade system: 6 upgrades (Sword Damage,
+Attack Speed, Shield Durability, Regen on Kill, Player Speed+, Endurance) that the
 player buys from the Shop's Upgrades tab using real gold. Every upgrade is
 temporary and repurchasable — buying the same upgrade again while it's still
 active advances its tier (a stronger effect and a longer expiry window),
@@ -24,7 +24,7 @@ and once it fully expires it resets and can be bought again from scratch.
   moment it activates or changes tier, and reverses that effect the moment
   it expires.
 
-## The 5 Upgrades
+## The 6 Upgrades
 
 | Upgrade | Category | Tiers | Effect per tier | Expires by |
 |---|---|---|---|---|
@@ -33,6 +33,7 @@ and once it fully expires it resets and can be bought again from scratch.
 | Shield Durability | Defence | 3 | Absorbs the next 3 / 5 / 8 hits, no health lost | Time (or absorbing all hits) |
 | Regen on Kill | Defence | 2 | Heals 5 / 10 HP on every kill, capped at max health | Time |
 | Player Speed+ | Movement | 3 | Movement speed ×1.15 / ×1.3 / ×1.5 | Time |
+| Endurance | Movement | 3 | Stamina refills ×1.6 / ×2.0 / ×2.5 as fast | Time |
 
 ## Team Dependencies
 * **Shop (Team 3):** Owns the Shop window, the card grid, and the real
