@@ -11,11 +11,11 @@ The Platform Wander Task, and by extension the Platform Base NPC, are built arou
 #### UML Diagrams:
 AI Task UML Class Diagram:
 <p align="center">
-<img src="https://github.com/UQcsse3200/2026-studio-1/blob/enemies/assets/wiki/Enemies/AITaskUMLDiagram.png" width="500">
+<img src="https://github.com/UQcsse3200/2026-studio-1/blob/enemies/assets/wiki/Enemies/AITaskUMLDiagram.png" width="800">
 </p>
 Task Component UML Class Diagram:
 <p align="center">
-<img src="https://github.com/UQcsse3200/2026-studio-1/blob/enemies/assets/wiki/Enemies/ComponentTaskUMLDiagram.png" width="500">
+<img src="https://github.com/UQcsse3200/2026-studio-1/blob/enemies/assets/wiki/Enemies/ComponentTaskUMLDiagram.png" width="800">
 </p>
 
 #### Tests:
