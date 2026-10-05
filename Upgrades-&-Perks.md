@@ -223,7 +223,7 @@ prefs.putBoolean(perk.getId() + ".unlocked", perk.isUnlocked());
 ```
 
 ### Currently defined Perks
-* **shieldMaster** - collect shield 5 times
+* **shieldMaster** - collect shield 5 times:
 Extends the shield duration by 10 seconds whenever is set active.
 
 * **thickSkin** - kill 10 enemies:
@@ -233,7 +233,7 @@ Increases player health points by 50 (150 total HP) whenever is set active.
 Increases loot drop on killing enemies when set active.
 
 * **timelord** - find the tortoise:
-- Gives player a special ability to pause the time for 5 seconds (with a 20 second refresh) when set active.
+Gives player a special ability to pause the time for 5 seconds (with a 20 second refresh) when set active.
 (this perk application includes addition of a tortoise sprite which was extracted from an online source and is not 
 my own creation. LINK to the online sprite: [Tortoise sprite](https://r3v3r3nd.itch.io/tortoise-pixelart-spritesheet)
 
