@@ -1,9 +1,11 @@
 # Overview
 There are various status effects that can be applied to the player such as speed or health effects. This can take effect from attacks from enemies (such as a poison arrow) or from items being equipped or used (such as a regeneration potion).
 
+To use an effect, add the relative component to the entity before creation and use the `applyEffect` method to apply the new effect.
+
 # Health Effects
 ```java
-applyEffect(Integer time, Integer healthChange) {}
+applyEffect(Integer time, Integer healthChange)
 ```
 Health effects are used to make a numerical change to the entity's current health. This can be done over time by providing an integer to the time argument. This will be the number of updates the effect will take to apply the full amount of health change specified in the healthChange argument. Providing a positive `healthChange` value will increase the entity's health, while a negative value will decrease its health. Giving a `time` of 0 will apply the `healthChange` value instantly.
 
@@ -15,7 +17,10 @@ This can be used for:
 
 ## Example
 ```java
-new HealthEffectComponent(5, 50)
+HealthEffectComponent effect = new HealthEffectComponent()
+entity.addComponent(effect);
+entity.create();
+effect.applyEffect(5, 50);
 ```
 (providing `time = 5` and `healthChange = 50`) will increase the entity's health by 50 points over 5 update cycles: 10 hp per update for 5 updates.
 
