@@ -108,10 +108,11 @@ volume sliders (master, music, effects), and confirm a selection without a mouse
 fire named events through the entity's event system:
 
 ```
-if (keycode == Input.Keys.UP) {
-  entity.getEvents().trigger("navigateUp");
-  return true;
-}
+if (keycode == KeybindSettings.getKey("attack")) {
+      entity.getEvents().trigger("attack");
+      entity.getEvents().trigger("attacking", direction);
+      return true;
+    }
 ```
 
 Event names fired:
