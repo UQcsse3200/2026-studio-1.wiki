@@ -104,7 +104,7 @@ The stamina UI is updated whenever the stamina value changes, including when sta
 
 ## UML Diagram
 
-<img width="553" height="655" alt="image" src="https://github.com/user-attachments/assets/e437c7e5-137e-436a-b34a-42039a92cc9f" />
+<img width="470" height="555" alt="image" src="https://github.com/user-attachments/assets/68002041-b672-4884-9407-52700c9faf2d" />
 
 ## Sequence Diagram 
 
