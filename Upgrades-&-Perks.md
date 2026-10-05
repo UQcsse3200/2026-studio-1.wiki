@@ -236,3 +236,13 @@ prefs.putBoolean(perk.getId() + ".unlocked", perk.isUnlocked());
 - Gives player a special ability to pause the time for 5 seconds (with a 20 second refresh) when set active.
 (this perk application includes addition of a tortoise sprite which was extracted from an online source and is not 
 my own creation. LINK to the online sprite: [Tortoise sprite](https://r3v3r3nd.itch.io/tortoise-pixelart-spritesheet)
+
+### Awarding/Resetting Perks through Terminal
+To award perks through terminal, `perk {perk id}` command is to be used, similarly to reset a perk status, `perk {perk id} 
+reset` is to be used. The perk IDs for all the perks are mentioned in the currently defined perks section of the wiki.
+
+example of use:
+1. press `F1` to open the terminal
+2. Type: perk timeLord
+3. Die -> try again -> perk selection display -> choose time freeze (it will be shown unlocked)
+4. Use the key defined for time freeze in the keybinds setting to use the perk 
