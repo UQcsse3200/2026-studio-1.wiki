@@ -17,10 +17,9 @@ This can be used for:
 
 ## Example
 ```java
-HealthEffectComponent effect = new HealthEffectComponent()
-entity.addComponent(effect);
+entity.addComponent(new HealthEffectComponent());
 entity.create();
-effect.applyEffect(5, 50);
+effect.getComponent(HealthEffectComponent).applyEffect(5, 50);
 ```
 (providing `time = 5` and `healthChange = 50`) will increase the entity's health by 50 points over 5 update cycles: 10 hp per update for 5 updates.
 
@@ -48,7 +47,9 @@ This can be used for:
 
 ## Example
 ```java
-new SpeedEffectComponent(5, 0.5)
+entity.addComponent(new SpeedEffectComponent());
+entity.create();
+effect.getComponent(SpeedEffectComponent).applyEffect(5, 0.5);
 ```
 (providing `time = 5` and `speedMultiplier = 0.5`) will halve (slow down) the entity's speed for 5 update cycles.
 
