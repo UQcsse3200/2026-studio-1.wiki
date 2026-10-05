@@ -854,3 +854,208 @@ The Sprint 3 implementation resulted in the following additions:
 - Manual integration testing across the Sprint 3 systems
 
 Overall, the implementation separates **narrative presentation**, **weapon visualisation** and **gameplay mechanics**, allowing these systems to integrate with the existing game architecture without duplicating the underlying gameplay logic.
+
+
+## Defense Mechanism
+### Overview
+
+This feature introduces two new defensive/gameplay mechanics to the player:
+
+Ballistic Shield — a stronger defensive shield that is available as a rare loot and can be activated with B when the player has obtained one.
+Enemy Bribe — allows the player to bribe an enemy that attacked them, temporarily preventing that enemy from continuing its attack.
+
+Both mechanics were implemented as part of the player's combat and defensive systems and integrated with the game's configurable keybind system.
+
+## Ballistic Shield
+### Purpose
+
+The Ballistic Shield provides the player with an additional defensive option during combat. Unlike the standard shield, the Ballistic Shield can not only block the incoming damage but also retaliate 25% of the damage back to the enemy.
+
+The mechanic was designed to give the player a strategic defensive option when facing stronger or multiple enemies.
+
+### Gameplay Behaviour
+
+When the player presses the B key:
+
+The game checks whether the player currently has a Shield.
+If a Ballistic Shield is available, it is activated.
+If no Ballistic Shield is available, the normal shield is checked instead.
+The Ballistic Shield activation is handled by the dedicated BallisticShieldComponent.
+
+This allows the same player control to work with both the normal shield and the upgraded Ballistic Shield.
+
+### Implementation
+
+The Ballistic Shield functionality is implemented using a dedicated BallisticShieldComponent.
+
+The Ballistic Shield component provides functionality for determining whether the player has a shield available and activating it when requested.
+
+The implementation also uses the game's event system to trigger shield-related behaviour, keeping the input handling separate from the actual shield mechanics.
+
+### Visual Asset
+
+A dedicated Ballistic Shield visual asset was created and integrated into the game so that the item can be visually represented during gameplay.
+
+The asset was added alongside the gameplay implementation in:
+
+https://github.com/UQcsse3200/2026-studio-1/commit/fea54660
+
+
+## Enemy Bribe
+### Purpose
+
+The Enemy Bribe mechanic provides an alternative to directly fighting an enemy. After an enemy attacks the player, the player can use the bribe action to temporarily stop that enemy from attacking.
+
+This introduces another strategic option into combat, allowing the player to avoid or delay an encounter rather than relying entirely on attacking or shielding.
+
+### Gameplay Behaviour
+
+When the player presses the bribe key:
+
+The input system detects the configured bribe key.
+The player's PlayerActions component attempts to bribe the attacker.
+The relevant enemy's melee attack component is identified.
+The enemy enters a bribed state.
+Its current attack/wind-up is cancelled.
+The enemy remains bribed for a fixed duration.
+After the duration expires, the enemy can return to its normal behaviour.
+
+The bribe duration is currently 20 seconds.
+
+### Implementation
+
+The bribe functionality is connected through the player action system.
+
+The input flow is:
+
+Bribe Key → PlayerActions.bribeLastAttacker() → Enemy Bribe → MeleeAttackComponent.bribe()
+
+The MeleeAttackComponent maintains the bribed state and the time at which the bribe expires.
+
+When an enemy is bribed:
+
+bribed is set to true.
+A 20-second expiration time is calculated.
+Any pending attack target is cleared.
+The current attack wind-up is cancelled.
+An enemyBribed event is triggered.
+
+This keeps the temporary state within the enemy's melee attack component rather than placing enemy-specific combat logic inside the keyboard input component.
+
+## Keybind Integration
+
+Both mechanics were integrated with the game's configurable keybind system.
+
+<img width="451" height="136" alt="image" src="https://github.com/user-attachments/assets/7bf64a64-21bf-4ac1-8d7e-b1ef9a8b6fcd" />
+
+The implementation uses KeybindSettings rather than hard-coding the controls directly into the gameplay logic. This allows the controls to remain compatible with the game's keybind configuration system.
+
+The shield keybind was also added to the settings display so that the player can see the assigned control.
+
+Keybind display commit:
+https://github.com/UQcsse3200/2026-studio-1/commit/63167f79
+
+## Design Decisions
+### Reusing the Shield Key
+
+The Ballistic Shield was integrated into the existing shield control rather than introducing another key specifically for the Ballistic Shield.
+
+This makes the control scheme simpler for the player:
+
+B = Shield
+
+The game determines which shield behaviour should be used based on whether a Ballistic Shield is available.
+
+### Temporary Bribe State
+
+The bribe effect is intentionally temporary rather than permanently changing an enemy's behaviour.
+
+A fixed duration of 20 seconds was selected so that the mechanic provides meaningful breathing room without permanently removing an enemy from combat.
+
+### Separation of Responsibilities
+
+The implementation separates input, player actions, and enemy behaviour:
+
+Keyboard Input
+→ detects the player's key press
+
+PlayerActions
+→ performs the requested player action
+
+MeleeAttackComponent
+→ manages the enemy's bribed state and attack behaviour
+
+This prevents the keyboard input component from containing enemy-specific gameplay logic.
+
+### Event Flow
+
+### Ballistic Shield
+
+Player presses B
+        ↓
+KeyboardPlayerInputComponent
+        ↓
+Check for Ballistic Shield
+        ↓
+BallisticShieldComponent
+        ↓
+Activate Ballistic Shield
+
+If no Ballistic Shield is available:
+
+Player presses B
+        ↓
+Check for Ballistic Shield
+        ↓
+No Ballistic Shield
+        ↓
+Activate normal Shield
+
+### Enemy Bribe
+
+Player presses R
+        ↓
+KeyboardPlayerInputComponent
+        ↓
+PlayerActions.bribeLastAttacker()
+        ↓
+Identify last attacking enemy
+        ↓
+MeleeAttackComponent.bribe()
+        ↓
+Enemy enters bribed state
+        ↓
+20-second duration
+        ↓
+Enemy can return to normal behaviour
+
+### Implementation Commit
+
+The main implementation of both mechanics is contained in the following commit:
+
+https://github.com/UQcsse3200/2026-studio-1/commit/fea54660
+
+Commit: fea54660 — Add ballistic shield and enemy bribe mechanics
+
+The commit includes the implementation of the Ballistic Shield and Enemy Bribe gameplay functionality as well as the associated Ballistic Shield asset.
+
+## Testing
+
+The mechanics were tested during gameplay to verify that:
+
+### Ballistic Shield
+The shield key correctly activates the Ballistic Shield when one is available.
+The normal shield remains available when the player does not have a Ballistic Shield.
+The Ballistic Shield can be activated through the player input system.
+The shield behaviour integrates correctly with the existing combat system.
+The Ballistic Shield visual asset appears correctly in-game.
+
+### Enemy Bribe
+The bribe key correctly triggers the bribe action.
+The correct attacking enemy is identified.
+The enemy enters the bribed state.
+The enemy's current attack is interrupted.
+The bribe lasts for the intended 20-second duration.
+The enemy can resume normal behaviour after the bribe expires.
+
+<img width="470" height="334" alt="image" src="https://github.com/user-attachments/assets/87eee04d-b525-4cf3-9cdb-e0e4d997f143" />
