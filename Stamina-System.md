@@ -13,7 +13,6 @@ The stamina value is displayed through the game's UI so that the player can moni
 - Dashing consumes **20 stamina**.
 - Sliding consumes **15 stamina**.
 - Normal jumping does not consume stamina.
-- Wall jumping does not consume stamina.
 - Attacking does not consume stamina.
 - Stamina cannot decrease below **0**.
 - The player cannot perform a stamina-consuming movement action when they do not have enough stamina.
