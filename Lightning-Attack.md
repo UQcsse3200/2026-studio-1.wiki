@@ -4,8 +4,6 @@ A ranged enemy attack that strikes the player from above. A bolt spawns in the s
 
 It reuses the existing projectile system (the same one as the skeleton ranger's arrow) and the player's `SpeedEffectComponent`, so there is very little lightning-specific code.
 
----
-
 ## Behaviour
 
 | Property | Value |
@@ -31,8 +29,6 @@ These are hard-coded in `RangedAttackComponent` where the bolt is spawned:
 | `freezeTicks` | `120` | Freeze duration in ticks (about 2 seconds at 60 fps) |
 | `targetLayer` | `PhysicsLayer.PLAYER` | The physics layer the bolt hits |
 
----
-
 ## How it works
 
 1. An enemy's `RangedAttackTask` is created with `ProjectileType.LIGHTNING`. While the target is within range, it triggers the `"rangedAttack"` event every frame with `(target, projectileType)`.
@@ -42,8 +38,6 @@ These are hard-coded in `RangedAttackComponent` where the bolt is spawned:
 5. `LightningFreezeComponent` listens for `"projectileHit"`, plays the zap sound, and triggers `"applySpeedEffect"` on the player with `(freezeTicks, 0f)`.
 6. The player's `SpeedEffectComponent` handles that event. It registers a `0` speed multiplier with `PlayerActions`, and removes it again once `freezeTicks` ticks have elapsed.
 7. `ProjectileComponent` despawns the bolt (disables the entity and moves it off-map), deferred to the next frame (see [Gotchas](#gotchas)).
-
----
 
 ## Components
 
@@ -95,8 +89,6 @@ A duration of `0` is permanent and never reverts. A multiplier of `0` pauses mov
 
 `RangedAttackTask` carries a `ProjectileType` and passes it along in the `"rangedAttack"` event. `RangedAttackComponent` chooses what to spawn based on it. Cooldown resets when a shot is **fired**, not when it lands, so a missed bolt does not cause the enemy to fire every frame.
 
----
-
 ## Using it on an enemy
 
 Give the enemy a `RangedAttackComponent` as usual, and give its AI task `ProjectileType.LIGHTNING`:
@@ -121,19 +113,6 @@ Entity bolt =
         player.getCenterPosition(), 8f, 12f, 0, 120, PhysicsLayer.PLAYER);
 ServiceLocator.getEntityService().register(bolt);
 ```
-
----
-
-## Gotchas
-
-- **Event argument types matter.** `EventHandler` casts listeners blindly. `"applySpeedEffect"` expects an `int` and a `float`, so pass `0f`, not `0`. A mismatch throws a `ClassCastException`. The same applies to `"rangedAttack"`, which always takes `(Entity, ProjectileType)`; any other listener on that event with a different shape will crash every trigger.
-- **The hitbox must not be on `PhysicsLayer.NONE`.** A category of `0` means Box2D never creates a contact with the bolt, so it passes through the player with no hit and no despawn.
-- **The despawn is deferred.** Collision callbacks run inside Box2D's physics step, where the world is locked. Despawning moves the entity (`setPosition`), which calls `body.setTransform(...)` and crashes (`m_world->IsLocked() == false`) if done in the callback. `ProjectileComponent` therefore queues the event-driven despawn with `Gdx.app.postRunnable(...)`. Range-based despawn runs from `update()`, which is outside the step, so it stays immediate.
-- **`projectileHit` only fires if the target has a `CombatStatsComponent`.** The player does, so this is fine, but it is why the freeze is tied to that event.
-- **Multiplier `0` is not a full freeze.** It removes the walking force only. The player keeps existing momentum (which is only damped) and can still jump, because `PlayerActions.updateJump(...)` ignores the speed multiplier. A true freeze would also zero the body's velocity when a `0` modifier is added and skip jumping while `getEffectiveSpeedMultiplier()` is `0`.
-- **Missing `SpeedEffectComponent` fails silently.** If the player was not built with it, the trigger finds no listener and the freeze never happens.
-
----
 
 ## Tests
 
