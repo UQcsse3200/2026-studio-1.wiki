@@ -1,33 +1,6 @@
 # Lightning Attack
 
-A ranged enemy attack that strikes the player from above. A bolt spawns in the sky above where the player is standing, falls straight down, and on contact freezes the player in place for a couple of seconds (and can optionally deal damage).
-
-It reuses the existing projectile system (the same one as the skeleton ranger's arrow) and the player's `SpeedEffectComponent`, so there is very little lightning-specific code.
-
-## Behaviour
-
-| Property | Value |
-| --- | --- |
-| Spawn position | Directly above the target, at the target's x/y at the moment of firing |
-| Movement | Straight down at a constant speed, no horizontal drift |
-| Targeting | The target's position is sampled **once** at spawn, so a moving player can dodge it |
-| Effect on hit | Freezes the player (speed multiplier `0`) for `freezeTicks` ticks |
-| Damage | Configurable; currently `0`, so it is a pure freeze |
-| Blocked by | Nothing. It strikes through platforms (see [Design decisions](#design-decisions)) |
-| Despawn | On hit, or after travelling `skyOffset + 2` world units without hitting anything |
-| Audio | Plays `sounds/zap.mp3` at the effects volume on hit |
-
-### Current parameters
-
-These are hard-coded in `RangedAttackComponent` where the bolt is spawned:
-
-| Parameter | Value | Meaning |
-| --- | --- | --- |
-| `skyOffset` | `8f` | How far above the target the bolt spawns (world units) |
-| `speed` | `12f` | Fall speed (world units per second) |
-| `damage` | `0` | Damage dealt on hit |
-| `freezeTicks` | `120` | Freeze duration in ticks (about 2 seconds at 60 fps) |
-| `targetLayer` | `PhysicsLayer.PLAYER` | The physics layer the bolt hits |
+A ranged enemy attack that strikes the player from above. A bolt spawns in the sky above where the player is standing, falls straight down, and on contact freezes the player in place for a couple of seconds and applies damage as well as playing a zap sound effect. It is not blocked by floors.
 
 ## How it works
 
@@ -37,7 +10,7 @@ These are hard-coded in `RangedAttackComponent` where the bolt is spawned:
 4. When the bolt's hitbox overlaps the player, `ProjectileHitComponent` applies damage and fires `"projectileHit"` with the player as the payload, then fires `"projectileExpired"` to end the bolt's flight.
 5. `LightningFreezeComponent` listens for `"projectileHit"`, plays the zap sound, and triggers `"applySpeedEffect"` on the player with `(freezeTicks, 0f)`.
 6. The player's `SpeedEffectComponent` handles that event. It registers a `0` speed multiplier with `PlayerActions`, and removes it again once `freezeTicks` ticks have elapsed.
-7. `ProjectileComponent` despawns the bolt (disables the entity and moves it off-map), deferred to the next frame (see [Gotchas](#gotchas)).
+7. `ProjectileComponent` despawns the bolt.
 
 ## Components
 
@@ -52,20 +25,6 @@ public static Entity createLightning(
     int freezeTicks,
     short targetLayer)
 ```
-
-Builds the bolt entity (not yet registered). Components on the bolt:
-
-| Component | Role |
-| --- | --- |
-| `TextureRenderComponent` | Renders `images/enemies/lightning.png` |
-| `PhysicsComponent` (kinematic) | Moves under its own velocity, unaffected by gravity, still takes part in collisions |
-| `HitboxComponent` | The collider that detects the target |
-| `CombatStatsComponent(1, damage)` | Carries the bolt's damage value so the standard `hit(...)` logic can be reused |
-| `ProjectileHitComponent(targetLayer, NONE, 0f)` | Resolves the collision: damage, `"projectileHit"`, then `"projectileExpired"` |
-| `LightningFreezeComponent(freezeTicks)` | Applies the freeze when the bolt hits |
-| `ProjectileComponent(VerticalMovementStrategy, skyOffset + 2f)` | Lifecycle and range-based despawn |
-
-The bolt is scaled to `0.3125 x 3.125` (the sprite's proportions) and positioned at `(target.x - width / 2, target.y + skyOffset)`, since an entity's position is its bottom-left corner.
 
 ### `VerticalMovementStrategy`
 
@@ -108,9 +67,7 @@ Entity components can only be added before the entity is created, which is why t
 To spawn a bolt directly, without an enemy:
 
 ```java
-Entity bolt =
-    ArrowFactory.createLightning(
-        player.getCenterPosition(), 8f, 12f, 0, 120, PhysicsLayer.PLAYER);
+Entity bolt = ArrowFactory.createLightning(player.getCenterPosition(), 8f, 12f, 0, 120, PhysicsLayer.PLAYER);
 ServiceLocator.getEntityService().register(bolt);
 ```
 
@@ -123,3 +80,10 @@ ServiceLocator.getEntityService().register(bolt);
 - `ArrowFactoryLightningTest`: spawn position and scale
 
 Several of these tests replace `Gdx.app` with a mock and must restore the real one in `@AfterEach`, otherwise later tests that rely on the headless application will silently stop running their `postRunnable` callbacks.
+
+## Attributions
+### Zap sound
+https://pixabay.com/sound-effects/film-special-effects-electric-zap-001-6374/
+
+### Lightning sprite
+https://kekkorider.itch.io/pixel-art-lightning-vfx
