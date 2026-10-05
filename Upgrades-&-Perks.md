@@ -245,4 +245,7 @@ example of use:
 1. press `F1` to open the terminal
 2. Type: perk timeLord
 3. Die -> try again -> perk selection display -> choose time freeze (it will be shown unlocked)
-4. Use the key defined for time freeze in the keybinds setting to use the perk 
+4. Use the key defined for time freeze in the keybinds setting to use the perk
+
+### UML
+![UML FOR PERKS](https://drive.google.com/file/d/1UH3hCmxvXv5QSK601oFEQ461CpMQ6N8-/view?usp=sharing)
