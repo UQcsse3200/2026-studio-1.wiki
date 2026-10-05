@@ -85,8 +85,7 @@
 
 [Animations](Animations)
 
-[Lighting] (Lighting)
-
+[Lighting](https://github.com/UQcsse3200/2026-studio-1/wiki/Lighting)
 [Audio](Audio)
 
 [AI](AI)
