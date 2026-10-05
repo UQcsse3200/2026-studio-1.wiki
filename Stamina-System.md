@@ -107,6 +107,8 @@ The stamina UI is updated whenever the stamina value changes, including when sta
 
 ## Sequence Diagram 
 
+<img width="493" height="612" alt="image" src="https://github.com/user-attachments/assets/007857c1-94af-4829-b7ed-29057201b789" />
+
 
 ## Testing
 
