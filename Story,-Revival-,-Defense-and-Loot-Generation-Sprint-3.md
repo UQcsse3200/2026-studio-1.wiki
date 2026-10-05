@@ -1,4 +1,4 @@
-# Loot Generation - Sprint 3
+# Story, Revival , Defense and Loot Generation Sprint 3
 
 ## Overview
 
