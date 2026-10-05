@@ -10,7 +10,9 @@ The Pet Companion System lets the player acquire a companion through the in-game
 
 All pets share the same ownership, following, and target-selection behaviour. Each type has its own sprite, animations, projectile appearance, and projectile movement.
 
-Only **one pet can be active at a time**. Acquiring another pet removes the current companion and activates the new one.
+Only **one pet can be active in the game world at a time**, but the player can own up to **two pets** in dedicated pet inventory slots. These pet slots are separate from the five standard item inventory slots.
+
+The first acquired pet is automatically activated. A second acquired pet is stored without replacing the current companion. The player can switch between owned pets using keys **6** and **7**.
 
 A pet starts attacking after the player hits an enemy. It then **continues firing every 0.8 seconds**, even when the player stops attacking, until the enemy dies or is removed. When the player hits another enemy, subsequent shots switch to that target.
 
@@ -18,13 +20,25 @@ A pet starts attacking after the player hits an enemy. It then **continues firin
 
 ## Main Components
 
-### `PetComponent`
+### `PetManagerComponent`
 
-Stores the pet's owner and its `PetType`. Both must be non-null. The owner is normally the player entity.
+Attached to the player and manages the currently active companion.
 
-- `getOwner()` returns the owning entity.
-- `getType()` returns the companion type used to select projectile behaviour and artwork.
-- The constructor accepting only an owner defaults to `PetType.BIRD`.
+Main responsibilities:
+
+- Listen for `petPurchased(ShopComponent.Pet pet)`.
+- Automatically activate the first acquired pet when no companion is currently active.
+- Keep the second acquired pet stored without replacing the active companion.
+- Allow the player to switch the active companion to a pet they own.
+- Reject attempts to switch to an unowned pet or to the pet that is already active.
+- Keep track of both the active pet entity and its corresponding `ShopComponent.Pet`.
+- Listen for `gamblingPetReplaced` and activate the newly won pet if the replaced pet was the active companion.
+- Remove and dispose of the active companion when necessary.
+- Listen for `playerAttackHit(Entity target)` and forward the target to the active pet's `PetCombatComponent`.
+
+Switching the active pet replaces only the companion entity in the game world. The stored pets remain in their existing pet inventory slots.
+
+The manager listens on the owner once. Individual pets do not subscribe directly to the owner's hit events, so switching pets does not leave old companions receiving new attack requests.
 
 ### `PetType`
 
@@ -113,6 +127,47 @@ The artwork rotates with the projectile's current velocity. The temporary pixmap
 
 ---
 
+## Pet Inventory
+
+The player has **two dedicated pet inventory slots**. These are separate from the five standard item slots managed by `InventoryComponent`.
+
+| Key | Pet slot |
+| --- | --- |
+| `6` | Pet slot 1 |
+| `7` | Pet slot 2 |
+
+`InventoryComponent` stores the owned pets and provides operations for:
+
+- Adding a pet to the first available pet slot.
+- Checking whether a pet is already owned.
+- Checking whether both pet slots are occupied.
+- Replacing a pet in a specific slot when resolving a gambling reward.
+- Exposing the pet slots as a read-only view.
+
+Duplicate pets are not stored. A pet cannot be added when both slots are occupied.
+
+### Active Pet Selection
+
+The active pet is **not a third inventory slot**. It is one of the pets already stored in the two pet slots.
+
+The first acquired pet becomes active automatically. Acquiring a second pet fills the remaining slot but does not replace the current active companion.
+
+The player can switch companions using the pet slot keys:
+
+```text
+Items
+1. Item
+2. Item
+3. Empty
+4. Empty
+5. Empty
+
+Pets
+6. Bird
+7. Bat
+
+--
+
 ## Shop Integration
 
 The default pet catalog in `ShopComponent` contains:
@@ -123,20 +178,31 @@ The default pet catalog in `ShopComponent` contains:
 | Bat | 30 Gold |
 | Spirit | 40 Gold |
 
-`buyPet` checks the player's gold, deducts the price, records the purchase, and triggers `petPurchased` with the acquired `ShopComponent.Pet` object. Pet purchases do not occupy inventory item slots. The shop records the purchase; `PetManagerComponent` creates the companion entity.
+### Direct Pet Purchases
+
+`buyPet` validates the purchase before deducting gold.
+
+A direct pet purchase succeeds only when:
+
+- The player has enough gold.
+- The pet is not already owned.
+- At least one pet inventory slot is available.
+
+The purchased pet is stored in the first available pet slot. The first pet acquired is automatically activated through the `petPurchased` event. A second pet is stored without replacing the active companion.
+
+If both pet slots are occupied, another direct pet purchase is rejected and **no gold is deducted**. Duplicate pet purchases are also rejected without deducting gold.
 
 ```text
-ShopComponent.buyPet
+First purchase
+  -> InventoryComponent.addPet
   -> petPurchased(pet)
   -> PetManagerComponent
-  -> dispose previous pet
-  -> PetFactory
-  -> register new active pet
-```
+  -> create first active companion
 
-Pet rewards from the shop's gambling system also trigger `petPurchased` and use the same activation/replacement flow. The Pets tab in `ShopDisplay` uses the pet name to select its icon from `pet.atlas`.
-
-Purchased pets remain recorded by the shop, but only one companion entity is active in the game world.
+Second purchase
+  -> InventoryComponent.addPet
+  -> petPurchased(pet)
+  -> current companion remains active
 
 ---
 
