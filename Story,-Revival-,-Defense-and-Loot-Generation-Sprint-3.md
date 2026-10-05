@@ -273,3 +273,584 @@ Relevant automated testing included:
 Manual gameplay testing was also performed to verify weapon switching/HUD updates, bow damage balancing, projectile progression and dagger-to-sword upgrade behaviour.
 
 The resulting system provides Tier 1–3 weapon progression where upgrades can affect statistics, projectile count and weapon form while keeping tier and upgrade information centralised for use across the game's weapon systems.
+
+# Story, Revival & Weapon Visual Systems – Sprint 3
+
+## Overview
+
+For Sprint 3, my main contributions focused on two areas:
+
+1. **Story and Cutscene System**
+2. **Weapon Rendering, Visuals and Animations**
+
+The Story/Cutscene system provides a reusable framework for presenting narrative sequences and integrating them with the existing gameplay and revival flow.
+
+The Weapon Rendering system displays the player's currently equipped weapon with correct positioning, animations, weapon types and tier-based visual scaling.
+
+---
+
+# 1. Story / Cutscene System
+
+## 1.1 Purpose
+
+The Story/Cutscene system provides a reusable framework for creating and displaying narrative sequences within the game.
+
+The system supports:
+
+- Multiple scenes within a cutscene
+- Sequential scene progression
+- Scene text and background images
+- Player input for progressing through scenes
+- Opening story sequences
+- After-death story sequences
+- Integration with the existing gameplay and revival flow
+
+The core framework was designed so that additional story sequences can be added without changing the overall cutscene architecture.
+
+### Core Story/Cutscene Framework
+
+[View Commit](https://github.com/UQcsse3200/2026-studio-1/commit/8eb25d8968d62a9d269b589bf4778b6185d0b40c)
+
+---
+
+## 1.2 Story Flow
+
+### Opening Story
+
+The opening story is presented before the player enters gameplay.
+
+    Main Menu
+        |
+        v
+    Opening Story Cutscene
+        |
+        v
+    Gameplay
+
+The opening sequence introduces the game's narrative before the player begins the main gameplay experience.
+
+### Opening Story Commit
+
+[View Commit](https://github.com/UQcsse3200/2026-studio-1/commit/cbe45e9433d036cb5a18e7cf156df4ddbc5114c1)
+
+---
+
+### After-Death Story
+
+The after-death cutscene was integrated into the existing death, loot and revival flow.
+
+    Hero Dies
+        |
+        v
+    Loot Drops
+        |
+        v
+    After-Death Cutscene
+        |
+        v
+    Death Screen
+        |
+        v
+    Try Again / Revival
+        |
+        v
+    New Hero
+        |
+        v
+    Gameplay
+
+The after-death cutscene is presented after the player's death and loot-drop process, before the existing revival flow continues.
+
+### After-Death Story Commit
+
+[View Commit](https://github.com/UQcsse3200/2026-studio-1/commit/dea5e5ba7fe248a5ed8f6421b5a261d899603f7d)
+
+### Death and Revival Integration Commit
+
+[View Commit](https://github.com/UQcsse3200/2026-studio-1/commit/d43f81f9be42f150e208748ba516b85dd83aa8b3)
+
+---
+
+## 1.3 Story Components
+
+| Component | Responsibility |
+| --- | --- |
+| `StoryCutscene` | Manages a sequence of story scenes and controls scene progression |
+| `StoryScene` | Represents an individual scene within a cutscene |
+| `StoryCutsceneScreen` | Displays the cutscene as a game screen |
+| `StoryCutsceneInputComponent` | Handles input used to progress through the cutscene |
+| Story display components | Present the scene text and visual content |
+
+The framework separates the story content, scene sequencing, screen presentation and input handling. This allows individual scenes to be changed or additional cutscenes to be created without redesigning the entire system.
+
+---
+
+## 1.4 Opening Cutscene
+
+The opening cutscene consists of multiple narrative scenes that introduce the game's story and transition the player into gameplay.
+
+The opening sequence was implemented using the reusable `StoryCutscene` and `StoryScene` framework.
+
+### Relevant Commits
+
+**Story/Cutscene Framework**
+
+[View Commit](https://github.com/UQcsse3200/2026-studio-1/commit/8eb25d8968d62a9d269b589bf4778b6185d0b40c)
+
+**Opening Story Cutscene**
+
+[View Commit](https://github.com/UQcsse3200/2026-studio-1/commit/cbe45e9433d036cb5a18e7cf156df4ddbc5114c1)
+
+---
+
+## 1.5 After-Death Cutscene
+
+The after-death cutscene provides additional narrative progression after the player's character dies.
+
+The sequence contains four narrative stages:
+
+    THE FALL
+        |
+        v
+    THE LEGEND
+        |
+        v
+    THE NEXT HERO
+        |
+        v
+    THE JOURNEY CONTINUES
+
+The after-death sequence was implemented as part of the existing death and revival flow rather than replacing the existing death screen or revival functionality.
+
+### After-Death Cutscene
+
+[View Commit](https://github.com/UQcsse3200/2026-studio-1/commit/dea5e5ba7fe248a5ed8f6421b5a261d899603f7d)
+
+### Revival Flow Integration
+
+[View Commit](https://github.com/UQcsse3200/2026-studio-1/commit/d43f81f9be42f150e208748ba516b85dd83aa8b3)
+
+---
+
+# 2. Weapon Rendering, Visuals & Animations
+
+## 2.1 Purpose
+
+The weapon rendering system is responsible for displaying the player's currently equipped weapon separately from the main player sprite.
+
+The system supports:
+
+- Sword rendering
+- Bow rendering
+- Dagger rendering
+- Weapon switching
+- Correct in-hand positioning
+- Player-facing direction
+- Weapon attack animations
+- Tier-based weapon visuals
+- Tier-based visual scaling
+- Tier 2 and Tier 3 sword textures
+
+The rendering system focuses on the visual representation of weapons, while gameplay behaviour such as damage, projectile spawning and attack effects remains handled by the combat systems.
+
+---
+
+## 2.2 Weapon Rendering Flow
+
+    Inventory / Equipped Weapon
+                |
+                v
+       WeaponRenderComponent
+                |
+                v
+         Identify Weapon Type
+                |
+                v
+             Identify Tier
+                |
+                v
+         Select Visual Config
+                |
+                v
+           Select Texture
+                |
+                v
+       Position / Scale / Rotation
+                |
+                v
+          Render Weapon
+
+This separates the visual representation of weapons from the underlying combat logic.
+
+---
+
+## 2.3 Supported Weapon Types
+
+| Weapon | Visual Behaviour |
+| --- | --- |
+| Sword | Rendered beside the player and visually swings during attacks |
+| Bow | Rendered beside the player with a draw and release animation |
+| Dagger | Rendered beside the player with a throwing animation |
+
+The renderer updates the displayed weapon according to the currently equipped weapon.
+
+---
+
+## 2.4 Weapon Positioning
+
+Weapon positioning was adjusted so that equipped weapons appear correctly in the player's hands.
+
+The rendering system accounts for:
+
+- Player-facing direction
+- Hand position
+- Weapon dimensions
+- Weapon-specific offsets
+- Weapon rotation during attacks
+- Weapon scale
+
+The hand position was refined through manual gameplay testing to ensure that the weapons visually align with the player.
+
+### Weapon Positioning
+
+[View Commit](https://github.com/UQcsse3200/2026-studio-1/commit/93e968bb2a4894e00f69cc5560812d0bcf0103bf)
+
+---
+
+# 3. Tier-Based Weapon Visuals
+
+## 3.1 Tier Scaling
+
+The weapon rendering system supports different visual sizes for different weapon tiers.
+
+For the sword:
+
+| Tier | Texture | Visual Scale |
+| --- | --- | --- |
+| Tier 1 | `sword.png` | `1.00x` |
+| Tier 2 | `sword_t2.png` | `1.20x` |
+| Tier 3 | `sword_t3.png` | `1.45x` |
+
+This allows upgraded weapons to have a visually stronger presence in addition to their gameplay upgrades.
+
+---
+
+## 3.2 Tier 2 and Tier 3 Sword Assets
+
+Separate sword textures were added for Tier 2 and Tier 3 weapons.
+
+    Tier 1
+    sword.png
+
+    Tier 2
+    sword_t2.png
+
+    Tier 3
+    sword_t3.png
+
+The additional textures were also included in the game's resource loading so that they can be displayed during gameplay.
+
+### Tier 2 and Tier 3 Sword Visuals
+
+[View Commit](https://github.com/UQcsse3200/2026-studio-1/commit/272831166e69a4f4b9c5f90943302fe6927298f7)
+
+---
+
+## 3.3 Tier Visual Selection
+
+The renderer determines the appropriate sword texture based on the equipped weapon's tier.
+
+    Equipped Sword
+          |
+          v
+     Check Weapon Tier
+          |
+       +--+--+
+       |  |  |
+       v  v  v
+      T1 T2 T3
+       |  |  |
+       v  v  v
+    sword.png  sword_t2.png  sword_t3.png
+       |  |  |
+       +--+--+
+          |
+          v
+     Apply Tier Scale
+          |
+          v
+      Render Weapon
+
+The tier-based visual scaling is covered by automated tests.
+
+### Tier Visual Scaling Tests
+
+[View Commit](https://github.com/UQcsse3200/2026-studio-1/commit/86f43ee075dbe726bd66c6931236aa40e93fb07b)
+
+---
+
+# 4. Weapon Animations
+
+The weapon renderer provides visual animations for the different weapon types.
+
+## 4.1 Sword Animation
+
+    Sword Idle
+        |
+        v
+    Sword Attack
+        |
+        v
+    Swing Animation
+        |
+        v
+    Sword Idle
+
+The sword visually swings when an attack is performed.
+
+---
+
+## 4.2 Bow Animation
+
+    Bow Idle
+        |
+        v
+    Bow Draw
+        |
+        v
+    Bow Release
+        |
+        v
+    Bow Idle
+
+The bow visually draws and releases during the attack.
+
+---
+
+## 4.3 Dagger Animation
+
+    Dagger Idle
+        |
+        v
+    Dagger Throw
+        |
+        v
+    Dagger Idle
+
+The dagger uses a throwing animation to visually represent its attack.
+
+The animations represent the visual side of the attacks. The actual gameplay behaviour, including damage, projectile spawning and attack effects, is handled by the combat systems.
+
+---
+
+# 5. Integration With Existing Systems
+
+## 5.1 Story System Integration
+
+The Story/Cutscene system integrates with the existing game flow.
+
+    Main Menu
+        |
+        v
+    Opening Story Cutscene
+        |
+        v
+    Gameplay
+        |
+        v
+    Death Detection
+        |
+        v
+    Loot Drop
+        |
+        v
+    After-Death Story Cutscene
+        |
+        v
+    Death Screen
+        |
+        v
+    Revival
+        |
+        v
+    Gameplay
+
+The after-death cutscene was added without removing the existing death screen or revival functionality.
+
+### Death and Revival Integration
+
+[View Commit](https://github.com/UQcsse3200/2026-studio-1/commit/d43f81f9be42f150e208748ba516b85dd83aa8b3)
+
+---
+
+## 5.2 Weapon System Integration
+
+The weapon renderer integrates with the player's inventory and equipped weapon state.
+
+    Player Inventory
+           |
+           v
+    Equipped Weapon
+           |
+           v
+    WeaponRenderComponent
+           |
+       +---+---+
+       |   |   |
+       v   v   v
+     Sword Bow Dagger
+       |   |   |
+       +---+---+
+           |
+           v
+    Visual Rendering
+           |
+           v
+         Player
+
+The renderer updates when the equipped weapon changes, allowing the correct weapon to be displayed during gameplay.
+
+---
+
+# 6. Testing
+
+## 6.1 Story / Cutscene Testing
+
+The Story/Cutscene system was tested for:
+
+- Correct scene ordering
+- Scene progression
+- Scene resetting
+- Final-scene behaviour
+- Empty cutscene handling
+- Correct number and ordering of after-death scenes
+- Opening cutscene transition into gameplay
+- After-death cutscene integration with the death and revival flow
+
+### Story Framework Tests
+
+[View Commit](https://github.com/UQcsse3200/2026-studio-1/commit/8eb25d8968d62a9d269b589bf4778b6185d0b40c)
+
+### After-Death Cutscene Tests
+
+[View Commit](https://github.com/UQcsse3200/2026-studio-1/commit/dea5e5ba7fe248a5ed8f6421b5a261d899603f7d)
+
+---
+
+## 6.2 Weapon Rendering Testing
+
+The weapon rendering system was tested for:
+
+- Rendering the equipped weapon
+- Stopping rendering after the selected weapon is dropped
+- Tier 1 sword texture selection
+- Tier 2 sword texture selection
+- Tier 3 sword texture selection
+- Correct tier-based visual scaling
+- Weapon switching
+- Weapon positioning
+- Attack animations
+- Resource loading for Tier 2 and Tier 3 sword textures
+
+### Weapon Visual Scaling Tests
+
+[View Commit](https://github.com/UQcsse3200/2026-studio-1/commit/86f43ee075dbe726bd66c6931236aa40e93fb07b)
+
+### Tier 2/3 Sword Assets and Resource Loading
+
+[View Commit](https://github.com/UQcsse3200/2026-studio-1/commit/272831166e69a4f4b9c5f90943302fe6927298f7)
+
+---
+
+## 6.3 Manual Testing
+
+Manual gameplay testing was performed to verify:
+
+- Opening cutscene presentation
+- Transition from the opening cutscene into gameplay
+- Player death behaviour
+- Loot dropping before the after-death cutscene
+- After-death cutscene presentation
+- Revival after the cutscene
+- Sword, bow and dagger rendering
+- Weapon switching
+- Weapon positioning relative to the player
+- Tier 2 and Tier 3 sword visuals
+- Weapon attack animations
+- Integration with the Sprint 3 combat systems
+
+---
+
+# 7. System Overview
+
+## 7.1 Story / Cutscene Architecture
+
+    MainGameScreen
+          |
+          v
+    StoryCutsceneScreen
+          |
+          v
+    StoryCutscene
+          |
+          v
+    StoryScene
+
+    StoryCutsceneInputComponent
+          |
+          v
+    Advances StoryCutscene
+
+The `StoryCutscene` manages the sequence of scenes, while `StoryScene` represents the individual narrative elements. The screen and input components provide the presentation and interaction layer.
+
+---
+
+## 7.2 Weapon Rendering Architecture
+
+    Player Inventory
+          |
+          v
+    Equipped Weapon
+          |
+          v
+    WeaponRenderComponent
+          |
+       +--+--+--+
+       |  |  |
+       v  v  v
+    Sword Bow Dagger
+       |  |  |
+       v  v  v
+    T1/T2/T3  Draw/Release  Throw
+       |  |  |
+       +--+--+
+          |
+          v
+    Visual Rendering
+          |
+          v
+        Player
+
+---
+
+# 8. Key Contributions
+
+The Sprint 3 implementation resulted in the following additions:
+
+- Reusable Story/Cutscene framework
+- Opening story cutscene
+- After-death story cutscene
+- Integration of the after-death cutscene with the death and revival flow
+- Equipped weapon rendering
+- Sword, bow and dagger visual support
+- Weapon switching visuals
+- Correct in-hand weapon positioning
+- Sword attack animation
+- Bow draw animation
+- Dagger throw animation
+- Tier-based weapon visual scaling
+- Tier 2 and Tier 3 sword textures
+- Automated tests for story and weapon rendering functionality
+- Manual integration testing across the Sprint 3 systems
+
+Overall, the implementation separates **narrative presentation**, **weapon visualisation** and **gameplay mechanics**, allowing these systems to integrate with the existing game architecture without duplicating the underlying gameplay logic.
