@@ -85,6 +85,8 @@
 
 [Animations](Animations)
 
+[Lighting] (Lighting)
+
 [Audio](Audio)
 
 [AI](AI)
