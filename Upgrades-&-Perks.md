@@ -233,4 +233,4 @@ prefs.putBoolean(perk.getId() + ".unlocked", perk.isUnlocked());
 - Increases loot drop on killing enemies when set active.
 
 * **timelord** - find the turtle
-- Gives player a special ability to pause the time for 5 seconds when set active.
+- Gives player a special ability to pause the time for 5 seconds (with a 20 second refresh) when set active.
