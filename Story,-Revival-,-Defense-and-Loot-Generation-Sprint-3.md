@@ -987,7 +987,7 @@ MeleeAttackComponent
 
 This prevents the keyboard input component from containing enemy-specific gameplay logic.
 
-### Event Flow
+## Event Flow
 
 ### Ballistic Shield
 
