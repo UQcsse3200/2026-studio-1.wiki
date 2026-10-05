@@ -11,6 +11,7 @@
   * [Melee Attacks](Melee-Attacks)
   * [Charge Action](Charge-Component-and-Task)
   * [Ranged Attacks](Range-Attack)
+  * [Lightning Attack](Lightning-Attack)
   * [On Hit Effect Component](On-Hit-Effect-Component)
   * [Melee Attack Task](Melee-Attack-Task)
 
