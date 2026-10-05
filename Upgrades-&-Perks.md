@@ -95,9 +95,64 @@ if (purchased) {
   node.purchaseNextTier();
 }
 ```
+## UML Diagram
+Class Diagram
+```mermaid
+classDiagram
+  class UpgradeNode {
+    +purchaseNextTier() void
+    +tickTime(float) void
+    +onEnemyKilled() void
+    +reset() void
+    +getNextTierCost() int
+    +getRemainingText() String
+    +setOnTierChanged(Runnable) void
+    +setOnExpired(Runnable) void
+  }
+  class UpgradesDisplay {
+    +setPlayer(Entity) void
+    +getAllUpgrades() List
+    +getShieldHitsRemaining() int
+    -onEnemyKilled() void
+    clearAllUpgrades() void
+  }
+  class ActiveUpgradesHud {
+    +draw(SpriteBatch) void
+  }
+  class ShopDisplay {
+    -attemptUpgradePurchase(int, UpgradeNode) void
+  }
+  class ShopComponent {
+    +buyUpgrade(int) boolean
+  }
+  class PlayerActions {
+    +addSpeedModifier(Object, float) void
+    +removeSpeedModifier(Object) void
+    +setAttackSpeedMultiplier(float) void
+  }
+  class CombatStatsComponent {
+    +setBaseAttack(int) void
+    +setShieldHits(int) void
+    +getShieldHits() int
+    +hit(CombatStatsComponent, int) void
+  }
+  class StaminaComponent {
+    +setRegenMultiplier(float) void
+  }
+  class UpgradeActivationFlashComponent {
+    +draw(SpriteBatch) void
+  }
 
-The Upgrades tab's catalog is synced from the real `UpgradeNode` list on
-setup, replacing a placeholder listing the Shop originally shipped with.
+  UpgradesDisplay "1" o-- "6" UpgradeNode : owns
+  ActiveUpgradesHud ..> UpgradesDisplay : reads upgrades
+  ShopDisplay ..> ShopComponent : buyUpgrade()
+  ShopDisplay ..> UpgradeNode : purchaseNextTier()
+  UpgradesDisplay ..> PlayerActions : speed, attack speed
+  UpgradesDisplay ..> CombatStatsComponent : attack, shield hits
+  UpgradesDisplay ..> StaminaComponent : regen multiplier
+  CombatStatsComponent ..> UpgradesDisplay : enemyKilled event
+  UpgradesDisplay ..> UpgradeActivationFlashComponent : upgradeActivated event
+```
 
 ---
 
