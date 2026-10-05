@@ -224,13 +224,13 @@ prefs.putBoolean(perk.getId() + ".unlocked", perk.isUnlocked());
 
 ### Currently defined Perks
 * **shieldMaster** - collect shield 5 times
-- Extends the shield duration by 10 seconds whenever is set active.
+Extends the shield duration by 10 seconds whenever is set active.
 
 * **thickSkin** - kill 10 enemies
-- Increases player health points by 50 (150 total HP) whenever is set active.
+Increases player health points by 50 (150 total HP) whenever is set active.
 
 * **snatcher** - spend 120 gold coins in shop
-- Increases loot drop on killing enemies when set active.
+Increases loot drop on killing enemies when set active.
 
 * **timelord** - find the turtle
 - Gives player a special ability to pause the time for 5 seconds (with a 20 second refresh) when set active.
