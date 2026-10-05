@@ -30,6 +30,7 @@ The feature is three small classes in `com.csse3200.game.difficulty`, plus the s
 
 Melee enemies need one extra step. Before every swing, `MeleeAttackComponent` reads its weapon's damage and overwrites the attacker's attack stat, which would throw away a value scaled at spawn. So the scaler also sets a `damageMultiplier` on the melee component, and that multiplier is applied to the weapon damage on every swing. Ranged arrows and touch attacks read the attack stat directly and need nothing extra. The scaler also sets a windupMultiplier, which shortens the delay between a melee enemy starting a swing and the hit landing.
 
+Class Diagram
 ```mermaid
 classDiagram
   class Difficulty {
@@ -122,6 +123,7 @@ classDiagram
   DifficultySelectScreen *-- DifficultySelectInputComponent
   DifficultySelectScreen *-- DifficultySelectActions
 ```
+Sequence Diagram
 ### From Start to a landed hit
 ```mermaid
 sequenceDiagram
