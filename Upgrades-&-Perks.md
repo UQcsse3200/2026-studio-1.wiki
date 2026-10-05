@@ -238,9 +238,8 @@ Gives player a special ability to pause the time for 5 seconds (with a 20 second
 my own creation. LINK to the online sprite: [Tortoise sprite](https://r3v3r3nd.itch.io/tortoise-pixelart-spritesheet)
 
 ### Awarding/Resetting Perks through Terminal
-To award perks through terminal, `perk {perk id}` command is to be used, similarly to reset a perk status, `perk {perk id} 
-
-reset` is to be used. The perk IDs for all the perks are mentioned in the currently defined perks section of the wiki.
+To award perks through terminal, `perk {perk id}` command is to be used, similarly to reset a perk status, `perk {perk id} reset`
+is to be used. The perk IDs for all the perks are mentioned in the currently defined perks section of the wiki.
 
 example of use:
 1. press `F1` to open the terminal
