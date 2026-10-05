@@ -234,5 +234,5 @@ prefs.putBoolean(perk.getId() + ".unlocked", perk.isUnlocked());
 
 * **timelord** - find the turtle
 - Gives player a special ability to pause the time for 5 seconds (with a 20 second refresh) when set active.
-(this perk application used an addition of a tortoise sprite which was extracted from an online source and is not 
+(this perk application includes addition of a tortoise sprite which was extracted from an online source and is not 
 my own creation. LINK to the online sprite: [Tortoise sprite](https://r3v3r3nd.itch.io/tortoise-pixelart-spritesheet)
