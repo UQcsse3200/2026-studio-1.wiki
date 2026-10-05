@@ -137,20 +137,19 @@ The loot-side design for this was worked out in [#258](https://github.com/UQcsse
 
 
 
-
 ## Weapon Tiers, Scaling and Upgrades
 
-Sprint 3 expanded the existing weapon tier system so that upgrades provide meaningful changes to weapon statistics and behaviour. The work focused on Tier 1–3 progression, stat scaling, projectile-count scaling, weapon transformations and upgrade progression.
+Sprint 3 expanded the existing weapon tier system so that higher tiers provide meaningful changes to weapon statistics and behaviour. The work focused on Tier 1–3 progression, tier-based stat scaling, projectile-count scaling, weapon upgrades, weapon transformations and balancing.
 
 ### Tier-Based Weapon Scaling
 
-Weapon tier information is centralised through `WeaponTier`, `WeaponStats` and `WeaponItem`The tier system was designed to support weapon properties including damage, attack speed, range, knockback, projectile count and weapon form.
+Weapon tier information is centralised through `WeaponTier`, `WeaponStats` and `WeaponItem`. The tier system supports weapon properties including damage, attack speed, range, knockback, projectile count and weapon form.
 
-Keeping these values within the tier/stat system allows combat, loot, inventory and rendering systems to use the same weapon information without duplicating tier-specific values.
+Keeping these values within the tier/stat system allows the other weapon systems to retrieve the appropriate statistics for the weapon's current tier.
 
 ### Bow Projectile Scaling
 
-Projectile count was added as a tier-dependent weapon statistic. The bow progression is:
+Projectile count was added as a tier-dependent weapon statistic.
 
 | **Bow Tier** | **Projectile Count** |
 | ------------ | -------------------: |
@@ -158,45 +157,53 @@ Projectile count was added as a tier-dependent weapon statistic. The bow progres
 | Tier 2       | 5                    |
 | Tier 3       | 10                   |
 
-`getProjectileCount()` exposes the value through the weapon statistics/item system so that the combat implementation can retrieve the projectile count associated with the current weapon tier.
+`getProjectileCount()` exposes the projectile count through the weapon tier/item system so that the combat implementation can retrieve the appropriate value for the current bow tier.
 
-This makes bow upgrades mechanically different rather than only increasing damage.
+This allows bow upgrades to change attack behaviour rather than only increasing numerical statistics.
 
 ### Weapon Upgrade Progression
 
-`WeaponUpgrader` handles progression between weapon tiers:
+`WeaponUpgrader` implements progression between weapon tiers:
 
 **Tier 1 → Tier 2 → Tier 3**
 
-When a weapon is upgraded, its new tier determines the statistics and behaviour used by the other weapon systems.
+When a weapon is upgraded, the next tier determines the statistics and behaviour used by the other weapon systems.
 
-The upgrade system also supports weapon-form transformations. The dagger progression follows:
+The upgrade system also supports the agreed dagger-to-sword transformation:
 
 **Tier 1 Dagger → Tier 2 Sword → Tier 3 Sword**
 
-The Upgrade Stone described above provides the in-game trigger for this progression, while `WeaponUpgrader` contains the underlying weapon upgrade logic.
+The Upgrade Stone described earlier on this page provides the in-game trigger for the upgrade, while `WeaponUpgrader` contains the underlying tier-progression logic.
 
 ### Bug Fixes and Balancing
 
 #### Dagger Tier Scaling
 
-Corrected dagger tier-scaling behaviour and supported the dagger-to-sword upgrade progression within the Tier 1–3 weapon system
+Fixed dagger statistics that were incorrectly hardcoded to Tier 1. Damage, attack speed, knockback and range now use the dagger's actual tier statistics.
+
+The dagger upgrade path was also corrected so that the first upgrade transforms a **Tier 1 Dagger → Tier 2 Sword**, followed by a **Tier 3 Sword**, matching the agreed Sprint 3 design.
 
 #### Weapon HUD Update
 
-Tier-related weapon HUD behaviour was updated so that changes to the equipped weapon and its tier are correctly reflected to the player after weapon progression and upgrades.
+Fixed the weapon HUD so that it refreshes correctly when switching between sword, bow and dagger. The HUD label colour was also changed from unreadable dark text to white to improve visibility.
+
+#### Bow Damage Balancing
+
+Playtesting identified that higher-tier bows produced excessive total damage when combined with multi-projectile scaling.
+
+Bow damage-per-arrow was rebalanced from **70/140/210** to **10/20/30** across Tier 1–3 so that the increased projectile count did not make higher-tier bows disproportionately powerful.
 
 ### System Integration
 
-The tier and upgrade system is shared across the Sprint 3 weapon features:
+The tier and upgrade system integrates with the other Sprint 3 weapon features:
 
 - **Combat:** reads tier-dependent weapon statistics and projectile counts.
 - **Loot:** uses weapon tier information for weapon generation and rarity.
 - **Upgrade Stones:** trigger progression through `WeaponUpgrader`.
-- **Inventory/HUD:** reflects the upgraded weapon and current tier.
+- **Inventory/HUD:** reflects the currently equipped/upgraded weapon and its tier.
 - **Rendering:** uses weapon tier information to provide visual feedback for upgraded weapons.
 
-### UML - Weapon Tier and Upgrade System
+### Simplified UML - Weapon Tier and Upgrade System
 
 ```mermaid
 classDiagram
@@ -245,16 +252,24 @@ flowchart LR
 
 Testing covered:
 
+- Dagger damage, attack speed, knockback and range scaling across tiers.
 - Tier 1, Tier 2 and Tier 3 weapon progression.
-- Tier-dependent weapon statistics.
-- Weapon upgrade progression.
-- Bow projectile scaling from **1 → 5 → 10**.
-- Dagger tier progression and dagger-to-sword upgrades.
-- Maximum-tier upgrade behaviour.
-- Weapon HUD updates after tier changes.
+- Bow projectile-count scaling of **1 → 5 → 10**.
+- Sword, bow and dagger upgrade paths.
+- Maximum-tier upgrade rejection.
+- Null-input handling for weapon upgrades.
+- Dagger-to-sword transformation.
+- Bow damage balancing through in-game playtesting.
+- Weapon HUD updates when switching between sword, bow and dagger.
 - Compatibility and integration testing with combat, loot, inventory and rendering.
 - Regression testing after Sprint 3 integration.
 
-Relevant automated tests include `WeaponTierTest`, `WeaponItemTest` and `WeaponUpgraderTest`.
+Relevant automated testing included:
 
-The resulting system allows higher-tier weapons to differ through statistics, projectile count and weapon form while keeping tier and upgrade information centralised for use across the game's weapon systems.
+- `WeaponTierTest` for tier statistics and projectile-count scaling.
+- `WeaponItemTest` for weapon item behaviour.
+- `WeaponUpgraderTest` for weapon upgrade progression, upgrade paths, maximum-tier rejection and null-input handling.
+
+Manual gameplay testing was also performed to verify weapon switching/HUD updates, bow damage balancing, projectile progression and dagger-to-sword upgrade behaviour.
+
+The resulting system provides Tier 1–3 weapon progression where upgrades can affect statistics, projectile count and weapon form while keeping tier and upgrade information centralised for use across the game's weapon systems.
