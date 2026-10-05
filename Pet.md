@@ -44,19 +44,6 @@ The manager listens on the owner once. Individual pets do not subscribe directly
 
 Defines `BIRD`, `BAT`, and `SPIRIT`. It maps shop names to pet types and provides the corresponding animation prefix. Name matching is case-insensitive; unknown names currently fall back to Bird.
 
-### `PetManagerComponent`
-
-Attached to the player and manages the active companion.
-
-Main responsibilities:
-
-- Listen for `petPurchased(ShopComponent.Pet pet)` and activate the acquired pet.
-- Remove the existing pet before registering its replacement.
-- Keep track of the active pet and remove it when the manager is disposed.
-- Listen for `playerAttackHit(Entity target)` and forward the target to the active pet's `PetCombatComponent`.
-
-The manager listens on the owner once. Individual pets do not subscribe directly to the owner's hit events, so replacing a pet does not leave old pets receiving new attack requests.
-
 ### `PetFactory`
 
 Creates the companion entity with:
@@ -165,8 +152,9 @@ Items
 Pets
 6. Bird
 7. Bat
+```
 
---
+---
 
 ## Shop Integration
 
@@ -203,7 +191,46 @@ Second purchase
   -> InventoryComponent.addPet
   -> petPurchased(pet)
   -> current companion remains active
+```
 
+### Gambling Pet Rewards
+
+Pet rewards obtained through the gambling system use the same two pet inventory slots but have different full-inventory behaviour from direct purchases.
+
+If a pet slot is available, the won pet is stored normally.
+
+If both pet slots are occupied, the gambling spin is completed and its cost remains deducted. The won pet becomes a pending replacement and the player can:
+
+- Replace the pet in slot 6.
+- Replace the pet in slot 7.
+- Cancel the replacement.
+
+Cancelling leaves both owned pets unchanged but does **not** refund the completed spin.
+
+If the replaced pet was the active companion, the newly won pet becomes active. If the replaced pet was inactive, the current active companion remains unchanged.
+
+Winning a duplicate pet does not create another copy or replace an existing pet. The completed spin cost is still consumed.
+
+---
+
+## Target Selection and Continuous Combat
+
+### Starting an attack
+
+There is currently no separate enemy-selection input in the pet system. **The player selects a target by hitting it.** Attacking empty space does not give the pet a target.
+
+`PlayerActions` emits `playerAttackHit(Entity target)` after resolving melee, special, or area hits. `PlayerProjectileHitComponent` emits the same event after player projectiles hit living NPC targets. The notification is sent after damage is resolved, including shielded and lethal hits.
+
+```text
+Player hits enemy A
+  -> playerAttackHit(A)
+  -> PetManagerComponent forwards the hit
+  -> PetCombatComponent queues A
+  -> update selects A and fires when ready
+  -> petAttack(A)
+  -> projectile spawns and deals damage on contact
+  -> pet fires again after cooldown while A remains valid
+```
 ---
 
 ## Target Selection and Continuous Combat
@@ -245,13 +272,13 @@ Player death/disposal, disabling pet combat, or disposing/replacing the pet also
 ### Example
 
 ```text
-Buy Bird -> Bird follows player without attacking
+Buy Bird -> Bird is stored in slot 6 and becomes active
 Hit enemy A once -> Bird repeatedly attacks A
 Stop player attacks -> Bird continues attacking A
 Hit enemy B -> Bird's next shots target B
 Enemy B dies -> Bird stops and waits for another player hit
-Buy Bat -> Bird is removed; Bat follows without a selected target
-```
+Buy Bat -> Bat is stored in slot 7; Bird remains active
+Press 7 -> Bat becomes active and Bird is removed from the game world```
 
 ---
 
@@ -293,11 +320,21 @@ New pet animations should follow `<pet_name>_left` and `<pet_name>_right`. Addin
 
 ## Important Behaviour
 
-- The player starts without a pet. A companion is activated when an acquisition triggers `petPurchased`, such as a shop purchase or pet prize.
-- Only one companion is active at a time, regardless of the number of recorded purchases.
+- The player starts without a pet.
+- The player can own a maximum of **two pets** at a time.
+- Pet inventory slots are separate from the five standard item inventory slots.
+- Only **one owned pet is active in the game world at a time**.
+- The first acquired pet becomes active automatically.
+- The second acquired pet is stored without replacing the active companion.
+- Keys **6** and **7** switch between pets stored in the two pet slots.
+- Switching pets does not change the player's active item slot.
+- Direct purchases are rejected without deducting gold when the pet inventory is full or the pet is already owned.
+- A gambling pet reward can replace either stored pet when both slots are occupied.
+- Cancelling a gambling pet replacement leaves the pets unchanged but does not refund the completed spin.
+- Replacing the active pet with a gambling reward activates the new pet.
+- Replacing an inactive pet preserves the current active companion.
 - Pet movement and sprite direction follow the player. Projectile direction is determined separately by the combat target.
 - A pet needs an initial confirmed player hit to acquire a target, but does not need repeated player attacks to keep firing.
-- Hits, target selection, movement, artwork, and lifetime are separated so one behaviour can be extended without rewriting the shop system.
 
 ---
 
@@ -318,6 +355,8 @@ Java paths below are relative to `source/core/src/main/com/csse3200/game/`.
 | Shop integration | `components/player/ShopComponent.java`, `components/player/ShopDisplay.java` |
 | Player hit notifications | `components/player/PlayerActions.java`, `components/player/PlayerProjectileHitComponent.java` |
 | Damage and death | `components/CombatStatsComponent.java`, `components/npc/EnemyDeathComponent.java` |
+| Pet inventory | `components/player/InventoryComponent.java`, `components/player/InventoryDisplay.java` |
+| Pet selection input | `components/player/KeyboardPlayerInputComponent.java` |
 
 ---
 
@@ -336,6 +375,11 @@ Tests are under `source/core/src/test/com/csse3200/game/`.
 | `PetProjectileRenderComponentTest` | Artwork rotation and generated texture disposal. |
 | `PlayerAttackHitEventTest`, `PlayerProjectileHitComponentTest`, `PlayerActionsSpecialAttackTest` | Player hit notifications used to select the pet's target. |
 | `ShopComponentTest`, `ShopGamblingTest` | Shop purchases and prize delivery. |
+| `InventoryComponentTest` | Dedicated pet slots, duplicate prevention, full inventory handling, replacement, and read-only pet slot access. |
+| `PetManagerComponentTest` | Acquisition, activation, owned-pet switching, replacement, event routing, and disposal. |
+| `PetShopIntegrationTest` | Pet purchasing, inventory storage, active companion behaviour, movement, animation, physics, and disposal. |
+| `KeyboardPlayerInputComponentTest` | Pet selection through slots 6 and 7 and independence from standard item selection. |
+| `ShopComponentTest`, `ShopGamblingTest` | Direct pet purchases, full/duplicate handling, gambling pet prizes, replacement, and cancellation. |
 
 ### Running tests
 
