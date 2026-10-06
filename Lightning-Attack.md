@@ -2,6 +2,37 @@
 
 A ranged enemy attack that strikes the player from above. A bolt spawns in the sky above where the player is standing, falls straight down, and on contact freezes the player in place for a couple of seconds and applies damage as well as playing a zap sound effect. It is not blocked by floors.
 
+```mermaid
+sequenceDiagram
+    participant Task as RangedAttackTask
+    participant Ranged as RangedAttackComponent
+    participant Factory as ArrowFactory
+    participant Hit as ProjectileHitComponent
+    participant Proj as ProjectileComponent
+    participant Freeze as LightningFreezeComponent
+    participant Speed as SpeedEffectComponent
+    participant Actions as PlayerActions
+ 
+    Task->>Ranged: rangedAttack(target, LIGHTNING) event
+    Ranged->>Ranged: check cooldown, range, target stats
+    Ranged->>Factory: createLightning(targetPos, 8, 12, 0, 120, PLAYER)
+    Factory-->>Ranged: bolt entity
+    Ranged->>Ranged: register bolt with EntityService
+ 
+    Note over Proj: bolt falls at constant velocity (0, -speed)
+ 
+    Hit->>Hit: collisionStart with player hitbox
+    Hit->>Hit: targetStats.hit(boltStats)
+    Hit-->>Freeze: projectileHit(player) event
+    Freeze->>Speed: applySpeedEffect(freezeTicks, 0f) on player
+    Speed->>Actions: addSpeedModifier(effect, 0)
+    Hit-->>Proj: projectileExpired event
+    Proj->>Proj: postRunnable(despawn)
+ 
+    Note over Speed,Actions: after freezeTicks updates
+    Speed->>Actions: removeSpeedModifier(effect)
+```
+
 ## How it works
 
 1. An enemy's `RangedAttackTask` is created with `ProjectileType.LIGHTNING`. While the target is within range, it triggers the `"rangedAttack"` event every frame with `(target, projectileType)`.
