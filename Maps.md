@@ -18,6 +18,7 @@ The Map System provides the spatial foundation for levels: a grid of typed tiles
 
 ### Collision Layer
 - **[Collision Layer](Collision-Layer)** | turning tile data into Box2D colliders, and hazard-tile damage.
+- **[One-Way Cloud Platforms](https://github.com/UQcsse3200/2026-studio-1/wiki/One%E2%80%90Way-Cloud-Platforms)** | Level 2 platforms that can be crossed from below and landed on from above.
 
 ### Integration
 - **[Maps Migration Guide](Maps-Migration-Guide)** | what changed when the game moved from `ForestGameArea` to `LevelGameArea`, and how it affects other teams.
