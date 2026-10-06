@@ -22,6 +22,7 @@ The Map System provides the spatial foundation for levels: a grid of typed tiles
 
 ### Integration
 - **[Maps Migration Guide](Maps-Migration-Guide)** | what changed when the game moved from `ForestGameArea` to `LevelGameArea`, and how it affects other teams.
+- **[Progression Mini-Map](Progression-Mini-Map)** | Vertical HUD indicator showing player progress across Levels 1, 2, and 3.
 
 ## Contributing a page
 
