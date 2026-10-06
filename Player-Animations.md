@@ -140,3 +140,7 @@ However the proportions of each individual frame is different and thus were kept
     animationPlayTime += timeSource.getDeltaTime();
   }
 ```
+
+## Testing
+
+PlayerRenderComponentTest was created to test the player render component using the same tests as the AnimationRenderComponentTests however accounting for the 3 atlas's required for PlayerRenderComponent and the difference in the draw function to create the sprite.
