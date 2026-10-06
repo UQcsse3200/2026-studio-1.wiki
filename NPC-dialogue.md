@@ -111,3 +111,26 @@ It is necessary even it will not used in DiaplayDialogue.java because it extends
     }
 ```
 get the distance between npc and player. If the distance is lower than the number we set, npc will start dialogue with npc. If the distance is bigger that the number, it will end the dialogue. When doing dialogue, press keyE will continue doing dialogue and show next information of dialogue.
+
+Bug fix: Unclear words in dialogue box
+Reason:
+```
+    speakerLabel = new Label(speakerName, skin);
+
+    dialogueLabel = new Label("", skin);
+
+    continueLabel = new Label("[E] Next", skin);
+```
+Reason for bug is the colour of words is not not explicitly defined as white. The colour of words used skin in UIComponent.java and it may cause the colour of words to change to black. The background of dialogue is black, so the words in dialogue box is not clear.
+
+Fix:
+```
+    Label.LabelStyle textColor = new Label.LabelStyle(skin.get(Label.LabelStyle.class));
+
+    textColor.fontColor = Color.WHITE;
+
+    speakerLabel = new Label(speakerName, textColor);
+    dialogueLabel = new Label("", textColor);
+    continueLabel = new Label("[E] Next", textColor);
+```
+To fix this bug,we can set the colour of word as white. The colour of words will not be affected by the change of skin in UIComponent.java
