@@ -112,7 +112,8 @@ It is necessary even it will not used in DiaplayDialogue.java because it extends
 ```
 get the distance between npc and player. If the distance is lower than the number we set, npc will start dialogue with npc. If the distance is bigger that the number, it will end the dialogue. When doing dialogue, press keyE will continue doing dialogue and show next information of dialogue.
 
-Bug fix: Unclear words in dialogue box
+**Bug fix: Unclear words in dialogue box**
+
 Reason:
 ```
     speakerLabel = new Label(speakerName, skin);
