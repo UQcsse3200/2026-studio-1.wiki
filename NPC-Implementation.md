@@ -7,10 +7,10 @@ I replaced the old Traveler NPC with 4 new NPCs. They all walk around, talk to y
 
 | NPC | Where | Map symbol | What they do |
 |---|---|---|---|
-| Hermes | Level 1 dungeon (42, 13) | `*` | Shopkeeper, press F near him to open the shop. Can't be killed |
-| Wizard | Level 1 Nether (13, 49) | `2` | Throws a poison potion at you if you hit him |
-| Philosopher | Level 2 base (37, 27) | `1` | Quest giver, can be killed |
-| Satyr | Level 2 skies (50, 147) | `3` | Headbutts you if you hit him |
+| Hermes | Level 1 dungeon  | `*` | Shopkeeper, press F near him to open the shop. Can't be killed |
+| Wizard | Level 1 Nether | `2` | Throws a poison potion at you if you hit him |
+| Philosopher | Level 2 base | `1` | Quest giver, can be killed |
+| Satyr | Level 2 skies | `3` | Headbutts you if you hit him |
 
 
 ## How the NPCs are built
@@ -178,6 +178,5 @@ I also play tested everything in game:
 
 ## Known issues
 
-- Level 1 NPCs won't show up until `level1-greek.json` is fixed (the enemy team has the fix on their branch).
 - F is now also the special attack key so it clashes with the shop.
 - NPCs respawn when you reload, so you could farm the wizard's loot.
