@@ -5,8 +5,9 @@ You can use the navigation bar on the right to find the page you're looking for.
 
 ## Game Development Links:
 * [Enemies](Enemies)
-* [Status Effects](Status-Effects)
-* [Melee Attacks](Melee-Attacks)
+  * [Status Effects](Status-Effects)
+  * [Melee Attacks](Melee-Attacks)
+  * [Lightning Attack](Lightning-Attack)
 
 * [PlatformerComponent](PlatformerComponent)
 
