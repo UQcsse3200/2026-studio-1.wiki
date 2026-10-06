@@ -5,15 +5,23 @@ You can use the navigation bar on the right to find the page you're looking for.
 
 ## Game Development Links:
 * [Enemies](Enemies)
+  * [Enemy Attack System](Enemy-Attack-System)
+  * [Enemy AI Tasks](Enemy-AI-Tasks)
 
 * Types of Attacks
   * [Status Effects](Status-Effects)
   * [Melee Attacks](Melee-Attacks)
+  * [Melee Attack Task](Melee-Attack-Task)
+  * [Ranged Attacks](Range-Attack)
+  * [Charge Action](Charge-Component-and-Task)
   * [Lightning Attack](Lightning-Attack)
+  * [On Hit Effect Component](On-Hit-Effect-Component)
 
 * [PlatformerComponent](PlatformerComponent)
 
 * [Quests](Quest)
+
+* [Win System](Win-System)
 
 * [Loot Generation](Loot-Generation)
 
@@ -63,4 +71,3 @@ You can use the navigation bar on the right to find the page you're looking for.
 * [Terrain](Terrain)
 * [Concurrency & Threading](Concurrency-&-Threading): General-purpose multi-threading through the Job System.
 * [Settings](Settings): The Settings Screen.
-
