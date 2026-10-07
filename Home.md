@@ -46,6 +46,10 @@ You can use the navigation bar on the right to find the page you're looking for.
 
 * [Procedural Name Generation](https://github.com/UQcsse3200/2026-studio-1/wiki/Procedural-Name-Generation)
 
+* [UI & Skin](https://github.com/UQcsse3200/2026-studio-1/wiki/UI-Finalisation)
+
+* [Difficulty Modes](https://github.com/UQcsse3200/2026-studio-1/wiki/Difficulty-Modes)
+
 ## Game Engine Links:
 * Entities and Components
   * [Entity Component System (ECS)](Entity-Component-System-(ECS))
