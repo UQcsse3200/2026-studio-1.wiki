@@ -50,6 +50,10 @@ You can use the navigation bar on the right to find the page you're looking for.
 
 * [Difficulty Modes](https://github.com/UQcsse3200/2026-studio-1/wiki/Difficulty-Modes)
 
+* [Stamina](https://github.com/UQcsse3200/2026-studio-1/wiki/Stamina-System)
+
+* [Save and Load](https://github.com/UQcsse3200/2026-studio-1/wiki/Save-Load-System)
+
 ## Game Engine Links:
 * Entities and Components
   * [Entity Component System (ECS)](Entity-Component-System-(ECS))
