@@ -44,6 +44,8 @@ You can use the navigation bar on the right to find the page you're looking for.
 
 * [Upgrades and Perks](https://github.com/UQcsse3200/2026-studio-1/wiki/Upgrades-&-Perks)
 
+* [Procedural Name Generation](https://github.com/UQcsse3200/2026-studio-1/wiki/Procedural-Name-Generation)
+
 ## Game Engine Links:
 * Entities and Components
   * [Entity Component System (ECS)](Entity-Component-System-(ECS))
