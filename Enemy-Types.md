@@ -15,10 +15,12 @@ Minotaurs are large half-cow, half-human beasts. Watch out for them as they can 
 Upon death, the minotaur will drop a tier 2 axe.
 
 ## Centaur
+![Centaur Sprite](https://img.itch.zone/aW1nLzUzODIyOTMuZ2lm/original/1eh4D7.gif)
 Centaurs are similar to minotaurs in that they are half-human, but their other half is a horse. Like minotaurs, they can charge at you but they can also shoot arrows at you like the ranged skeleton.
 Upon death, the centaur will drop its bow.
 
 ## Cyclops
+![Cyclops Sprite](https://img.itch.zone/aW1nLzE4MDE0ODEuZ2lm/original/yinVpZ.gif)
 Cyclopses should be feared as they can attack you near or far. They can throw rocks at you, shoot lasers from their eye, or, get close enough and they'll stomp you.
 Cyclopses do not drop a weapon, so keep an _eye_ out for them.
 
