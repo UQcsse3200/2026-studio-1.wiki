@@ -2,6 +2,7 @@
 [Home](./)
 
 ## User Guides
+[Enemy Types](Enemy-Types)
 
 ## Game Development
 [Enemies](Enemies)
