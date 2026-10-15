@@ -10,6 +10,7 @@ A ranged skeleton is similar to a skeleton in appearance but is equipped with a 
 Upon death, the ranged skeleton will drop its bow.
 
 ## Minotaur
+![Minotaur Sprite](https://img.itch.zone/aW1nLzE2NjE3ODAuZ2lm/original/oqX6ZH.gif)
 Minotaurs are large half-cow, half-human beasts. Watch out for them as they can charge and swing their axe at you.
 Upon death, the minotaur will drop a tier 2 axe.
 
