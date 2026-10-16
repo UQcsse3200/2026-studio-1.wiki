@@ -290,4 +290,4 @@ The spawn names are the ones registered in `DefaultEntitySpawns`, which are also
 - 'zeus' or 'enemy-zeus'
 - 'harpy'
 - 'ranged-harpy'
-- The friendly NPCs are registered the same way, as 'npc:shop', 'npc:wizard', 'npc:philosopher' and 'npc:satyr', but the terminal does not allow `:` characters.
+- The friendly NPCs are registered the same way, as 'npc:shop', 'npc:wizard', 'npc:philosopher' and 'npc:satyr'.
