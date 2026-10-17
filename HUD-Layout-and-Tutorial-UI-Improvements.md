@@ -1,8 +1,8 @@
-## 1. Overview
+## Overview
 
 This documentation describes the improvements made to the in-game Heads-Up Display (HUD) and tutorial interface. The changes focus on improving the positioning, readability, and organisation of UI elements, using Minecraft's HUD as a visual reference.
 
-## 2. Objectives
+## Objectives
 
 The objectives of these changes are to:
 
@@ -11,9 +11,9 @@ The objectives of these changes are to:
 - Position the tutorial box in the centre of the screen.
 - Create a cleaner and more intuitive user interface.
 
-## 3. UI Changes Implemented
+## UI Changes Implemented
 
-### 3.1 Health Bar
+### Health Bar
 
 The health bar was repositioned to align with the updated HUD layout, taking inspiration from Minecraft's health display.
 
@@ -22,7 +22,7 @@ The health bar was repositioned to align with the updated HUD layout, taking ins
 - Make health information easier to locate during gameplay.
 - Maintain consistency with the overall HUD arrangement.
 
-### 3.2 Stamina Bar
+### Stamina Bar
 
 The stamina bar was repositioned to complement the updated health bar layout.
 
@@ -31,7 +31,7 @@ The stamina bar was repositioned to complement the updated health bar layout.
 - Maintain visual consistency between health and stamina indicators.
 - Make important player status information easier to identify.
 
-### 3.3 Gold Coins Label
+### Gold Coins Label
 
 The gold coins label was moved to the top-right corner of the screen, next to the Shop label.
 
@@ -40,7 +40,7 @@ The gold coins label was moved to the top-right corner of the screen, next to th
 - Improve the organisation of the top-right section of the HUD.
 - Make the player's available currency easier to locate when accessing the Shop.
 
-### 3.4 Tutorial Box
+### Tutorial Box
 
 The tutorial box was repositioned to the centre of the screen.
 
@@ -49,7 +49,7 @@ The tutorial box was repositioned to the centre of the screen.
 - Improve the visibility of the available controls.
 - Provide a more central and accessible presentation of gameplay instructions.
 
-## 4. Design Rationale
+## Design Rationale
 
 The changes follow three main UI design principles:
 
@@ -60,11 +60,11 @@ The changes follow three main UI design principles:
 Minecraft's HUD was used as a visual reference for positioning the health and stamina indicators.
 
 
-## 5. Expected Outcome
+## Expected Outcome
 
 These improvements provide a more organised HUD and a more prominent tutorial interface. The updated layout is intended to make important gameplay information easier to locate while maintaining the existing functionality of the game.
 
-## 6. Scope
+## Scope
 
 This documentation covers the following UI changes:
 
