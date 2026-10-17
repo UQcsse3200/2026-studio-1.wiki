@@ -1,5 +1,3 @@
-# Lighting
-
 Lighting is driven entirely by the level's map JSON. A map with no `lighting` block is fully bright, so only levels that opt in become dark.
 
 ## How it works
