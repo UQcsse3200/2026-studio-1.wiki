@@ -171,24 +171,6 @@ for (Marker marker : level.markers("npc")) {
 
 `kind` groups markers and is required. `id` and any other keys are optional. Positions are in tiles, so multiply by `level.tileSize()` for world units. No map uses markers yet.
 
-## Reading a level from code
-
-Use `LevelView` rather than reading map data directly. It keeps working when the file format changes.
-
-```java
-LevelView level = levelGameArea.getLevel();
-
-level.tileAt(x, y);         // the tile and its properties, or null
-level.isSolid(x, y);
-level.isSupporting(x, y);   // floors, walls and one-way platforms
-level.isWalkable(x, y);
-level.isHazard(x, y);
-level.groundTiles();        // open tiles with solid footing
-level.markers("npc");
-```
-
-Reading outside the map returns null or false instead of throwing.
-
 ## Backdrops
 
 The optional `backdrops` section defines parallax image layers rendered **behind the tiles and characters**.
@@ -248,6 +230,78 @@ The optional `flicker` object supports the following properties:
 3. Layers are drawn in array order, from back to front.
 4. The separate `overlays` section uses the same format but draws layers in front of tiles and characters, for effects such as rain.
 5. `backgroundTexture` is a separate option for a single image stretched across the entire map.
+
+## Transitions
+
+The optional `transitions` section defines doorway or portal regions that move the player to another map when entered.
+
+Each transition is a rectangular trigger area specified in tile coordinates. An optional texture can be rendered for the transition entity.
+
+```json
+"transitions": [
+  {
+    "id": "exit-to-level2",
+    "x": 4,
+    "y": 62,
+    "width": 1,
+    "height": 1,
+    "texture": "images/gate.png",
+    "destinationMap": "maps/level2.json",
+    "destinationSpawn": {
+      "x": 2,
+      "y": 2
+    }
+  }
+]
+```
+
+### Transition Properties
+
+| Property | Required | Description |
+|----------|----------|-------------|
+| `id` | No | Unique identifier for the transition. Defaults to `transition-N` if omitted. |
+| `x` | Yes | Tile x-coordinate of the transition trigger area. |
+| `y` | Yes | Tile y-coordinate of the transition trigger area. |
+| `width` | No | Width of the trigger area in tiles. Defaults to `1`. |
+| `height` | No | Height of the trigger area in tiles. Defaults to `1`. |
+| `texture` | No | Texture displayed for the transition entity. |
+| `destinationMap` | Yes | Path to the destination map file. |
+| `destinationSpawn` | No | Spawn location within the destination map. If omitted, the destination map's default player spawn is used. |
+
+### Destination Spawn Properties
+
+| Property | Required | Description |
+|----------|----------|-------------|
+| `x` | Yes | Destination tile x-coordinate. |
+| `y` | Yes | Destination tile y-coordinate. |
+
+### Notes
+
+1. `destinationMap` must reference a valid map JSON file.
+2. Transition coordinates use map tile coordinates, not world coordinates.
+3. Trigger regions may span multiple tiles using the `width` and `height` properties.
+4. Transition textures are optional; invisible transition zones are supported.
+5. Transitions outside the map bounds generate a warning but do not prevent the map from loading.
+6. If `destinationSpawn
+
+## Reading a level from code
+
+Use `LevelView` rather than reading map data directly. It keeps working when the file format changes.
+
+```java
+LevelView level = levelGameArea.getLevel();
+
+level.tileAt(x, y);         // the tile and its properties, or null
+level.isSolid(x, y);
+level.isSupporting(x, y);   // floors, walls and one-way platforms
+level.isWalkable(x, y);
+level.isHazard(x, y);
+level.groundTiles();        // open tiles with solid footing
+level.markers("npc");
+```
+
+Reading outside the map returns null or false instead of throwing.
+
 
 ## Checking a map
 
