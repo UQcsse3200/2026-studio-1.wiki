@@ -65,7 +65,7 @@ Theme names live in the `LightColour` enum and are case-insensitive: `background
 ## Tips and limits
 
 - Use radii of about 2 to 4. The map is only 28 by 16 world units.
-- There is a budget of 40 tile lights per map. Past that, lights are thinned and a warning is logged.
+- There is a budget of 40-160 tile lights per map. Past that, lights are thinned and a warning is logged.
 - Lights ignore walls (xray), so a light near a sub-level boundary can light the other side. Keep radii below the distance to the boundary.
 - Steady lights (`flicker` 0) are cheap. Flickering lights are recalculated every frame, so don't flicker everything.
 - If a light doesn't appear, check the console for `Tile light placements` and for colour warnings. Lights outside the camera view aren't drawn.
