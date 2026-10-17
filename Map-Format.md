@@ -366,3 +366,6 @@ File: `level3.json`
 | `v` | `DECORATIVE` | `decor-shrine-votive-512px.png` |  |
 | `^` | `DECORATIVE` | `cloud-storm-512px.png` |  |
 
+## Footnote
+Click for more information on [lighting](Lighting) format
+
