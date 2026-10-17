@@ -71,6 +71,7 @@ You can use the navigation bar on the right to find the page you're looking for.
   * [Using the Input System](Using-the-Input-System)
 * [UI](UI): Rendering UI elements on the game screen.
 * [Animations](Animations): Adding animations to entities.
+* [Lighting](Lighting)
 * [Audio](Audio-System): Playing audio.
 * [AI](AI): Adding AI to entities.
 * [Physics](Physics): The physics Engine.
