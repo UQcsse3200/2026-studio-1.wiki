@@ -189,6 +189,66 @@ level.markers("npc");
 
 Reading outside the map returns null or false instead of throwing.
 
+## Backdrops
+
+The optional `backdrops` section defines parallax image layers rendered **behind the tiles and characters**.
+
+Each key identifies a sub-level ID, or `"*"` to apply the backdrop to the whole map. Each value is an array of layers, ordered **back to front**.
+
+```json
+"backdrops": {
+  "*": [
+    {
+      "texture": "images/backgrounds/sky.png",
+      "scroll": 0.1
+    },
+    {
+      "texture": "images/backgrounds/mountains.png",
+      "scroll": 0.3,
+      "alpha": 0.8
+    }
+  ],
+  "dungeon": [
+    {
+      "texture": "images/backgrounds/dungeon.png",
+      "scroll": 0.0
+    }
+  ]
+}
+```
+
+### Layer Properties
+
+| Property | Required | Description |
+|----------|----------|-------------|
+| `texture` | Yes | Path to the image asset. |
+| `scroll` | No | Horizontal parallax scrolling factor; defaults to `0`. |
+| `drift` | No | Object with optional `x` and `y` drift values; both default to `0`. |
+| `spansMap` | No | Whether the layer spans the map; defaults to `false`. |
+| `rows` | No | Object with `from` and `to` tile-row bounds. |
+| `alpha` | No | Layer opacity from `0` to `1`; defaults to `1`. |
+| `flicker` | No | Optional animation settings for a strip of frames, useful for distant lightning. |
+
+### Flicker Properties
+
+The optional `flicker` object supports the following properties:
+
+| Property | Default | Description |
+|----------|----------|-------------|
+| `frames` | `1` | Number of animation frames. |
+| `fps` | `12` | Frames per second. |
+| `minGap` | `3` | Minimum delay between flickers. |
+| `maxGap` | `8` | Maximum delay between flickers. |
+| `height` | `0.35` | Relative height of the flicker strip. |
+
+### Notes
+
+1. Every layer must specify a valid `texture` path.
+2. Use `"*"` for a whole-map backdrop, or a sub-level ID to define a backdrop for that section.
+3. Layers are drawn in array order, from back to front.
+4. The separate `overlays` section uses the same format but draws layers in front of tiles and characters, for effects such as rain.
+5. `backgroundTexture` is a separate option for a single image stretched across the entire map.
+
 ## Checking a map
 
 `ShippedMapsTest` loads every file in `assets/maps` on every push. The build fails if a map has no `terrain` layer, a spawn or doorway outside the map, a doorway to a map that does not exist, or a texture that is missing. Run it locally from `source/`:
