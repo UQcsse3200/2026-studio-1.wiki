@@ -64,7 +64,7 @@ Item prizes use the shared weapon and consumable generators. The displayed prize
 
 Upgrade prizes apply their effects through the existing upgrade level-up logic. Only the gambling price is charged, with no additional upgrade price. A transaction the player cannot afford leaves their gold and upgrades unchanged.
 
-Link: 
+Link: https://github.com/UQcsse3200/2026-studio-1/wiki/Shop-Gambling
 
 ## Shop UI Flow
 
