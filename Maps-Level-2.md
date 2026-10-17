@@ -21,7 +21,6 @@ separately rendered tile regions.
 <div align="center">
   <img width="400" alt="Level 2 full map layout" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level2-images/level2-overview.png" />
   <br/>
-  <sub>The same Level 2 overview from section 1. Crop it into six labelled strips matching the table above if you want a band-by-band diagram instead.</sub>
 </div>
 
 ### Tile set
