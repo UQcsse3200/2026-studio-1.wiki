@@ -1,9 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Gambling &amp; Hidden Boxes</title>
-</head>
+
 <body>
   <h1>Gambling &amp; Hidden Boxes</h1>
 
