@@ -33,7 +33,9 @@ All maps live in `source/core/assets/maps/`. `template.json` in that folder is a
 | `backgroundTexture` | no | One image stretched over the whole map, behind the tile layers. Draw it at 16 pixels per tile, so a 56 by 64 tile map needs an 896 by 1024 image. If the file does not exist yet, the map still loads and a warning is logged. |
 | `legend` | yes | Tile symbols used in `background`, `terrain` and `foreground`. See [Tile legend](#tile-legend). |
 | `entityLegend` | no | Symbols used in the `entities` layer. See [Entity legend](#entity-legend). |
+| `lighting` | no | Ambient and player lighting for the map. |
 | `layers` | yes | The grids. See [Layers](#layers). |
+| `backdrops` | no | The backdrop overlays that are animated and move behind the actual map. |
 | `subLevels` | no | Named sections of one map, such as Level 1's dungeon and Nether. Sets the camera bounds and the title shown when crossing between them. |
 | `transitions` | no | Doorways to another map. |
 
@@ -203,87 +205,96 @@ Generated from the map files. If you change a map's legend, update its table her
 
 File: `level1-greek.json`
 
+**Level Configuration**
+
+| Property | Value |
+|---|---|
+| Name | `Level 1 - Out of the Underworld` |
+| Tile Size | `0.5` |
+| Sublevels | `dungeon`, `nether` |
+
 **Entities**
 
-| Symbol | Type | Spawns |
+| Symbol | Type | Spawns / ID |
 |---|---|---|
 | `P` | `PLAYER` |  |
 | `S` | `ENEMY` | `skeleton` |
 | `R` | `ENEMY` | `ranged-skeleton` |
+| `M` | `ENEMY` | `minotaur` |
+| `Y` | `ENEMY` | `cyclops` |
+| `C` | `ENEMY` | `centaur` |
+| `D` | `ENEMY` | `cerberus` |
 | `L` | `LOOT` |  |
+| `*` | `MARKER` | `npc:shop` |
+| `2` | `MARKER` | `npc:wizard` |
 
 **Tiles**
 
 | Symbol | Type | Texture | Notes |
 |---|---|---|---|
-| `b` | `DECORATIVE` | `bg-catacomb-512px.png` |  |
-| `v` | `DECORATIVE` | `bg-cavern-512px.png` |  |
-| `u` | `DECORATIVE` | `bg-tunnel-512px.png` |  |
-| `#` | `WALL` | `cavern-rock-512px.png` |  |
-| `V` | `WALL` | `cavern-rock-veined-512px.png` |  |
-| `^` | `WALL` | `cavern-ceiling-512px.png` |  |
-| `_` | `FLOOR` | `cavern-floor-ash-512px.png` |  |
-| `%` | `FLOOR` | `cavern-floor-sulfur-512px.png` |  |
-| `-` | `PLATFORM` | `ledge-basalt-512px.png` |  |
-| `=` | `PLATFORM` | `ledge-bone-512px.png` |  |
-| `~` | `HAZARD` | `river-phlegethon-512px.png` |  |
-| `S` | `HAZARD` | `river-styx-512px.png` | defined but not placed |
-| `e` | `HAZARD` | `hazard-embers-512px.png` |  |
-| `W` | `WALL` | `wall-limestone-512px.png` |  |
-| `w` | `WALL` | `wall-limestone-cracked-512px.png` |  |
-| `)` | `DECORATIVE` | `enemy-keres-512px.png` |  |
-| `m` | `WALL` | `wall-limestone-mossy-512px.png` |  |
-| `F` | `FLOOR` | `floor-limestone-512px.png` |  |
-| `M` | `FLOOR` | `floor-marble-512px.png` |  |
-| `P` | `PLATFORM` | `platform-marble-512px.png` |  |
-| `p` | `PLATFORM` | `platform-wood-512px.png` |  |
-| `D` | `DECORATIVE` | `frieze-meander-512px.png` |  |
-| `X` | `HAZARD` | `hazard-spikes-bronze-512px.png` |  |
-| `L` | `HAZARD` | `hazard-firepit-512px.png` |  |
-| `O` | `HAZARD` | `hazard-pit-512px.png` | defined but not placed |
-| `l` | `LADDER` | `ladder-wood-512px.png` |  |
-| `r` | `LADDER` | `ladder-bronze-512px.png` |  |
-| `i` | `DECORATIVE` | `lift-cable-512px.png` |  |
-| `C` | `WALL` | `crust-seam-512px.png` |  |
-| `T` | `WALL` | `tunnel-wall-512px.png` |  |
-| `t` | `FLOOR` | `tunnel-floor-512px.png` |  |
-| `s` | `PLATFORM` | `tunnel-step-512px.png` |  |
-| `G` | `WALL` | `gate-bronze-512px.png` | defined but not placed |
-| `@` | `DECORATIVE` | `hero-hoplite-512px.png` |  |
-| `!` | `DECORATIVE` | `decor-stele-512px.png` |  |
-| `J` | `DECORATIVE` | `hero-fallen-512px.png` |  |
-| `Y` | `DECORATIVE` | `item-xiphos-512px.png` |  |
-| `A` | `DECORATIVE` | `decor-oil-lamp-512px.png` |  |
-| `Q` | `DECORATIVE` | `decor-amphora-512px.png` |  |
-| `U` | `DECORATIVE` | `decor-urn-512px.png` |  |
-| `K` | `DECORATIVE` | `hazard-swinging-blade-512px.png` |  |
-| `E` | `DECORATIVE` | `enemy-skeleton-hoplite-512px.png` |  |
-| `R` | `DECORATIVE` | `decor-column-doric-512px.png` |  |
-| `B` | `DECORATIVE` | `decor-bone-pile-512px.png` |  |
-| `o` | `DECORATIVE` | `item-obol-512px.png` |  |
-| `c` | `DECORATIVE` | `item-chest-512px.png` |  |
-| `d` | `DECORATIVE` | `item-phial-red-512px.png` |  |
-| `q` | `DECORATIVE` | `decor-gorgoneion-512px.png` |  |
-| `+` | `DECORATIVE` | `decor-tripod-512px.png` |  |
-| `k` | `DECORATIVE` | `hazard-flame-jet-512px.png` |  |
-| `:` | `DECORATIVE` | `decor-chain-bronze-512px.png` |  |
-| `z` | `DECORATIVE` | `item-pouch-512px.png` |  |
-| `N` | `DECORATIVE` | `decor-olive-vine-512px.png` |  |
-| `a` | `DECORATIVE` | `item-phial-olive-512px.png` |  |
-| `$` | `DECORATIVE` | `item-key-bronze-512px.png` |  |
-| `&` | `DECORATIVE` | `item-bolt-512px.png` |  |
-| `H` | `DECORATIVE` | `item-hoplon-512px.png` |  |
-| `y` | `DECORATIVE` | `item-phial-blue-512px.png` |  |
-| `?` | `DECORATIVE` | `decor-ember-vent-512px.png` |  |
-| `h` | `DECORATIVE` | `decor-stalagmite-512px.png` |  |
-| `j` | `DECORATIVE` | `decor-stalactite-512px.png` |  |
-| `Z` | `DECORATIVE` | `enemy-shade-512px.png` |  |
-| `;` | `DECORATIVE` | `decor-column-broken-512px.png` |  |
-| `(` | `DECORATIVE` | `enemy-cerberus-512px.png` |  |
-| `n` | `DECORATIVE` | `item-laurel-512px.png` |  |
-| `g` | `DECORATIVE` | `gate-exit-512px.png` |  |
-| `[` | `DECORATIVE` | `lift-car-512px.png` |  |
-| `]` | `DECORATIVE` | `lift-winch-512px.png` |  |
+| `u` | `DECORATIVE` | `images/level1/bg-tunnel-512px.png` |  |
+| `#` | `WALL` | `images/level1/cavern-rock-512px.png` |  |
+| `V` | `WALL` | `images/level1/cavern-rock-veined-512px.png` |  |
+| `^` | `WALL` | `images/level1/cavern-ceiling-512px.png` |  |
+| `_` | `FLOOR` | `images/level1/cavern-floor-ash-512px.png` |  |
+| `%` | `FLOOR` | `images/level1/cavern-floor-sulfur-512px.png` |  |
+| `-` | `PLATFORM` | `images/level1/ledge-basalt-512px.png` |  |
+| `=` | `PLATFORM` | `images/level1/ledge-bone-512px.png` |  |
+| `~` | `HAZARD` | `images/level1/river-phlegethon-512px.png` | Point light: `lava_glow`, radius `1.1`, flicker `0.2` |
+| `e` | `HAZARD` | `images/level1/hazard-embers-512px.png` | Point light: `lava_glow`, radius `0.8`, flicker `0.4` |
+| `W` | `WALL` | `images/level1/wall-limestone-512px.png` |  |
+| `w` | `WALL` | `images/level1/wall-limestone-cracked-512px.png` |  |
+| `)` | `DECORATIVE` | `images/level1/enemy-keres-512px.png` |  |
+| `m` | `WALL` | `images/level1/wall-limestone-mossy-512px.png` |  |
+| `F` | `FLOOR` | `images/level1/floor-limestone-512px.png` |  |
+| `M` | `FLOOR` | `images/level1/floor-marble-512px.png` |  |
+| `P` | `PLATFORM` | `images/level1/platform-marble-512px.png` |  |
+| `p` | `PLATFORM` | `images/level1/platform-wood-512px.png` |  |
+| `D` | `DECORATIVE` | `images/level1/frieze-meander-512px.png` |  |
+| `X` | `HAZARD` | `images/level1/hazard-spikes-bronze-512px.png` |  |
+| `L` | `HAZARD` | `images/level1/hazard-firepit-512px.png` | Point light: `fire_glow`, radius `1.5`, flicker `0.4` |
+| `O` | `HAZARD` | `images/level1/hazard-pit-512px.png` | Defined but not placed in the terrain layer |
+| `l` | `LADDER` | `images/level1/ladder-wood-512px.png` |  |
+| `r` | `LADDER` | `images/level1/ladder-bronze-512px.png` |  |
+| `i` | `DECORATIVE` | `images/level1/lift-cable-512px.png` |  |
+| `C` | `WALL` | `images/level1/crust-seam-512px.png` |  |
+| `T` | `WALL` | `images/level1/tunnel-wall-512px.png` |  |
+| `t` | `FLOOR` | `images/level1/tunnel-floor-512px.png` |  |
+| `s` | `PLATFORM` | `images/level1/tunnel-step-512px.png` |  |
+| `@` | `DECORATIVE` | `images/player/hero-hoplite-512px.png` |  |
+| `!` | `DECORATIVE` | `images/level1/decor-stele-512px.png` |  |
+| `J` | `DECORATIVE` | `images/level1/hero-fallen-512px.png` |  |
+| `Y` | `DECORATIVE` | `images/level1/item-xiphos-512px.png` |  |
+| `A` | `DECORATIVE` | `images/level1/decor-oil-lamp-512px.png` | Point light: `oil_lamp`, radius `1.5`, flicker `0.1` |
+| `Q` | `DECORATIVE` | `images/level1/decor-amphora-512px.png` |  |
+| `U` | `DECORATIVE` | `images/level1/decor-urn-512px.png` |  |
+| `K` | `DECORATIVE` | `images/level1/hazard-swinging-blade-512px.png` |  |
+| `R` | `DECORATIVE` | `images/level1/decor-column-doric-512px.png` |  |
+| `B` | `DECORATIVE` | `images/level1/decor-bone-pile-512px.png` |  |
+| `o` | `DECORATIVE` | `images/level1/item-obol-512px.png` |  |
+| `c` | `DECORATIVE` | `images/level1/item-chest-512px.png` |  |
+| `d` | `DECORATIVE` | `images/level1/item-phial-red-512px.png` |  |
+| `q` | `DECORATIVE` | `images/level1/decor-gorgoneion-512px.png` |  |
+| `+` | `DECORATIVE` | `images/level1/decor-tripod-512px.png` | Point light: `elysian_fade`, radius `1.5`, flicker `0.2` |
+| `k` | `DECORATIVE` | `images/level1/hazard-flame-jet-512px.png` | Point light: `fire_glow`, radius `1.1`, flicker `0.4` |
+| `:` | `DECORATIVE` | `images/level1/decor-chain-bronze-512px.png` |  |
+| `z` | `DECORATIVE` | `images/level1/item-pouch-512px.png` |  |
+| `N` | `DECORATIVE` | `images/level1/decor-olive-vine-512px.png` |  |
+| `a` | `DECORATIVE` | `images/level1/item-phial-olive-512px.png` |  |
+| `$` | `DECORATIVE` | `images/level1/item-key-bronze-512px.png` |  |
+| `&` | `DECORATIVE` | `images/level1/item-bolt-512px.png` |  |
+| `H` | `DECORATIVE` | `images/level1/item-hoplon-512px.png` |  |
+| `y` | `DECORATIVE` | `images/level1/item-phial-blue-512px.png` |  |
+| `?` | `DECORATIVE` | `images/level1/decor-ember-vent-512px.png` | Point light: `lava_glow`, radius `1.1`, flicker `0.4` |
+| `h` | `DECORATIVE` | `images/level1/decor-stalagmite-512px.png` |  |
+| `j` | `DECORATIVE` | `images/level1/decor-stalactite-512px.png` |  |
+| `Z` | `DECORATIVE` | `images/level1/enemy-shade-512px.png` |  |
+| `;` | `DECORATIVE` | `images/level1/decor-column-broken-512px.png` |  |
+| `(` | `DECORATIVE` | `images/level1/enemy-cerberus-512px.png` |  |
+| `n` | `DECORATIVE` | `images/level1/item-laurel-512px.png` |  |
+| `g` | `DECORATIVE` | `images/level1/gate-exit-512px.png` |  |
+| `[` | `DECORATIVE` | `images/level1/lift-car-512px.png` |  |
+| `]` | `DECORATIVE` | `images/level1/lift-winch-512px.png` |  |
 
 ### Level 2: Mount Olympus
 
@@ -293,10 +304,19 @@ File: `level2.json`
 
 | Symbol | Type | Spawns |
 |---|---|---|
-| `P` | `PLAYER` |  |
+| `P` | `PLAYER` | Player |
 | `S` | `ENEMY` | `skeleton` |
 | `R` | `ENEMY` | `ranged-skeleton` |
-| `L` | `LOOT` |  |
+| `M` | `ENEMY` | `minotaur` |
+| `Y` | `ENEMY` | `cyclops` |
+| `C` | `ENEMY` | `centaur` |
+| `L` | `LOOT` | Loot |
+| `G` | `ENEMY` | `medusa` |
+| `1` | `MARKER` | `npc:philosopher` |
+| `3` | `MARKER` | `npc:satyr` |
+| `H` | `ENEMY` | `harpy` |
+| `B` | `ENEMY` | `ranged-harpy` |
+| `D` | `ENEMY` | `cerberus` |
 
 **Tiles**
 
@@ -310,11 +330,11 @@ File: `level2.json`
 | `S` | `WALL` | none | summit-marble |
 | `I` | `WALL` | none | summit-gold-inlay |
 | `K` | `PLATFORM` | none | cliff-shelf |
-| `c` | `PLATFORM` | none | cloud-solid |
-| `d` | `PLATFORM` | none | cloud-drift; defined but not placed |
-| `f` | `PLATFORM` | none | cloud-fade |
-| `t` | `PLATFORM` | none | cloud-thermal |
-| `m` | `PLATFORM` | none | cloud-storm |
+| `c` | `ONE_WAY_PLATFORM` | none | cloud-solid |
+| `d` | `ONE_WAY_PLATFORM` | none | cloud-drift; defined but not placed |
+| `f` | `ONE_WAY_PLATFORM` | none | cloud-fade |
+| `t` | `ONE_WAY_PLATFORM` | none | cloud-thermal |
+| `m` | `ONE_WAY_PLATFORM` | none | cloud-storm |
 | `P` | `DECORATIVE` | none | cliff-piton |
 | `V` | `DECORATIVE` | none | summit-pillar-decoration |
 | `X` | `HAZARD` | none | rockslide |
