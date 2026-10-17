@@ -3,7 +3,7 @@ The Inventory system stores, manages, and lets players interact with items in th
 
 # Core Workflow
 * **Storage & Management:** Stores items in an indexed collection for fast slot access. Automatically manages quantities, merges duplicate items into stacks up to a limit, and handles full-capacity checks.
-* **World Interaction:** Allows the player to pick up items found in the world into the inventory, and drop stored items back onto the map.
+* **World Interaction:** Allows the player to pick up items found in the world into the inventory, and drop one unit of a stored item back onto the map. If spawning the dropped item fails, that unit is restored to the inventory.
 * **UI Display:** Shows stored items and their quantities on an interactive grid, allowing the player to select slots and trigger actions.
 * **Item Actions & Effects:** Triggers specific effects when an item is consumed or activated (e.g., restoring player health).
 
@@ -15,8 +15,6 @@ The Inventory system stores, manages, and lets players interact with items in th
 
 ## Storage & Management:
 The `Inventory` class manages the items currently stored by the player. It extends `Component` and maintains a collection representing the available inventory slots.
-
-
 
 ### Inventory Storage
 
@@ -78,4 +76,6 @@ When removing an item, the system will:
 5. Clear the slot when no item remains.
 6. Update `quantity` when a slot becomes empty.
 
-Any world rendering or creation of a dropped item is handled outside the inventory storage logic.
+When the player drops an item, only one unit of the item in the selected slot is removed. If the stack contains more than one unit, its quantity decreases by one and the slot remains occupied. If it contains exactly one unit, the slot is cleared and `quantity` decreases by one.
+
+Any world rendering or creation of a dropped item is handled outside the inventory storage logic. The drop action spawns one unit of the selected item on the map. If spawning fails, the removed unit is restored to the inventory.
