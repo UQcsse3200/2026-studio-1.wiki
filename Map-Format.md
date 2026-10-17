@@ -13,12 +13,14 @@ All maps live in `source/core/assets/maps/`. `template.json` in that folder is a
   "backgroundTexture": "images/level1/level1-map.png",
   "legend":       { "#": { "type": "WALL", "texture": "images/level1/cavern-rock-512px.png" } },
   "entityLegend": { "P": { "type": "PLAYER" } },
+  "lighting": {"ambient": {"color": ..., "intensity": ...}, "player": {"radius": ..., "color": ...}}
   "layers": {
     "background": ["..."],
     "terrain":    ["..."],
     "foreground": ["..."],
     "entities":   ["..."]
   },
+  "backdrops": {"sublvl1": [...]}
   "subLevels":   [ ... ],
   "transitions": [ ... ]
 }
