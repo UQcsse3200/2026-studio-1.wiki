@@ -55,12 +55,12 @@ Here's what Quest.logJumpQuest(uniqueNPCID, jumpsToDo) makes reference to in the
 ````
 public class Quest {
 ...
-public static boolean logJumpQuest(int NPCId, int jumpsToDo){
-        if(questActiveForNPCID.get(NPCId)){
+public static boolean logJumpQuest(int npcID, int jumpsToDo){
+        if(questActiveForNPCID.get(npcID)){
             return false;
         }else {
-            jumpQuestTracker.set(NPCId, new JumpQuest(globalJumps,jumpsToDo));
-            questActiveForNPCID.set(NPCId, true);
+            jumpQuestTracker.set(npcID, new JumpQuest(globalJumps,jumpsToDo));
+            questActiveForNPCID.set(npcID, true);
             return true;
         }
     }
@@ -86,9 +86,9 @@ public int checkJumpQuestComplete(){
 ````
 And here's what's happening with Quest.checkJumpQuestComplete(uniqueNPCID) in `Quest`:
 ````
-public static int checkJumpQuestComplete(int NPCId){
-        if(jumpQuestTracker.get(NPCId)!= null) {
-            return jumpQuestTracker.get(NPCId).checkQuestProgress();
+public static int checkJumpQuestComplete(int npcID){
+        if(jumpQuestTracker.get(npcID)!= null) {
+            return jumpQuestTracker.get(npcID).checkQuestProgress();
         }else{
             //There is no jumpQuest to check because it wasn't set up
             return -1;
@@ -123,9 +123,9 @@ public void clearJumpQuest(){
 ````
 And how this looks in the static `Quest` class is:
 ````
-public static void clearJumpQuest(int NPCId){
-        jumpQuestTracker.set(NPCId,null);
-        questActiveForNPCID.set(NPCId,false);
+public static void clearJumpQuest(int npcID){
+        jumpQuestTracker.set(npcID,null);
+        questActiveForNPCID.set(npcID,false);
     }
 ````
 The `QuestGiverComponent` is now able to take on a new quest because it's old one has been cleared.
@@ -147,20 +147,27 @@ The `QuestDisplay` component creates the UI background through the `refreshQuest
     refreshQuestTable();
   }
 /** Refreshes the completed and remaining quest sections. */
-private void refreshQuestTable() {
+  private void refreshQuestTable() {
     questTable.clear();
 
-    Label title = new Label("QUEST", skin, "large");
-    questTable.add(title).left().padBottom(10f).row();
+    Label title = new Label("QUEST", skin, "subtitle");
+    title.setAlignment(Align.center);
+    questTable.add(title).expandX().fillX().padBottom(10f).row();
 
     // Completed quests section
     Label completedTitle = new Label("COMPLETED", skin);
-    questTable.add(completedTitle).left().padBottom(5f).row();
+    questTable.add(completedTitle).expandX().fillX().left().padBottom(5f).row();
+
+    if (PerkService.getPerk(TIME_LORD).isUnlocked()) {
+      Label questToDisplay = new Label("• Find the tortoise!", skin);
+
+      questTable.add(questToDisplay).expandX().fillX().left().row();
+    }
 
     if (!completedJumpQuests.isEmpty()) {
       for (JumpQuest quest : completedJumpQuests) {
         Label completedQuest = new Label("✓ Jump Quest", skin);
-        questTable.add(completedQuest).left().row();
+        questTable.add(completedQuest).expandX().fillX().left().row();
       }
     }
     if (!completedEnemiesKilledQuest.isEmpty()) {
@@ -181,19 +188,26 @@ private void refreshQuestTable() {
         questTable.add(completedQuest).left().row();
       }
     }
-    if (completedEnemiesKilledQuest.isEmpty()
+    if (!PerkService.getPerk(TIME_LORD).isUnlocked()
+        && completedEnemiesKilledQuest.isEmpty()
         && completedJumpQuests.isEmpty()
         && completedGoldSpentQuest.isEmpty()
         && completedShieldsCollectedQuest.isEmpty()) {
       Label noCompleted = new Label("No completed quests", skin);
-      questTable.add(noCompleted).left().row();
+      questTable.add(noCompleted).expandX().fillX().left().row();
     }
 
     // Remaining quests section
     Label remainingTitle = new Label("REMAINING", skin);
-    questTable.add(remainingTitle).left().padTop(10f).padBottom(5f).row();
+    questTable.add(remainingTitle).expandX().fillX().left().padTop(10f).padBottom(5f).row();
 
     boolean hasRemainingQuests = false;
+
+    if (!PerkService.getPerk(TIME_LORD).isUnlocked()) {
+      Label questToDisplay = new Label("• Find the tortoise!", skin);
+
+      questTable.add(questToDisplay).expandX().fillX().left().row();
+    }
 
     if (jumpQuestsToDisplay != null) {
       for (JumpQuest quest : jumpQuestsToDisplay) {
@@ -208,7 +222,7 @@ private void refreshQuestTable() {
 
             Label questToDisplay = new Label("• Jump Quest - " + progress + "%", skin);
 
-            questTable.add(questToDisplay).left().row();
+            questTable.add(questToDisplay).expandX().fillX().left().row();
           }
         }
       }
@@ -265,9 +279,9 @@ private void refreshQuestTable() {
       }
     }
 
-    if (!hasRemainingQuests) {
+    if (!hasRemainingQuests && PerkService.getPerk(TIME_LORD).isUnlocked()) {
       Label noRemaining = new Label("No remaining quests", skin);
-      questTable.add(noRemaining).left().row();
+      questTable.add(noRemaining).expandX().fillX().left().row();
     }
   }
 ````
@@ -385,4 +399,8 @@ if (XQuestsToDisplay != null) {
       }
     }
 ````
+
+## NPC side of the quest
+In `DialogueComponent`, make sure to implement your quest into the `logCorrospondingQuest`, `clearCorrospondingQuest` and `checkCorrospondingQuest` functions so that the quest can be logged, cleared and checked by the NPC.
+
 If you're having trouble following this (which is genuinely understandable) then please look towards how the JumpQuest is implemented in the game and use that as a reference for creating your new quest-type.
