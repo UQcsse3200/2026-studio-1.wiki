@@ -48,7 +48,8 @@ Medusa was once a beautiful woman. But the god of beauty, Athena, in her jealous
 
 Medusa does not drop a weapon.
 
-## Cerberus
+![Cerberus Sprite](https://img.craftpix.net/2024/08/Free-Gorgon-Pixel-Art-Character-Sprite-Sheets.gif)
+
 ## Cerberus
 The three-headed dog that guards the gates of the underworld. This hound is a chunky boy with a good deal of health. It paces around its spot inside a small radius (2.0 in `NPCs.json`), the same way Medusa does, and any of its three heads can take a bite out of you if you get too close.
 
