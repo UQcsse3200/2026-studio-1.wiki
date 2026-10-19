@@ -333,7 +333,7 @@ Example use:
 - Press `Enter` and the skeleton should spawn at exactly the players position.
 
 The spawn names are the ones registered in `DefaultEntitySpawns`, which are also the names used in map files:
-- 'skeleton' or 'enemy-skeleton-hoplite'
+- 'skeleton'
 - 'ranged-skeleton'
 - 'minotaur'
 - 'centaur'
