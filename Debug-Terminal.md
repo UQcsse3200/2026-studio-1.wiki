@@ -25,8 +25,17 @@ Commands must be added to the commands map in `Terminal.java` using `addCommand(
 addCommand("debug", new DebugCommand());
 ```
 
+# Game commands
 
+The game adds its own commands to the terminal. Type them after pressing `F1`.
 
+| Command | What it does | Ticket |
+| :- | :- | :- |
+| `killzeus` | kills Zeus when he is alive in the current room, so the win screen can be tested without playing the whole game; any argument makes it fail without killing anything | [#346](https://github.com/UQcsse3200/2026-studio-1/issues/346) |
+| `hide inventory on`, `hide inventory off` | hides or shows the inventory panel | [#337](https://github.com/UQcsse3200/2026-studio-1/issues/337) |
+| `tp <location>` | moves the player to a test location: `lvl1dungeon`, `lvl1nether`, `lvl2`, `lvl3` or one of the eight side rooms (`MinotaurLabyrinth`, `GorgonGallery`, `ShadesBarracks`, `HoundsDen`, `OuterGuard`, `ThunderHall`, `CyclopsForge`, `CentaurPavilion`); names are case sensitive and a room name cannot be split into two words | [#337](https://github.com/UQcsse3200/2026-studio-1/issues/337) |
+| `win` | shows the win screen for the current game | see [Win System](Win-System) |
+| `spawn <enemy>` | spawns an enemy at the player's position | see [Enemies](Enemies) |
 
 
 
