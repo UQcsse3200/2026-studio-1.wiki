@@ -24,6 +24,9 @@ The Map System provides the spatial foundation for levels: a grid of typed tiles
 - **[Maps Migration Guide](Maps-Migration-Guide)** | what changed when the game moved from `ForestGameArea` to `LevelGameArea`, and how it affects other teams.
 - **[Progression Mini-Map](Progression-Mini-Map)** | Vertical HUD indicator showing player progress across Levels.
 
+### Debugging and Testing
+- [Map Debugging Commands](Map-Debugging-Commands) | Commands for inspecting maps and testing gameplay.
+
 ## Contributing a page
 
 Adding a map-related page? Create your wiki page, then add a bullet to the matching section above so it's discoverable. Keep page names in `Title-Case-With-Hyphens` so the links resolve.
