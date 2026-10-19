@@ -37,6 +37,42 @@ The game adds its own commands to the terminal. Type them after pressing `F1`.
 | `win` | shows the win screen for the current game | see [Win System](Win-System) |
 | `spawn <enemy>` | spawns an enemy at the player's position | see [Enemies](Enemies) |
 
+## Testing plan
 
+### `KillZeusCommandTest`
 
+Tests were used to ensure the following situations were working:
 
+- The command succeeds when the final boss was killed
+- The command fails when the final boss is not in the room
+- Any argument is rejected and nothing is killed
+- The command asks for the kill once each time it runs
+
+### `InventoryCommandTest`
+
+Tests were used to ensure the following situations were working:
+
+- `hide inventory on` hides the inventory and `hide inventory off` shows it
+- No words, one word, three words, or a first word after `hide` that is not `inventory` are rejected
+- The player is not looked up when the words are wrong
+- The command fails when there is no player, or the player has no inventory display
+- The current player is used each time the command runs
+- The validity check needs two words after `hide`, the first being `inventory`
+
+### `TeleportCommandTest`
+
+Tests were used to ensure the following situations were working:
+
+- A registered destination teleports the player
+- Unknown or incorrect arguments are rejected
+- More than ten destinations are accepted
+- Names are case sensitive, and a side room name split into two words is rejected
+- The teleport runs each time it is asked, and later changes to the table do not affect a built command
+- Every destination points at a map file that exists
+- There are eight side rooms, each with its own map, and each starts the player on the shared spawn
+
+### Manual testing
+
+- Press `F1`, type `hide inventory on` and the panel disappears; type `hide inventory off` and it comes back.
+- Type `tp` followed by each side room name (for example `tp HoundsDen`) and check the player arrives in that room.
+- In Level 3 type `killzeus` and the win screen appears after about 2.5 seconds.
