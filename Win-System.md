@@ -57,10 +57,10 @@ The announcement goes to an entity owned by the area, not to the boss and not to
 | Class | Change |
 | :- | :- |
 | `LevelGameArea` | owns the listener and the `finalBossDefeated` flag; `armWinTrigger` gives the final boss its component; `noteAlreadyKilled` handles a save made after the win |
-| `MainGameScreen` | runs the `WinCountdown` each frame and shows the win screen; loads and resets the two ledgers |
+| `MainGameScreen` | runs the `WinCountdown` each frame and shows the win screen; loads and resets the two ledgers; on a new game rolls the tortoise plan, and on a load restores the saved plan, total and found tortoises |
 | `WinScreenDisplay` | `showWinScreen(WinResult)` and five small methods that build the text |
 | `QuestGiverComponent` | records a quest in the `QuestLedger` when it is turned in at 100 percent |
-| `GameSaveData`, `PauseMenuActions` | save the completed quests and found tortoises |
+| `GameSaveData`, `PauseMenuActions` | save the completed quests, the found tortoises, the tortoise plan and the tortoise total |
 
 # The boss roster
 
@@ -101,16 +101,21 @@ The `win` terminal command shows the screen for the current game without killing
 # Quests and tortoises
 
 - **Quests.** `QuestGiverComponent` records a completion when a quest is turned in with a progress of 100 or more. A quest cleared below 100 is abandoned and is not counted. NPCs hand out jump, enemies killed and shields collected quests through `DialogueComponent`.
-- **Tortoises.** `MainGameScreen` calls `TortoiseLedger.setTotal(n)` with how many tortoises the game hides (the `TORTOISES_HIDDEN` constant, currently 1), and `TortoiseComponent` calls `recordFound(id)` when the player touches one. Raise the constant when more tortoises are placed.
+- **Tortoises.** The game hides between 3 and 12 tortoises, rolled once per new game by `TortoisePlanner`. `MainGameScreen` gives that total to `TortoiseLedger.setTotal(n)` and `TortoiseComponent` calls `recordFound(id)` when the player touches one. Where they are, how enemies carry them and how they are saved is on the [Tortoise System](Tortoise-System) page.
+
 
 # Tuning
+| Change | Detail | Ticket |
+| :- | :- | :- |
+| Respawn crash | the game crashed when the player respawned after a death; fixed with tests | [#346](https://github.com/UQcsse3200/2026-studio-1/issues/346), PR #357 |
+| `killzeus` terminal command | kills Zeus when he is alive in the current room, so the win flow can be tested without playing the whole game; any argument makes it fail without killing anything | [#346](https://github.com/UQcsse3200/2026-studio-1/issues/346), PR #357 |
+| Random tortoises | the single fixed tortoise became a planned set of 3 to 12 per game, carried by easy enemies, and Zeus drops one | [#402](https://github.com/UQcsse3200/2026-studio-1/issues/402) |
+| Tortoise save and load | a tortoise found without saving can be found again after a load | [#347](https://github.com/UQcsse3200/2026-studio-1/issues/347), PR #377 |
+| Win code clean-up | SonarCloud issues in the `win` package | [#345](https://github.com/UQcsse3200/2026-studio-1/issues/345) |
+| Victory screen layout | the win screen was covered by the shop button and inventory panel | [#348](https://github.com/UQcsse3200/2026-studio-1/issues/348) |
 
-| To change | Edit |
-| :- | :- |
-| which bosses count for Glory | the table in `BossRoster` |
-| how many quests Legend needs | `WinEvaluator.QUESTS_REQUIRED_FOR_LEGEND` |
-| the wait before the win screen | `WIN_SCREEN_DELAY` in `MainGameScreen` |
-| the titles and subtitles | `WinTier` |
+The `win` package now has 139 test methods in 11 classes (it had fewer at the end of Sprint 3), and the tortoise classes have 97 more, described on [Tortoise System](Tortoise-System).
+
 
 # UML
 
@@ -221,6 +226,19 @@ Tests were used to ensure the following situations were working:
 
 - The static holder classes cannot be instantiated
 
+## `KillZeusCommandTest`
+
+Tests were used to ensure the following situations were working:
+
+- The command succeeds when the final boss was killed
+- The command fails when the final boss is not in the room
+- Any argument is rejected and nothing is killed
+- The command asks for the kill once each time it runs
+
+## Tortoise classes
+
+The tortoise planner, assigner, drop component, factory, component, registry and plan have their own tests, described on the [Tortoise System](Tortoise-System) page.
+
 ## Manual testing
 
 The lines in `MainGameScreen` that connect the countdown to the screen, and the two calls inside `LevelGameArea.spawnEnemies()`, need a running game. To check them:
@@ -228,3 +246,7 @@ The lines in `MainGameScreen` that connect the countdown to the screen, and the 
 - Kill Zeus in Level 3 and the win screen appears after about 2.5 seconds.
 - Kill the Thunder Hall Medusa and the game does not end.
 - Save after a win, reload, and the guardian, quest and tortoise counts are kept.
+- Type `killzeus` in the terminal in Level 3 and the win screen appears after about 2.5 seconds. Type it anywhere else and nothing is killed.
+- Die and respawn, and the game keeps running.
+- Start two new games and check the "Tortoises found: x of y" total can differ.
+- Find a tortoise, save, reload, and the count is kept. Find one without saving, reload, and it can be found again.
