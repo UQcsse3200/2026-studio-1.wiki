@@ -49,9 +49,11 @@ Medusa was once a beautiful woman. But the god of beauty, Athena, in her jealous
 Medusa does not drop a weapon.
 
 ## Cerberus
-The three-headed dog that guards the gates of the underworld. This hound is a chunky boy with a good deal of health. Be wary, any of his three heads can take a bite out of you if you get too close.
+## Cerberus
+The three-headed dog that guards the gates of the underworld. This hound is a chunky boy with a good deal of health. It paces around its spot inside a small radius (2.0 in `NPCs.json`), the same way Medusa does, and any of its three heads can take a bite out of you if you get too close.
 
 Cerberus does not drop a weapon.
+![Cerberus Sprite](https://img.itch.zone/aW1hZ2UvMjI1Nzc2MC8yMzMyOTE2OC5naWY=/original/Aq%2BlQO.gif)
 
 # The Big Bad
 ## Zeus
