@@ -135,22 +135,18 @@ Flying enemies. They are built from the flying base, which adds a `FlightCompone
 - Harpy: Melee (`MeleeAttackComponent`, range 1.5, cooldown 4 s) with a generated tier 1 sword.
 - Ranged Harpy: Ranged (`RangedAttackComponent`, range 8, cooldown 5 s) with a generated tier 1 bow. Its shots are aimed, so they travel up or down towards the target.
 
-### To be considered and planned
-
-- pegasus
-- hydra
-- poseidon
 
 # How an Enemy Is Built
 
-`NPCFactory` has four private base builders. Each public `create...` method starts from one of them.
+`EnemyFactory` has three private base builders. Each public `create...` method starts from one of them. (`NPCFactory` now builds friendly NPCs only: the shop keeper, wizard, philosopher and satyr.)
 
 | Base builder | Gives the enemy | Used by |
 | :- | :- | :- |
-| `createBasePlatformerNPC` | physics, movement, collider, hitbox, a generated name (`NameComponent`), and AI with platform wander (priority 1), chase (10) and a melee task (15, reach 1) | Skeleton, Ranged Skeleton, Minotaur, Centaur, Cyclops, Zeus |
-| `createBaseStationaryNPC` | physics, movement, collider, hitbox, an empty AI component | Medusa, Cerberus |
-| `createBaseFlyingNPC` | the same plus a `FlightComponent`, with wander and chase tasks | Harpy, Ranged Harpy |
-| `createBaseNPC` | free-roaming wander and chase | nothing at present; it is left over from the original ghost enemies |
+| `createBasePlatformerEnemy` | physics, movement, collider, hitbox, a generated name (`NameComponent`), and AI with platform wander (priority 1), chase (10) and a melee task (15, reach 1) | Skeleton, Ranged Skeleton, Minotaur, Centaur, Cyclops, Zeus |
+| `createBaseStationaryEnemy` | physics, movement, collider, hitbox, an empty AI component | Medusa, Cerberus |
+| `createBaseFlyingEnemy` | the same plus a `FlightComponent`, with wander and chase tasks | Harpy, Ranged Harpy |
+
+The old ghost enemy and its `createBaseNPC` builder were removed, so nothing is left over from them.
 
 On top of the base, a `create...` method adds:
 
@@ -170,6 +166,21 @@ The eight walking and stationary enemies call `addHazardRules`, which adds both 
 - `HazardAvoidanceComponent` casts a short ray ahead of a grounded enemy and stops the walk if a hazard is within reach, through the `MovementGuard` hook on `PhysicsMovementComponent`.
 - Grounded enemies cannot jump, so a hazard strip across a floor acts as a wall to them.
 
+# Where the enemy code lives
+
+In Sprint 4 all enemy code was moved out of the NPC packages so that enemies and NPCs are separate.
+
+| Code | Package |
+| :- | :- |
+| enemy creation | `entities.factories.EnemyFactory` |
+| attack components (melee, ranged, rock, laser, touch, charge, petrify, lightning freeze) | `components.enemies.attacks` |
+| AI tasks (wander, bounded wander, chase attacks, melee, ranged, charge) | `components.enemies.tasks` |
+| type, death, flight and hazard components | `components.enemies` |
+| enemy configs and attack configs | `entities.configs.enemies` and `entities.configs.enemies.attacks` |
+| enemy ids, the registry of kills and the persistent id component | `entities.spawn.enemies` |
+
+Spawns are registered by each factory: `EnemyFactory.registerEnemySpawns()` and `NPCFactory.registerNpcSpawns()`. The map loader tests use a real enemy name.
+
 # Configuration
 
 Enemy numbers live in `assets/configs/NPCs.json`, not in code. The file is read into `NPCConfigs`, which has one field per enemy. Attack numbers are nested blocks:
@@ -188,10 +199,20 @@ To rebalance an enemy, change the JSON. `NPCConfigsLoadingTest` and `EnemyDesign
 
 1. Add a value to `EnemyType`.
 2. Add a config class (or reuse the attack config blocks) and a field on `NPCConfigs`; add the block to `NPCs.json`.
-3. Write `NPCFactory.createYourEnemy(Entity target)`, starting from the base builder that matches how it moves.
-4. Register its map name in `DefaultEntitySpawns`.
-5. Add its collider size to the `BODIES` table in `AllMapEnemyPlacementTest`, or every map test that places it will fail with "No collider recorded".
-6. Add a row for it in `NPCFactoryTest`.
+# Where the enemy code lives
+
+In Sprint 4 all enemy code was moved out of the NPC packages so that enemies and NPCs are separate.
+
+| Code | Package |
+| :- | :- |
+| enemy creation | `entities.factories.EnemyFactory` |
+| attack components (melee, ranged, rock, laser, touch, charge, petrify, lightning freeze) | `components.enemies.attacks` |
+| AI tasks (wander, bounded wander, chase attacks, melee, ranged, charge) | `components.enemies.tasks` |
+| type, death, flight and hazard components | `components.enemies` |
+| enemy configs and attack configs | `entities.configs.enemies` and `entities.configs.enemies.attacks` |
+| enemy ids, the registry of kills and the persistent id component | `entities.spawn.enemies` |
+
+Spawns are registered by each factory: `EnemyFactory.registerEnemySpawns()` and `NPCFactory.registerNpcSpawns()`. The map loader tests use a real enemy name.
 
 ## Known gaps
 
@@ -261,12 +282,44 @@ Tests were created to ensure the following:
 
 | Test class | What it checks |
 | :- | :- |
-| `NPCFactoryTest` | every enemy builds, has stats, a type, an attack and its config values |
+| `EnemyFactoryTest` | every enemy builds from `EnemyFactory` with the right parts, attacks, tasks and config values (60 test methods, described below) |
 | `NPCConfigsLoadingTest`, `EnemyDesignRulesTest` | the config file loads and obeys the design rules |
 | `FlightComponentTest` | gravity off, damping, knockback fading |
 | `HazardContactDamageComponentTest`, `HazardAvoidanceComponentTest` | hazard damage and avoidance in a real physics world |
 | `AllMapEnemyPlacementTest`, `SideRoomsTest` | every placed enemy has footing, headroom and is not inside a wall or hazard |
 | `*AnimationControllerTest` | the right animation is requested for each event |
+| `LevelOneEnemySpawnPlacementTest`, `SideRoomsTest` | Level 1 spawn data and the side room list (9 test methods, described below) |
+
+### `EnemyFactoryTest`
+
+Tests were used to ensure the following situations were working:
+
+- Each enemy is built with the weapon, range, cooldown and speed from its config: the Skeleton's sword, the Ranged Skeleton's bow, the Harpy's flight and sword, the Ranged Harpy's aimed bow, the Minotaur's axe with no windup, the Centaur's bow and charge, the Cyclops's stomp, rock and laser, Medusa's bite and gaze, Cerberus's bite and Zeus's sword and lightning
+- Each enemy has the animation controllers and AI tasks it should: wander, chase, melee or ranged at the right priority, and the laser chosen before the rock
+- Medusa and Cerberus pace instead of chasing
+- Medusa's gaze petrifies, and a melee range that is not below the ranged range is rejected
+- A cooldown shorter than twice the petrify duration is rejected
+- The base builders give the right body: grounded or flying, a collider standing on its feet, wander and chase for platformers, no tasks for stationary enemies, and a negative flight damping or a null target is rejected
+- The shared helpers do their job: the armed inventory holds gold and a generated weapon in slot one, the common parts add stats, type, inventory, drop, death and animator, and hazard rules apply only on the ground
+- Each independent texture atlas is new every call, and a missing file gives an error
+- Exactly the ten enemy names are registered for spawning, each name builds the matching enemy, registering twice is safe, a name another team registered is left alone, and no NPC name is registered
+
+### `LevelOneEnemySpawnPlacementTest`
+
+Tests were used to ensure the following situations were working:
+
+- Every enemy spawn is inside the map
+- No enemy collider is inside a wall or ceiling, or starts inside a hazard
+- Every enemy lands on a surface within one and a half tiles and has headroom for its collider
+- No two enemies share a tile
+- Every enemy type has a registered factory
+
+### `SideRoomsTest`
+
+Tests were used to ensure the following situations were working:
+
+- Every room file on disk has a row in the side room list
+- A room that does not exist on disk is not listed
 
 # Spawning Enemies with the Terminal
 
@@ -283,11 +336,11 @@ The spawn names are the ones registered in `DefaultEntitySpawns`, which are also
 - 'skeleton' or 'enemy-skeleton-hoplite'
 - 'ranged-skeleton'
 - 'minotaur'
-- 'centaur' or 'enemy-centaur'
+- 'centaur'
 - 'cyclops'
-- 'medusa' or 'enemy-medusa'
-- 'cerberus' or 'enemy-cerberus'
-- 'zeus' or 'enemy-zeus'
+- 'medusa'
+- 'cerberus'
+- 'zeus'
 - 'harpy'
 - 'ranged-harpy'
 - The friendly NPCs are registered the same way, as 'npc:shop', 'npc:wizard', 'npc:philosopher' and 'npc:satyr'.
