@@ -409,6 +409,7 @@ sequenceDiagram
 - **Load**, the Main Menu's Load button creates `MainGameScreen` with `loadsave` set to `true`. The screen restores world state before building the level, then calls `LoadService.load(...)` for the player.
 - **Start and Restart**, create `MainGameScreen` with `loadsave` set to `false`. Nothing is read from the save file.
 - **Death**, "Try Again" on the death screen lets the player pick a perk and then revives them at the start of Level 1 (see Dying and Try Again). It does not read or write the save file.
+- **Death and win screens**, the pause menu cannot be opened while either screen is showing, so the game cannot be saved while the player is dead. `KeyboardPauseInput.setPauseBlocked(...)` ignores the pause key while `MainGameScreen` reports one of these screens as visible.
 - **Main Menu**, leaving to the Main Menu from the pause menu does not write to the save file. Only Save and the level checkpoint do.
 
 ## Testing
@@ -417,23 +418,32 @@ Unit tests live in `source/core/src/test/com/csse3200/game/`.
 
 | Test class | What it covers |
 | :- | :- |
+| `files/SaveServiceTest` | Writing, reading and replacing the save file, and a missing or broken save file |
+| `files/GameSaveDataTest` | Default values, older saves missing newer fields, and a JSON round trip of the newer fields |
 | `files/LoadServiceTest` | Restoring stats, position, inventory slots, selected slot, weapon tier, sell price, potion stacks, pets, upgrades, shield hits, buffs, regeneration and dropped loot, plus invalid data and older saves |
+| `files/LoadServiceItemRestoreTest` | Rebuilding items: potion tiers, weapons without a tier or damage, unknown types and damaged entries |
+| `files/LoadServiceShopStockTest` | Restoring shop stock, older saves without it, and number types read back from JSON |
+| `files/LoadServicePerkRestoreTest` | `restorePerks`: reset, restore, the active perk limit, and invalid entries |
 | `pausemenu/PauseMenuActionsTest` | Everything written by `createSaveData`, and a full save then load round trip onto a new player |
+| `pausemenu/PauseMenuActionsSaveFieldsTest` | `createSaveData` writing shields, shop stock, perks, NPC quests, quest counters and tortoises |
+| `components/player/ShieldSaveLoadTest` | Held and active shields of both types, saved as time left and restored on a new player |
+| `components/loot/LootRegistryTest` | Marking, exporting and loading collected loot |
+| `components/loot/LootIdTest` | Loot id format and uniqueness |
+| `components/loot/PersistentLootIdComponentTest` | Loot is only marked collected when it was actually picked up |
 | `upgrades/UpgradeNodeRestoreTest` | `UpgradeNode.restore`, including rejected values and normal expiry afterwards |
 | `Quests/QuestSaveLoadTest` | Exporting and restoring quest counters and active quests, and rejecting invalid values |
 | `entities/spawn/NpcQuestRegistryTest` | Saving and restoring NPC quest state and killed NPCs, keeping quests after Try Again, invalid saved data, and resetting for a new game |
-| `components/loot/PersistentLootIdComponentTest` | Loot is only marked collected when it was actually picked up |
 | `perks/tortoises/TortoiseFactoryRestoreTest` | Restoring which tortoises were found |
 
-Run them from the `source` folder:
+Run every save/load test from the `source` folder:
 
 ```
-./gradlew :core:test --tests "*LoadServiceTest" --tests "*PauseMenuActionsTest" --tests "*UpgradeNodeRestoreTest" --tests "*QuestSaveLoadTest" --tests "*NpcQuestRegistryTest" --tests "*PersistentLootIdComponentTest" --tests "*TortoiseFactoryRestoreTest"
+./gradlew :core:test --tests "*SaveService*" --tests "*GameSaveData*" --tests "*LoadService*" --tests "*PauseMenuActions*" --tests "*ShieldSaveLoad*" --tests "*LootRegistry*" --tests "*LootId*" --tests "*PersistentLootId*" --tests "*UpgradeNodeRestore*" --tests "*QuestSaveLoad*" --tests "*NpcQuestRegistry*" --tests "*TortoiseFactoryRestore*"
 ```
 
-These tests use data they build themselves, so they never read or write a real save file.
+None of these tests read or write the real save file. `SaveServiceTest` writes to a temporary folder that is deleted after each test, and the rest build their save data in memory. Tests that use shared static state (perks, quests, NPCs, tortoises, the loot registry) reset it before and after each test.
 
-The save file on disk and the `MainGameScreen` wiring need the running game and are checked manually: save from the pause menu, close the game completely, reopen it and choose Load. To check loot placement, search the console for `Loot seed for`. A level should log the same seed every time it is built in the same game, and after a load.
+The `MainGameScreen` wiring needs the running game and is checked manually: save from the pause menu, close the game completely, reopen it and choose Load. To check loot placement, search the console for `Loot seed for`. A level should log the same seed every time it is built in the same game, and after a load.
 
 ## Adding a New System to Save/Load
 1. Add a field to `GameSaveData`. Give it a sensible default so older saves still load, or make it `null` and skip it on load if there is no safe default.
