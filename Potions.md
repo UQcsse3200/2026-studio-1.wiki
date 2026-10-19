@@ -11,6 +11,8 @@ Potions are consumable items the player picks up as loot and drinks for a tempor
 
 Task: Potions and Loot Spawning (#90), part of feature #87. Delivered in PR #144, with loot placement improved in PR #174.
 
+**Sprint 4:** the Speed and Resistance potions now take effect in game (PR [#463](https://github.com/UQcsse3200/2026-studio-1/pull/463)). Before this they were used up when drunk but changed nothing, because nothing read their multipliers. The Strength potion now also boosts arrows and thrown daggers. See [Integration](#integration).
+
 ## Using a potion
 
 1. **Pick it up** by walking into it. Potions on the ground float gently up and down so they read as collectable.
@@ -25,9 +27,9 @@ Values are for a tier 1 potion, loaded from `configs/consumables.json`.
 |---|---|---|---|---|---|---|
 | Health Potion | `HEALTH_POTION` | `health_potion.png` | Restores health straight away | +25 health | Instant | Yes |
 | Regeneration Potion | `REGENERATION` | `regeneration_potion.png` | Restores health once per second | +5 health per second (30 total) | 6 s | Yes |
-| Damage Potion (Strength) | `DAMAGE_BUFF` | `strength_potion.png` | Multiplies the player's damage | x1.5 | 10 s | Melee only (see [Integration](#integration)) |
-| Speed Potion | `SPEED_BUFF` | `speed_potion.png` | Multiplies movement speed | x1.5 | 10 s | Not yet: movement does not read it |
-| Resistance Potion | `RESISTANCE` | `resistance_potion.png` | Multiplies the damage the player takes | x0.7 (30% less damage) | 10 s | Not yet: damage handling does not read it |
+| Damage Potion (Strength) | `DAMAGE_BUFF` | `strength_potion.png` | Multiplies the player's damage | x1.5 | 10 s | Yes |
+| Speed Potion | `SPEED_BUFF` | `speed_potion.png` | Multiplies movement speed | x1.5 | 10 s | Yes |
+| Resistance Potion | `RESISTANCE` | `resistance_potion.png` | Multiplies the damage the player takes | x0.7 (30% less damage) | 10 s | Yes |
 
 Health is always capped at the player's maximum health, for both the Health and Regeneration potions.
 
@@ -38,13 +40,21 @@ Instantly restores health, up to the player's maximum. Used at full health it ha
 Restores health gradually instead of all at once: one tick every second for the potion's duration. Ticks are timed from the game clock rather than by counting frames, so a slow frame applies every tick it skipped instead of losing them. It can be drunk at full health, because the healing arrives over several seconds and is still useful going into a fight.
 
 ### Damage / Strength Potion
-Multiplies the player's damage while active. The multiplier is available from `PlayerBuffComponent.getDamageMultiplier()` for the weapon damage system to use.
+Multiplies the player's damage while active: sword and axe hits, bow arrows, thrown daggers, and hits that use base attack (unarmed, or close range with a bow or dagger). The multiplier is read from `PlayerBuffComponent.getDamageMultiplier()`.
 
 ### Speed Potion
-Multiplies movement speed while active, available from `PlayerBuffComponent.getSpeedMultiplier()`.
+Multiplies movement speed while active. When the buff starts or expires, `PlayerBuffComponent` adds or removes a speed modifier on `PlayerActions` (`addSpeedModifier` / `removeSpeedModifier`), using itself as the key. `PlayerActions` multiplies all of its speed modifiers together, so the potion works alongside enemy slows, freezes and the Speed+ upgrade without overwriting them. A buff restored from a save goes through the same path, so the speed comes back too.
 
 ### Resistance Potion
-Multiplies incoming damage by a value below 1, so the player takes less damage. For resistance, a **lower** multiplier is the stronger potion. It is available from `PlayerBuffComponent.getIncomingDamageMultiplier()` for whatever applies damage to the player, alongside the shield.
+Multiplies incoming damage by a value below 1, so the player takes less damage. For resistance, a **lower** multiplier is the stronger potion.
+
+`CombatStatsComponent.hit()` multiplies each hit by `PlayerBuffComponent.getIncomingDamageMultiplier()`:
+
+- It is applied **after** both shield checks, so a hit the shield blocks stays fully blocked.
+- A reduced hit still deals **at least 1 damage**, so even the strongest potion (x0.2) softens hits rather than making the player immune.
+- Entities without a `PlayerBuffComponent` (enemies, for example) take the same damage as before.
+
+For example, a tier 1 Resistance potion turns a 10 damage hit into 7.
 
 ## Tiers
 
@@ -132,12 +142,12 @@ The potion components expose simple values for other systems to read, so potions
 
 | Value | Read from | Should be used by | Status |
 |---|---|---|---|
-| Damage multiplier | `PlayerBuffComponent.getDamageMultiplier()` | Weapon damage (melee and projectiles) | **Melee works** through a temporary bridge: the buff also scales `CombatStatsComponent.baseAttack`, which player melee hits use. **Arrows and daggers** deal `weapon.getDamage()` directly, so they are not boosted until they multiply by this value. |
-| Speed multiplier | `PlayerBuffComponent.getSpeedMultiplier()` | Player movement | **Not wired yet.** Movement needs to multiply its target speed by this value. |
-| Incoming damage multiplier | `PlayerBuffComponent.getIncomingDamageMultiplier()` | Whatever applies damage to the player, alongside the shield | **Not wired yet.** Incoming damage needs to be multiplied by this value. |
+| Damage multiplier | `PlayerBuffComponent.getDamageMultiplier()` | Weapon damage | **Working.** Sword and axe hits (`PlayerActions`) and arrows and thrown daggers (`WeaponAttackComponent`) multiply the weapon's damage by it. Unarmed hits, and close-range hits with a bow or dagger in hand, use `CombatStatsComponent.baseAttack`, which the buff still scales through a bridge in `PlayerBuffComponent.recalculateStats()`. |
+| Speed multiplier | `PlayerBuffComponent.getSpeedMultiplier()` | Player movement | **Working** (Sprint 4, #463). Passed to `PlayerActions` as a speed modifier when the buff starts, removed when it expires. |
+| Incoming damage multiplier | `PlayerBuffComponent.getIncomingDamageMultiplier()` | `CombatStatsComponent.hit()` | **Working** (Sprint 4, #463). Applied after the shields, with a minimum of 1 damage. |
 | Maximum health | `ConsumableUseComponent.maxHealthOf(entity)` | Anything that heals | Used by both healing potions. `CombatStatsComponent` has no maximum health field. |
 
-Once weapon damage multiplies by `getDamageMultiplier()` everywhere, the `setBaseAttack` bridge in `PlayerBuffComponent.recalculateStats()` can be deleted.
+Once those base-attack hits also multiply by `getDamageMultiplier()`, the `setBaseAttack` bridge in `PlayerBuffComponent.recalculateStats()` can be deleted.
 
 ## Rendering
 
@@ -171,7 +181,7 @@ Run with `cd source && ./gradlew :core:test`.
 
 | Test class | Covers |
 |---|---|
-| `PlayerBuffComponentTest` | Buffs applying and expiring, the stacking rule, resistance comparing the other way round, the unbuffed attack being read when a buff starts, buff events |
+| `PlayerBuffComponentTest` | Buffs applying and expiring, the stacking rule, resistance comparing the other way round, the unbuffed attack being read when a buff starts, buff events. Sprint 4 added: the speed modifier being added, replaced and removed on `PlayerActions`, Resistance reducing a hit (10 to 7) and stopping on expiry, a 1 damage hit never dropping to 0, and a shield-blocked hit staying blocked |
 | `PlayerRegenComponentTest` | One tick per second, stopping when the duration ends, the maximum health cap, stronger and weaker regeneration, ticks skipped by a slow frame |
 | `ConsumableGeneratorTest` | Tier scaling for every potion, including the resistance floor |
 | `ConsumableEffectIntegrationTest` | Every potion type drunk by a player-shaped entity, so a potion with nothing to apply itself to fails here instead of silently in game |
@@ -180,6 +190,4 @@ Run with `cd source && ./gradlew :core:test`.
 
 ## Known limitations
 
-- The Speed and Resistance potions have no visible effect until movement and incoming damage read their multipliers (see [Integration](#integration)).
-- The Damage potion boosts melee hits only, not arrows or daggers.
 - Active buff timers are not shown on screen yet. The events and `getActiveBuffs()` are in place for a UI to use.
