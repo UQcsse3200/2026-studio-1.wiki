@@ -21,7 +21,7 @@ All are in `components/attacks/`.
 | `LaserAttackComponent` | a `RangedAttackComponent` that fires a fast straight shot | Cyclops |
 | `TouchAttackComponent` | damage on contact, with an on/off switch and a hit limit | Minotaur, Centaur (during a charge) |
 | `ChargeComponent` | a windup, then a fast rush that drives the touch attack | Minotaur, Centaur |
-| `PetrifyEffectComponent` | stops whatever its projectile hits from walking, for a set time | not attached to any enemy yet (see below) |
+| `PetrifyEffectComponent` | stops whatever the attack hits from walking, for a set time | Medusa (on the shooter); a projectile form is kept but unused |
 | `LightningFreezeComponent` | freezes the target when a lightning bolt hits | Zeus's lightning |
 
 # The life of one attack
@@ -69,8 +69,11 @@ A ranged attack builds its projectile through `ArrowFactory`. A projectile is an
 - `ProjectileHitComponent`: damages the target layer, stops on the blocking layer, and announces `projectileHit`.
 - optionally an effect component. `LightningFreezeComponent` is added to a lightning bolt by `ArrowFactory`.
 
-**Medusa's petrify.** `PetrifyEffectComponent` was written to sit on a gaze projectile in the same way, but nothing attaches it. Medusa's gaze is a normal arrow-type projectile, and `NPCFactory.createMedusa` listens for Medusa's own `rangedAttackHit` event and triggers `applySpeedEffect` on the entity that was hit, with a speed multiplier of 0 for the petrify duration. That is the same event `PetrifyEffectComponent` would trigger, so the effect on the player is the same.
+## **Medusa's petrify.** 
 
+`PetrifyEffectComponent` is attached to Medusa herself, not to a projectile. It listens for Medusa's `rangedAttackHit` event, which `RangedAttackComponent` fires when its projectile lands, and triggers `applySpeedEffect` on the entity that was hit with a speed multiplier of 0 for the petrify duration. The duration comes from the `petrify` block in `NPCs.json` (`PetrifyConfig.duration`, in seconds) and is converted to ticks at 60 a second. The team rule is that the attack's cooldown must be at least twice the petrify duration, so the player always gets a window to move and retaliate, and the factory enforces it with an error that names the cooldown and the minimum. A target without a speed effect component is not affected.
+
+The projectile form (built with a tick count) listens for `projectileHit` instead, like `LightningFreezeComponent`. Nothing uses it yet.
 The movement strategy decides the flight path:
 
 | Strategy | Path | Used for |
@@ -153,3 +156,25 @@ Tests were used to ensure the following situations were working:
 - A projectile damages its target layer and stops on the blocking layer
 - Contact works in a real physics world, not only with mocked collisions
 - An aimed arrow travels up or down towards its target
+
+## `ArrowFactoryProjectileBaseTest`
+
+Tests were used to ensure the following situations were working:
+
+- A null or blank texture path, a null body type, a null movement strategy, a null position or a null scale is rejected with a clear error (bug #351, PR #390)
+- A valid scale builds a projectile with its components present
+- The damage, knockback, body type, physics layers, movement strategy and range are the ones given
+- The picture is mirrored when asked
+
+## `PetrifyEffectComponentTest`
+
+Tests were used to ensure the following situations were working:
+
+- A negative tick count, a null config, a zero, negative, NaN or infinite duration, or a duration shorter than one tick is rejected
+- The shooter form petrifies what the shooter's attack hits, once per hit, and ignores the projectile event
+- The projectile form petrifies on a projectile hit and ignores the shooter event
+- Nothing is petrified before a hit, a hit on nothing does not throw, and a target without a speed effect component is ignored
+- Movement is frozen completely, and the target is released after the configured time
+- Seconds are turned into ticks and rounded to the nearest tick
+- A cooldown of exactly twice the duration or more is accepted, and anything just below it, or NaN, is rejected
+- The values match Medusa's block in `NPCs.json`
