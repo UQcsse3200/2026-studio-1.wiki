@@ -90,16 +90,17 @@
 <details>
 <summary>NPCs and UI</summary>
 
-  * [NPC Implementation](NPC-Implementation)
-  * [NPC Dialogue](NPC-dialogue)
-  * [Traveler NPC](Traveler-NPC)
-  * [Pause Menu](Pause-Menu)
-  * [Settings and Keybinds UI](Settings-and-Keybinds-UI)
-  * [UI and Skin](UI-&-Skin-Updation)
-  * [Difficulty Modes](Difficulty-Modes)
-  * [Save and Load](Save-Load-System)
-  * [Procedural Name Generation](Procedural-Name-Generation)
-  * [Lighting](Lighting)
+* [NPC Implementation](NPC-Implementation)
+* [NPC Dialogue](NPC-dialogue)
+* [Traveler NPC](Traveler-NPC)
+* [Tortoise System](TortoiseSystem)
+* [Pause Menu](Pause-Menu)
+* [Settings and Keybinds UI](Settings-and-Keybinds-UI)
+* [UI and Skin](UI-&-Skin-Updation)
+* [Difficulty Modes](Difficulty-Modes)
+* [Save and Load](Save-Load-System)
+* [Procedural Name Generation](Procedural-Name-Generation)
+* [Lighting](Lighting)
 
 </details>
 
