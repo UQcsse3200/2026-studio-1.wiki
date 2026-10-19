@@ -17,10 +17,10 @@ Only issues on lines **written by Team 4 members** were in scope, which we check
 | Team 4 code | Before (16 Oct) | After (19 Oct) |
 |---|---|---|
 | Bugs | 1 (critical) | **0** |
-| Code smells | 30 | **0** once [#494](https://github.com/UQcsse3200/2026-studio-1/pull/494) is merged (29 already closed on SonarCloud) |
+| Code smells | 30 | **0** |
 | Total | 31 | **0** |
 
-For context, the whole project went from Reliability **D to C**, from 4 to 2 open bugs, and from about 407 to 246 code smells over the same week. Those project-wide numbers include every team's cleanup, not only ours. The Team 4 bug fixed here (`ConsumableGenerator`) was one of the bugs holding the rating at D.
+For context, the whole project went from Reliability **D to C**, from 4 to 2 open bugs, and from about 407 to 242 code smells over the same week. Those project-wide numbers include every team's cleanup, not only ours. The Team 4 bug fixed here (`ConsumableGenerator`) was one of the bugs holding the rating at D.
 
 ## The Bug: `ConsumableGenerator` (S6416, critical)
 
