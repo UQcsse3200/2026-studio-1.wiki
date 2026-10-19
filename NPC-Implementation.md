@@ -160,7 +160,25 @@ Unit tests (14 tests):
 - `ProvokedComponentTest` - gets provoked when hit, not when healed, only one attack per fight, calms down, repeat attacks work
 - `PoisonEffectComponentTest` - right damage per tick, nothing before first tick, restart works, no damage when paused
 - `RetaliateTaskTest` - only attacks when provoked and in range
-- `NPCFactoryTest` - all 4 NPC names are registered
+
+- `NPCFactoryTest` - see below (56 test methods)
+
+and add this after the list:
+
+### `NPCFactoryTest`
+
+Tests were used to ensure the following situations were working:
+
+- The killable NPCs are killable and the shopkeeper is not
+- Hermes has a shopkeeper for the player, is called Hermes and does not attack, drop loot or give gold
+- Each quest giver starts with the right quest and amount: shields collected (two), enemies killed (three), gold spent, and the jump quest with ten to do, with the right reward (a tier two bow, a tier three sword, one hundred gold, one gold)
+- The wizard is provoked within eight units, throws potions from six units, drops one gold and one regeneration potion and keeps retaliating above platform wander
+- The satyr is provoked within eight units and forgets after one and a half seconds, headbutts the player, retaliates from four units and registers its six headbutt animations
+- Every NPC has its five body components, its hitbox on the NPC layer, the right collider size and floor probe, and wanders or stands still as designed
+- Each NPC loads its own texture atlas, which is a different atlas each call, and a missing file gives an error
+- The skeleton animation controller and the speaker name are passed through
+- All four NPC names are registered, no enemy name is registered, registering twice is safe, and each name builds the right NPC
+- Enemy creation methods are no longer in `NPCFactory` (ticket [#339](https://github.com/UQcsse3200/2026-studio-1/issues/339))
 
 I also play tested everything in game:
 - all NPCs walk around and stop to talk
