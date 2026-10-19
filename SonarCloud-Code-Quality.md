@@ -69,7 +69,7 @@ The `PlayerActions` changes were kept in their own small PR (#414), because many
 | `WeaponRenderComponent.java` | S1144 (unused method) | Removed the unused `throwDagger` method | #422 |
 | `StoryCutsceneDisplay.java` | S1450 (field to local) | `panel` is now a local variable | #422 |
 | `StoryCutsceneScreen.java` | S1450 (field to local) | `darkOverlay` is now a local variable | #422 |
-| `BobbingTextureRenderComponent.java` | S9395 (explicit cast) | Explicit `(float)` cast on the max texture dimension. This was listed in #422 but missing from its diff, so it was added in #494 | #494 |
+| `BobbingTextureRenderComponent.java` | S9395 (explicit cast) | `maxDimension` kept as an `int`, so there is no silent int-to-float conversion. This was listed in #422 but missing from its diff. A `(float)` cast was tried first, but SonarCloud flagged it as unnecessary (S1905), so #494 avoids the conversion instead | #494 |
 
 ## Issues We Chose Not to "Fix"
 
