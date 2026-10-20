@@ -163,7 +163,6 @@ Unit tests (14 tests):
 
 - `NPCFactoryTest` - see below (56 test methods)
 
-and add this after the list:
 
 ### `NPCFactoryTest`
 
