@@ -1,101 +1,195 @@
 ## Level 2: Climb Mount Olympus
 
-### Regions
-
-Level 2 is a vertical climb through six bands, from the foothills at the bottom to the palace
-approach at the top:
-
-| Band | Rows | Platforms | Sky |
-|---|---|---|---|
-| Foothills | 150-179 | Grass-capped soil blocks | Dawn |
-| Quarry & shrines | 120-149 | Half-cut marble blocks and rubble slabs | Noon |
-| Cliff face | 90-119 | Thin granite shelves on bronze pitons | Noon |
-| Cloud sea | 50-89 | Cloud-solid / drift / fade / thermal | Storm |
-| Storm belt | 20-49 | Charged storm clouds | Storm |
-| Palace approach | 0-19 | Last cloud-solid step onto the plateau | Summit |
-
-Unlike Level 1's tile-by-tile rendering, all of this is one continuous composed background image;
-the bands above are collision/gameplay zones layered on top of that single piece of art, not
-separately rendered tile regions.
+Level 2 is an **80 × 180 tile** vertical climb (tile size `0.5` → 40 × 90 world units) loaded from `maps/level2.json`. Unlike Level 1, the scenery is **one composed painting** (`images/level2/level2-foreground.png`, 1280 × 2880). The map's tile layer has no textures: its symbols only define collision and gameplay zones that line up with the painting.
 
 <div align="center">
-  <img width="400" alt="Level 2 full map layout" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level2-images/level2-overview.png" />
+  <img width="380" alt="Level 2 full map" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level2-images/level2-overview.png" />
+  <img width="380" alt="Level 2 annotated" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level2-images/level2-overview-annotated.png" />
   <br/>
+  <sub>Left: the painted mountain with spawns. Right: annotated with sub-levels, height bands, side-room doors, the storm-rain band and spawn markers.</sub>
 </div>
 
-### Tile set
+### Sub-levels and lighting
 
-| Symbol | Tile | Region |
+| Sub-level | Bounds (tile y) | Ambient |
 |---|---|---|
-| `O` | Foothill soil | Foothills |
-| `E` | Foothill grass edge | Foothills |
-| `Q` | Quarry marble (cut) | Quarry & shrines |
-| `R` | Quarry rubble | Quarry & shrines |
-| `g` | Cliff granite | Cliff face |
-| `K` | Cliff shelf | Cliff face |
-| `P` | Cliff piton | Cliff face |
-| `c` / `d` / `f` / `t` / `m` | Cloud solid / drift / fade / thermal / storm | Cloud sea, Storm belt |
-| `S` | Summit marble | Palace approach |
-| `I` | Summit gold inlay | Palace approach |
-| `V` | Summit pillar decoration | Palace approach |
+| Base | y 0–31 | `ambient_light` 0.75 |
+| Skies | y 32–179 | `lightning_storm` 0.60 |
+
+The map default is `ambient_light` 0.60. The player's torch radius drops to **2.0** here.
+
+### Height bands
+
+| Band | Tile y | Platforms |
+|---|---|---|
+| Foothills | 0–29 | Grass-capped soil blocks (`E` over `O`) |
+| Quarry & rubble | 30–59 | Cut marble blocks (`Q`) and rubble slabs (`R`) |
+| Cliff ledges | 60–91 | Granite shelves (`K`) hung on bronze pitons (`P`) |
+| Cloud sea | 92–130 | Solid, thermal and fading clouds (`c`, `t`, `f`) |
+| Storm belt | 131–163 | Solid and storm clouds (`c`, `m`); storm-rain overlay |
+| Summit palace | 164–179 | Marble plateau with gold inlay and a colonnade; exit to Level 3 |
+
+The whole right side of the map is a granite cliff face (`g`) with a staircase of `K` shelves. That staircase is where the side-room doors are.
 
 <div align="center">
-  <img width="140" alt="Foothill soil (O)" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level2-images/level2-tile-foothill-soil.png" />
-  <img width="140" alt="Quarry marble, cut (Q)" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level2-images/level2-tile-quarry-marble.png" />
-  <img width="140" alt="Cliff granite (g)" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level2-images/level2-tile-cliff-granite.png" />
-  <img width="140" alt="Cliff shelf (K)" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level2-images/level2-tile-cliff-shelf.png" />
+  <img width="760" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level2-images/bands/level2-band-summit-palace.png" />
+  <img width="760" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level2-images/bands/level2-band-storm-belt.png" />
+  <img width="760" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level2-images/bands/level2-band-cloud-sea.png" />
+  <img width="760" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level2-images/bands/level2-band-cliff-ledges.png" />
+  <img width="760" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level2-images/bands/level2-band-quarry-rubble.png" />
+  <img width="760" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level2-images/bands/level2-band-foothills.png" />
   <br/>
-  <sub><code>O</code> foothill soil &nbsp;&bull;&nbsp; <code>Q</code> cut quarry marble &nbsp;&bull;&nbsp; <code>g</code> cliff granite &nbsp;&bull;&nbsp; <code>K</code> cliff shelf</sub>
+  <sub>Bands from top to bottom: summit palace, storm belt, cloud sea, cliff ledges, quarry, foothills.</sub>
+</div>
+
+### Backdrop and weather
+
+Four parallax layers, each with `spansMap: true` (stretched over the whole map height): `0-sky`, `1-far-sea`, `2-ranges`, `3-haze`. A `storm-rain-loop` overlay (drift −0.6, −3.9) is drawn in front of the tiles. It only shows while the camera is inside rows **128–160** (counted from the bottom) and fades in and out at the band edges.
+
+<div align="center">
+  <img width="760" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level2-images/level2-backdrop-layers.png" />
+</div>
+
+### Tile set (collision legend)
+
+| Symbol | Name | Type | Used at y |
+|---|---|---|---|
+| `O` | Foothill soil | WALL | 0–28 |
+| `E` | Foothill grass edge | WALL | 1–29 |
+| `Q` | Quarry marble (cut) | WALL | 34–59 |
+| `R` | Quarry rubble | WALL | 31–44 |
+| `g` | Cliff granite | WALL | whole map (border and cliff) |
+| `K` | Cliff shelf | PLATFORM | 0–162 |
+| `P` | Cliff piton | DECORATIVE | 12–156 |
+| `c` | Cloud (solid) | ONE_WAY_PLATFORM | 95–163 |
+| `t` | Cloud (thermal) | ONE_WAY_PLATFORM | 92–116 |
+| `f` | Cloud (fade) | ONE_WAY_PLATFORM | 113–119 |
+| `m` | Cloud (storm) | ONE_WAY_PLATFORM | 131–155 |
+| `d` | Cloud (drift) | ONE_WAY_PLATFORM | defined, not placed |
+| `S` | Summit marble | WALL | 164–176 |
+| `I` | Summit gold inlay | WALL | 165–177 |
+| `V` | Summit pillar | DECORATIVE | 166–173 |
+| `X` | Rockslide | HAZARD | one tile at (13, 45) |
+
+> **One-way platforms:** the player can jump up through a cloud from below and land on top of it. All cloud variants currently share the same `ONE_WAY_PLATFORM` collision. Drift, fade, thermal and storm only look different (their art is animated); they don't move, fade or push the player yet.
+
+<div align="center">
+  <img width="110" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level2-images/tiles/level2-tile-foothill-soil.png" />
+  <img width="110" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level2-images/tiles/level2-tile-foothill-grass-edge.png" />
+  <img width="110" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level2-images/tiles/level2-tile-quarry-marble-cut.png" />
+  <img width="110" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level2-images/tiles/level2-tile-quarry-rubble.png" />
+  <img width="110" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level2-images/tiles/level2-tile-cliff-granite.png" />
+  <img width="110" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level2-images/tiles/level2-tile-cliff-shelf.png" />
+  <br/>
+  <sub><code>O</code> soil · <code>E</code> grass edge · <code>Q</code> cut marble · <code>R</code> rubble · <code>g</code> granite · <code>K</code> shelf</sub>
+</div>
+<div align="center">
+  <img width="110" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level2-images/tiles/level2-tile-cliff-piton.png" />
+  <img width="110" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level2-images/tiles/level2-tile-summit-marble.png" />
+  <img width="110" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level2-images/tiles/level2-tile-summit-gold-inlay.png" />
+  <img width="110" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level2-images/tiles/level2-tile-rockslide.png" />
+  <br/>
+  <sub><code>P</code> piton · <code>S</code> summit marble · <code>I</code> gold inlay · <code>X</code> rockslide</sub>
+</div>
+
+**Cloud platforms as drawn in-game** (left, middle and right pieces; first animation frame):
+
+<div align="center">
+  <img width="240" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level2-images/tiles/level2-cloud-platform-solid.png" />
+  <img width="240" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level2-images/tiles/level2-cloud-platform-thermal.png" />
+  <img width="240" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level2-images/tiles/level2-cloud-platform-fade.png" />
+  <br/>
+  <img width="240" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level2-images/tiles/level2-cloud-platform-storm.png" />
+  <img width="240" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level2-images/tiles/level2-cloud-platform-drift.png" />
+  <br/>
+  <sub><code>c</code> solid · <code>t</code> thermal (2 frames) · <code>f</code> fade (4 frames) · <code>m</code> storm (3 frames) · <code>d</code> drift</sub>
 </div>
 
 <div align="center">
-  <img width="140" alt="Cloud solid (c)" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level2-images/level2-tile-cloud-solid.png" />
-  <img width="140" alt="Cloud storm (m)" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level2-images/level2-tile-cloud-storm.png" />
-  <img width="140" alt="Summit marble (S)" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level2-images/level2-tile-summit-marble.png" />
-  <img width="140" alt="Summit gold inlay (I)" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level2-images/level2-tile-summit-gold-inlay.png" />
+  <img width="380" alt="Level 2 collision" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level2-images/level2-collision.png" />
   <br/>
-  <sub><code>c</code> solid cloud &nbsp;&bull;&nbsp; <code>m</code> storm cloud &nbsp;&bull;&nbsp; <code>S</code> summit marble &nbsp;&bull;&nbsp; <code>I</code> summit gold inlay</sub>
+  <sub>Collision view: grey = wall, blue = platform, cyan = one-way cloud, red = hazard.</sub>
 </div>
-
-### Actors and checkpoints
-
-35 authored objects are placed across the climb, including three enemy types and a series of herm
-statue checkpoints that mark progress up the mountain.
-
-| Sprite | Role |
-|---|---|
-| Centaur | Mapped to the ranged-skeleton enemy type at runtime |
-| Cyclops | Mapped to the ghost-king (boss) enemy type at runtime |
-| Medusa | Level 2 enemy |
-| Herm (checkpoint) | Marks progress; several are tagged `checkpoint` in the object data |
 
 <div align="center">
-  <img width="160" alt="Centaur enemy" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level2-images/level2-enemy-centaur.png" />
-  <img width="160" alt="Cyclops enemy" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level2-images/level2-enemy-cyclops.png" />
-  <img width="160" alt="Medusa enemy" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level2-images/level2-enemy-medusa.png" />
-  <img width="160" alt="Herm checkpoint marker" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level2-images/level2-decor-checkpoint-herm.png" />
+  <img width="760" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level2-images/level2-decor-sheet.png" />
   <br/>
-  <sub>Centaur &nbsp;&bull;&nbsp; Cyclops &nbsp;&bull;&nbsp; Medusa &nbsp;&bull;&nbsp; the herm statue that marks a checkpoint</sub>
+  <sub>Level 2 props used in the painting and the side rooms (herm, olive tree, cypress, quarry crane, shrine, fallen pillar…)</sub>
 </div>
 
-> Centaur and cyclops don't have bespoke enemy implementations yet, so they currently play as a
-> ranged skeleton and a ghost king respectively, reusing existing enemy behaviour rather than new
-> art-matched AI. Worth knowing if you're testing combat on this level and the enemy doesn't match
-> its sprite.
+### Enemies, NPCs and loot
 
-### User flow
+| Marker | Entity | Count | HP / attack | Notes |
+|---|---|---|---|---|
+| `H` | Harpy | 37 | 30 / 6 | Flying melee; the most common enemy on the climb |
+| `B` | Ranged harpy | 12 | 40 / 5 | Flying, aimed shots |
+| `S` | Skeleton | 3 | 30 / 5 | |
+| `R` | Ranged skeleton | 2 | 20 / 5 | |
+| `M` | Minotaur | 2 | 55 / 5 | Charge attack |
+| `G` | Medusa | 2 | 150 / 8 | Petrifying gaze (3 s) |
+| `C` | Centaur | 2 | 40 / 7 | Ranged and charge attacks |
+| `Y` | Cyclops | 1 | 70 / 10 | Melee, thrown rock, eye laser |
+| `D` | Cerberus | 1 | 250 / 12 | On the cloud sea (32, 108) |
+| `1` | Philosopher NPC | 1 | – | Foothills (23, 6) |
+| `3` | Satyr NPC | 1 | – | Cliff ledge (50, 147); headbutts back if you hit it |
+| `L` | Loot spawn | 6 | – | Placed spots; the first is a guaranteed shield |
 
-1. Enter from the Level 1 door at the base of the foothills (x = 3, y = 177).
-2. Climb through the foothills, past the first herm checkpoint and the olive trees/cypress
-   scenery.
-3. Continue up through the quarry and shrines band, past the quarry crane and a second herm
-   checkpoint.
-4. Work up the cliff face on granite shelves and bronze-piton ledges.
-5. Cross the cloud sea, using solid/drift/fade/thermal cloud platforms of varying reliability.
-6. Push through the storm belt on charged storm clouds.
-7. Reach the palace approach and take the final cloud-solid step onto the summit plateau.
-8. Exit through the gate at (x = 67, y = 13). **Destination: Level 3.**
+Player spawn: (3, 2). Arriving from Level 1 puts the player at (2, 2).
 
-The climb is intentionally a single continuous vertical route rather than a maze like Level 1 — the
-challenge is platforming reliability (which cloud/ledge types are safe to stand on) rather than
-navigation or lock-and-key puzzles.
+<div align="center">
+  <img height="100" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level2-images/sprites/level2-harpy.png" />
+  <img height="100" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level2-images/sprites/level2-medusa.png" />
+  <img height="100" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level2-images/sprites/level2-centaur.png" />
+  <img height="100" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level2-images/sprites/level2-cyclops.png" />
+  <img height="100" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level2-images/sprites/level2-minotaur.png" />
+  <img height="100" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level2-images/sprites/level2-cerberus.png" />
+  <img height="100" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level2-images/sprites/level2-npc-philosopher.png" />
+  <img height="100" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level2-images/sprites/level2-npc-satyr.png" />
+  <br/>
+  <sub>Harpy · Medusa · Centaur · Cyclops · Minotaur · Cerberus · Philosopher · Satyr</sub>
+</div>
+
+### Olympus side rooms
+
+Four bronze-gate doors sit on the cliff-face staircase at x = 38. Both doors in each room (BACK and EXIT) return the player to (35, same y), so **the rooms are optional for reaching Level 3**. Each one holds a mini-boss that is **required for the Glory ending**.
+
+| Room | File | Door (L2) | Size | Lighting | Enemies | Loot | Mini-boss |
+|---|---|---|---|---|---|---|---|
+| Zeus's Thunder Hall | `olympus-thunder-hall.json` | (38, 3) | 56 × 26 | `lightning_storm` 0.6 | 2 S, 2 R, 2 ranged harpy, Medusa | 3 | Medusa |
+| Centaur Pavilion | `olympus-centaur-pavilion.json` | (38, 27) | 64 × 22 | `ambient_light` 0.5 | 2 S, 2 R, 2 harpy, 2 Centaur | 2 | Centaur (second Centaur is the escort) |
+| Cyclops Forge | `olympus-cyclops-forge.json` | (38, 39) | 40 × 20 | `lightning_storm` 0.6 | 3 S, 2 R, Cyclops | 2 | Cyclops |
+| Zeus's Outer Guard | `olympus-outer-guard.json` | (38, 51) | 48 × 26 | `lightning_storm` 0.5 | 3 S, 3 R, 2 harpy, Medusa, Cyclops | 3 | Medusa (Cyclops escort) |
+
+The rooms are built from real tiles: granite walls, marble ceiling, summit-marble floor, one-way cloud ledges, and fire-pit hazards in the Thunder Hall and the Forge.
+
+<div align="center">
+  <img width="380" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level2-images/rooms/level2-room-thunder-hall.png" />
+  <img width="380" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level2-images/rooms/level2-room-centaur-pavilion.png" />
+  <br/>
+  <img width="300" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level2-images/rooms/level2-room-cyclops-forge.png" />
+  <img width="360" src="https://github.com/UQcsse3200/2026-studio-1/blob/main/assets/wiki/level2-images/rooms/level2-room-outer-guard.png" />
+  <br/>
+  <sub>Thunder Hall · Centaur Pavilion · Cyclops Forge · Outer Guard</sub>
+</div>
+
+### Transitions
+
+| Id | Location | Destination |
+|---|---|---|
+| `thunder-hall-door` | (38, 3) | Thunder Hall |
+| `centaur-pavilion-door` | (38, 27) | Centaur Pavilion |
+| `cyclops-forge-door` | (38, 39) | Cyclops Forge |
+| `outer-guard-door` | (38, 51) | Outer Guard |
+| `mountain-summit-to-level-3` | (67, 166), 2 × 2 | `level3.json`, spawn (8, 3) |
+
+### Intended progression
+
+1. Arrive from Level 1 at the base of the foothills and meet the philosopher.
+2. Climb the grass terraces. The Thunder Hall door is at the foot of the cliff.
+3. Go up through the quarry blocks and rubble, past the Centaur Pavilion, Cyclops Forge and Outer Guard doors on the cliff staircase. Clear the rooms if you are going for Glory.
+4. Climb the piton-hung granite shelves through the harpy flocks.
+5. Cross the cloud sea on one-way clouds, past Cerberus and the Centaur.
+6. Push through the storm belt in the rain. The satyr and Medusa wait on the last cliff ledge.
+7. Step onto the summit plateau and enter the palace gate at (67, 166) to reach **Level 3**.
+
+The challenge here is vertical platforming under constant attack from the air, not navigation: there is one main route, and the side rooms are optional detours.
