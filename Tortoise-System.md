@@ -34,6 +34,10 @@ A carrier dies -> TortoiseDropComponent spawns the tortoise where it stood
 The player touches it -> TortoiseComponent marks it found
 ```
 
+Here is a built sequence diagram based on the above outlined logic: 
+
+<img width="2689" height="1940" alt="Tortoise Planner and Random Spawn Sequence Diagram" src="https://github.com/user-attachments/assets/cb94dda7-7f64-4589-898b-841dea267a3c" />
+
 ## The plan
 
 `TortoisePlanner` makes the plan. The numbers below are constants in the class, so they can be tuned in one place.
