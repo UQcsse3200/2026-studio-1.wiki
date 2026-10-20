@@ -1,14 +1,122 @@
-# Base Enemies
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h1>Base Enemies</h1>
+<p>Basic enemies are skeleton warriors.
+Enemies are made with modularity in mind, meaning swappable and equippable weapons.</p>
+<p>Every enemy is an <code>Entity</code> built by a static method on <code>EnemyFactory</code>. An enemy is not a subclass: it is a base entity (physics, collider, hitbox, AI) with a set of components added to it. What makes a Minotaur a Minotaur is which attack components, which AI tasks and which config block it gets.</p>
+<h3>Base Enemy Movement:</h3>
+<p>Using the platformer base enemy (<code>createBasePlatformerEnemy</code>), enemies built with the purpose of existing and interacting in a platforming environment can be created.
+This is largely thanks to the <em>PlatformWanderTask</em>, which extends off WanderTask to replicate its behavior in a horizontally based game environment.
+Using dual raycasts downwards, the ground can be detected by the entity using the task and reset its wandering starting point from the ground instead of the air. It also waits to be grounded before attempting to move, and attempts to stay on the ground while it's on a platform.
+The Platform Wander Task, and by extension the platformer base enemy, are built around the use of the Physics Engine's gravity, and therefore will have unintended effects in environments without it.</p>
+<h4>UML Diagrams:</h4>
+<p>AI Task UML Class Diagram:</p>
+&lt;p align="center"&gt;
+&lt;img src="https://raw.githubusercontent.com/UQcsse3200/2026-studio-1/main/assets/wiki/Enemies/AITaskUMLDiagram.png" width="800"&gt;
+&lt;/p&gt;
+Task Component UML Class Diagram:
+&lt;p align="center"&gt;
+&lt;img src="https://raw.githubusercontent.com/UQcsse3200/2026-studio-1/main/assets/wiki/Enemies/ComponentTaskUMLDiagram.png" width="800"&gt;
+&lt;/p&gt;
+Enemy Factory and Configs UML Class Diagram:
+&lt;p align="center"&gt;
+&lt;img src="https://raw.githubusercontent.com/UQcsse3200/2026-studio-1/main/assets/wiki/Enemies/NPCFactoryAndConfigsUMLDiagram.png" width="800"&gt;
+&lt;/p&gt;
+Attack Components UML Class Diagram:
+&lt;p align="center"&gt;
+&lt;img src="https://raw.githubusercontent.com/UQcsse3200/2026-studio-1/main/assets/wiki/Enemies/AttackUML.png" width="800"&gt;
+&lt;/p&gt;
+<h4>Tests:</h4>
+<p>JUnit tests have mock components and services to ensure that gravity has an effect on the NPC and is working as intended.
+JUnit also tests PlatformWanderTask for the wanderStart event is still sent just as if it were its superclass.
+Otherwise manual testing must be done for more active functionality:</p>
+<ul>
+<li><code>&gt;debug on</code> for enemy collision boxes, wander start position (small magenta box) and floor raycasts (dual while lines downwards).</li>
+<li>Check NPC properly falls to the ground without strange movement.</li>
+<li>Ensure NPC is not moving in any direction other than down while in the air.</li>
+<li>Wander start position should be on the ground, and if airborne, attached to the NPC.</li>
+</ul>
+<h1>Enemy Types</h1>
+<p>There are ten enemy types, listed in the <code>EnemyType</code> enum. Each enemy carries an <code>EnemyTypeComponent</code> holding its type. The numbers below are the values in <code>assets/configs/NPCs.json</code> at the time of writing.</p>
+
+Enemy | Health | Base attack | Movement | Attacks | Weapon
+-- | -- | -- | -- | -- | --
+Skeleton | 30 | 5 | walks on platforms | melee | generated sword, tier 1
+Ranged Skeleton | 20 | 5 | walks on platforms | ranged (arrow) | generated bow, tier 1
+Minotaur | 55 | 5 | walks on platforms | melee, charge | generated axe, tier 2
+Centaur | 40 | 7 | walks on platforms | ranged (arrow), charge | generated bow, tier 1
+Cyclops | 70 | 10 | walks on platforms | stomp, thrown rock, laser | natural weapons
+Medusa | 150 | 8 | paces around a fixed spot | bite, petrifying gaze | natural weapons
+Cerberus | 250 | 12 | stands still | bite | natural weapon
+Zeus | 300 | 10 | walks on platforms | sword, lightning | generated sword, tier 2, and a natural weapon
+Harpy | 30 | 6 | flies | melee | generated sword, tier 1
+Ranged Harpy | 40 | 5 | flies | ranged (aimed arrow) | generated bow, tier 1
+
+
+<h3><code>EnemyFactoryTest</code></h3>
+<p>Tests were used to ensure the following situations were working:</p>
+<ul>
+<li>Each enemy is built with the weapon, range, cooldown and speed from its config: the Skeleton's sword, the Ranged Skeleton's bow, the Harpy's flight and sword, the Ranged Harpy's aimed bow, the Minotaur's axe with no windup, the Centaur's bow and charge, the Cyclops's stomp, rock and laser, Medusa's bite and gaze, Cerberus's bite and Zeus's sword and lightning</li>
+<li>Each enemy has the animation controllers and AI tasks it should: wander, chase, melee or ranged at the right priority, and the laser chosen before the rock</li>
+<li>Medusa and Cerberus pace instead of chasing</li>
+<li>Medusa's gaze petrifies, and a melee range that is not below the ranged range is rejected</li>
+<li>A cooldown shorter than twice the petrify duration is rejected</li>
+<li>The base builders give the right body: grounded or flying, a collider standing on its feet, wander and chase for platformers, no tasks for stationary enemies, and a negative flight damping or a null target is rejected</li>
+<li>The shared helpers do their job: the armed inventory holds gold and a generated weapon in slot one, the common parts add stats, type, inventory, drop, death and animator, and hazard rules apply only on the ground</li>
+<li>Each independent texture atlas is new every call, and a missing file gives an error</li>
+<li>Exactly the ten enemy names are registered for spawning, each name builds the matching enemy, registering twice is safe, a name another team registered is left alone, and no NPC name is registered</li>
+</ul>
+<h3><code>LevelOneEnemySpawnPlacementTest</code></h3>
+<p>Tests were used to ensure the following situations were working:</p>
+<ul>
+<li>Every enemy spawn is inside the map</li>
+<li>No enemy collider is inside a wall or ceiling, or starts inside a hazard</li>
+<li>Every enemy lands on a surface within one and a half tiles and has headroom for its collider</li>
+<li>No two enemies share a tile</li>
+<li>Every enemy type has a registered factory</li>
+</ul>
+<h3><code>SideRoomsTest</code></h3>
+<p>Tests were used to ensure the following situations were working:</p>
+<ul>
+<li>Every room file on disk has a row in the side room list</li>
+<li>A room that does not exist on disk is not listed</li>
+</ul>
+<h1>Spawning Enemies with the Terminal</h1>
+<p>To spawn enemies with the terminal, the <code>spawn</code> command must be used.
+The spawn command spawns an enemy of the type given in the first argument after the <code>spawn</code> keyword.
+All enemies spawned with this method will be spawned at the player's current position.</p>
+<p>Example use:</p>
+<ul>
+<li>Press <code>F1</code> to enable the terminal.</li>
+<li>Type "spawn skeleton" making the terminal display <code>&gt;spawn skeleton</code>.</li>
+<li>Press <code>Enter</code> and the skeleton should spawn at exactly the players position.</li>
+</ul>
+<p>The spawn names are the ones registered in <code>DefaultEntitySpawns</code>, which are also the names used in map files:</p>
+<ul>
+<li>'skeleton'</li>
+<li>'ranged-skeleton'</li>
+<li>'minotaur'</li>
+<li>'centaur'</li>
+<li>'cyclops'</li>
+<li>'medusa'</li>
+<li>'cerberus'</li>
+<li>'zeus'</li>
+<li>'harpy'</li>
+<li>'ranged-harpy'</li>
+<li>The friendly NPCs are registered the same way, as 'npc:shop', 'npc:wizard', 'npc:philosopher' and 'npc:satyr'.</li>
+</ul></body></html><!--EndFragment-->
+</body>
+</html># Base Enemies
 Basic enemies are skeleton warriors.
 Enemies are made with modularity in mind, meaning swappable and equippable weapons.
 
-Every enemy is an `Entity` built by a static method on `NPCFactory`. An enemy is not a subclass: it is a base entity (physics, collider, hitbox, AI) with a set of components added to it. What makes a Minotaur a Minotaur is which attack components, which AI tasks and which config block it gets.
+Every enemy is an `Entity` built by a static method on `EnemyFactory`. An enemy is not a subclass: it is a base entity (physics, collider, hitbox, AI) with a set of components added to it. What makes a Minotaur a Minotaur is which attack components, which AI tasks and which config block it gets.
 
 ### Base Enemy Movement:
-Using the Platform Base NPC Factory, NPCs built with the purpose of existing and interacting in a platforming environment can be created.
+Using the platformer base enemy (`createBasePlatformerEnemy`), enemies built with the purpose of existing and interacting in a platforming environment can be created.
 This is largely thanks to the _PlatformWanderTask_, which extends off WanderTask to replicate its behavior in a horizontally based game environment.
 Using dual raycasts downwards, the ground can be detected by the entity using the task and reset its wandering starting point from the ground instead of the air. It also waits to be grounded before attempting to move, and attempts to stay on the ground while it's on a platform.
-The Platform Wander Task, and by extension the Platform Base NPC, are built around the use of the Physics Engine's gravity, and therefore will have unintended effects in environments without it.
+The Platform Wander Task, and by extension the platformer base enemy, are built around the use of the Physics Engine's gravity, and therefore will have unintended effects in environments without it.
 
 #### UML Diagrams:
 AI Task UML Class Diagram:
@@ -19,7 +127,7 @@ Task Component UML Class Diagram:
 <p align="center">
 <img src="https://raw.githubusercontent.com/UQcsse3200/2026-studio-1/main/assets/wiki/Enemies/ComponentTaskUMLDiagram.png" width="800">
 </p>
-NPC Factory and Configs UML Class Diagram:
+Enemy Factory and Configs UML Class Diagram:
 <p align="center">
 <img src="https://raw.githubusercontent.com/UQcsse3200/2026-studio-1/main/assets/wiki/Enemies/NPCFactoryAndConfigsUMLDiagram.png" width="800">
 </p>
@@ -61,14 +169,14 @@ A **generated** weapon is a normal `WeaponItem` held in the enemy's inventory an
 A melee charger. Idles/patrols within its aggro radius; once the player is noticed, it winds up and charges toward them with a speed boost.
 
 - Attack type: Melee (`MeleeAttackComponent`), cooldown 5 s, range 2.5.
-- Charge: `ChargeComponent`/`ChargeTask`, shared with the Centaur. A charge lasts 4 s in total: a 2.5 s stationary windup, then a rush at 2 times speed for up to 1.5 s. It deals 1.5 times the base attack. The charge deals its own damage on contact through `TouchAttackComponent`; it does not change the damage of the melee attack. It ends on the first hit. See [Charge](Charge-Component-and-Task).
+- [Charge](https://claude.ai/chat/Charge-Component-and-Task): `ChargeComponent`/`ChargeTask`, shared with the Centaur. A charge lasts 4 s in total: a 2.5 s stationary windup, then a rush at 2 times speed for up to 1.5 s. It deals 1.5 times the base attack. The charge deals its own damage on contact through `TouchAttackComponent`; it does not change the damage of the melee attack. It ends on the first hit. See [Charge](Charge-Component-and-Task).
 - Weapon: Generated `WeaponItem` (axe, tier 2). The factory sets this axe's windup to 0, so the Minotaur's melee attack has no windup and lands on the next frame.
-- Sprite: Elthen's Pixel Art Minotaur Sprites (name-your-own-price, itch.io).
+- Sprite: Elthen's Pixel Art [Minotaur Sprite](https://img.itch.zone/aW1nLzE2NjE3ODAuZ2lm/original/oqX6ZH.gif)s (name-your-own-price, itch.io).
 
 ![Minotaur Sprite](https://img.itch.zone/aW1nLzE2NjE3ODAuZ2lm/original/oqX6ZH.gif)
 
 Real animation states: Idle, Move, Taunt, Attack1-4, Damage1-2, Death.
-- Loot: Stocked at spawn via `InventoryComponent`, dropped via `ItemDropComponent` on death. See [Loot Generation](Loot-Generation-Sprint-2).
+- Loot: Stocked at spawn via `InventoryComponent`, dropped via `ItemDropComponent` on death. See [[Loot Generation](https://claude.ai/chat/Loot-Generation-Sprint-2)](Loot-Generation-Sprint-2).
 
 **Centaur**
 
@@ -77,9 +185,9 @@ A ranged charger: the mobile, hit-and-run counterpart to the Ranged Skeleton.
 - Attack type: Ranged (`RangedAttackComponent`), range 8, cooldown 5 s.
 - Charge: Reuses `ChargeComponent`/`ChargeTask` from the Minotaur. The same shared mechanic, not duplicated. As with the Minotaur, the charge deals its own contact damage through `TouchAttackComponent`.
 - Weapon: Generated `WeaponItem` (bow, tier 1).
-- Sprite: [Elthen's Pixel Art Centaur Sprites](https://elthen.itch.io/2d-pixel-art-centaur-sprites).
+- Sprite: [[Elthen's Pixel Art Centaur Sprites](https://elthen.itch.io/2d-pixel-art-centaur-sprites)](https://elthen.itch.io/2d-pixel-art-centaur-sprites).
 
-![Centaur Sprite](https://img.itch.zone/aW1nLzUzODIyOTMuZ2lm/original/1eh4D7.gif)
+![[Centaur Sprite](https://img.itch.zone/aW1nLzUzODIyOTMuZ2lm/original/1eh4D7.gif)](https://img.itch.zone/aW1nLzUzODIyOTMuZ2lm/original/1eh4D7.gif)
 
 Real animation states: idle, movement, attack, charge, damage, kick, death.
 
@@ -98,15 +206,15 @@ A tougher mini-boss with three attacks, chosen by how far away the player is.
 - Which attack is used is decided by task priority and range, the same range-based arbitration `RangedAttackTask` uses against `ChaseTask`. No new arbitration logic was needed.
 - Sprite also from Elthen (name-your-own-price, itch.io).
 
-![Cyclops Sprite](https://img.itch.zone/aW1nLzE4MDE0ODEuZ2lm/original/yinVpZ.gif)
+![[Cyclops Sprite](https://img.itch.zone/aW1nLzE4MDE0ODEuZ2lm/original/yinVpZ.gif)](https://img.itch.zone/aW1nLzE4MDE0ODEuZ2lm/original/yinVpZ.gif)
 
 **Medusa (mini-boss)**
 
 A mini-boss that paces around a fixed spot and petrifies the player with her gaze.
 
 - Attack types: Melee bite (`MeleeAttackComponent`, range 2.5, cooldown 4 s) and a ranged gaze (`RangedAttackComponent`, range 7, cooldown 7 s, windup 1 s).
-- Gaze effect: A gaze that hits petrifies the player for 3 s, which stops the player walking. `NPCFactory.createMedusa` does this with a listener on Medusa's own `"rangedAttackHit"` event, which triggers `"applySpeedEffect"` on the entity that was hit with a speed multiplier of 0 for the petrify duration (the same speed effect that lightning uses). A `PetrifyEffectComponent` exists in `components/attacks/` and is unit tested, but it is not attached to anything yet; see Known gaps below. The gaze cooldown is at least twice the petrify duration, so the player always has time to move between gazes (checked by `EnemyDesignRulesTest`).
-- Movement: Built from the stationary base, with a pacing radius of 2.
+- Gaze effect: A gaze that hits petrifies the player for 3 s, which stops the player walking. `EnemyFactory.createMedusa` attaches a `PetrifyEffectComponent` built with `forShooter(config.petrify, config.ranged.cooldown)` to Medusa herself. It listens for her `"rangedAttackHit"` event and triggers `"applySpeedEffect"` on the entity that was hit with a speed multiplier of 0 for the petrify duration (the same speed effect that lightning uses). The gaze cooldown must be at least twice the petrify duration, so the player always has time to move between gazes (checked by `EnemyDesignRulesTest` and by `forShooter`). See [[Enemy Attack System](https://claude.ai/chat/Enemy-Attack-System)](Enemy-Attack-System).
+- Movement: Built from the stationary base, with a `BoundedPlatformWanderTask` that keeps her within a pacing radius of 2 of where she started.
 - Weapons: Two natural weapons ("Medusa Bite", "Medusa Gaze"). She carries 12 gold, because natural weapons never drop.
 - Design rules: `createMedusa` throws if her melee range is not below her gaze range, or if the gaze cooldown is less than twice the petrify duration.
 
@@ -116,15 +224,15 @@ A fast, aggressive melee "guard dog" that stands its ground.
 
 - Attack type: Melee only (`MeleeAttackComponent`), with a natural weapon ("Cerberus Bite").
 - Distinguishing stats: The shortest melee cooldown of any enemy (1.5 s), the longest melee reach (4), and 250 health.
-- Movement: Built from the stationary base, so it does not wander or chase. Its melee task's range is its effective aggro radius.
+- Movement: Built from the stationary base. Like Medusa, Cerberus paces on the spot with a `BoundedPlatformWanderTask` (radius 2, from the `pacing` block in `NPCs.json`) and does not chase. Its melee task's range is its effective aggro radius.
 - Loot: 12 gold, and no weapon.
 
 **Zeus (final boss)**
 
-The final boss, found only in Level 3. Defeating him wins the game (see [Win System](Win-System)).
+The final boss, found only in Level 3. Defeating him wins the game (see [[Win System](https://claude.ai/chat/Win-System)](Win-System)).
 
 - Attack types: Melee with a generated tier 2 sword (`MeleeAttackComponent`, range 3, cooldown 4 s), and lightning (`RangedAttackComponent`, range 9, cooldown 5 s, windup 1 s) with a natural weapon ("Zeus Lightning").
-- Lightning: Called down from above the target instead of flying from Zeus. See [Lightning Attack](Lightning-Attack).
+- Lightning: Called down from above the target instead of flying from Zeus. See [[Lightning Attack](https://claude.ai/chat/Lightning-Attack)](Lightning-Attack).
 - Loot: Drops his sword and 3 gold on death.
 
 **Harpy and Ranged Harpy**
@@ -199,32 +307,21 @@ To rebalance an enemy, change the JSON. `NPCConfigsLoadingTest` and `EnemyDesign
 
 1. Add a value to `EnemyType`.
 2. Add a config class (or reuse the attack config blocks) and a field on `NPCConfigs`; add the block to `NPCs.json`.
-# Where the enemy code lives
-
-In Sprint 4 all enemy code was moved out of the NPC packages so that enemies and NPCs are separate.
-
-| Code | Package |
-| :- | :- |
-| enemy creation | `entities.factories.EnemyFactory` |
-| attack components (melee, ranged, rock, laser, touch, charge, petrify, lightning freeze) | `components.enemies.attacks` |
-| AI tasks (wander, bounded wander, chase attacks, melee, ranged, charge) | `components.enemies.tasks` |
-| type, death, flight and hazard components | `components.enemies` |
-| enemy configs and attack configs | `entities.configs.enemies` and `entities.configs.enemies.attacks` |
-| enemy ids, the registry of kills and the persistent id component | `entities.spawn.enemies` |
-
-Spawns are registered by each factory: `EnemyFactory.registerEnemySpawns()` and `NPCFactory.registerNpcSpawns()`. The map loader tests use a real enemy name.
+3. Add a `create...` method on `EnemyFactory`. Start from the right base builder, then add the common parts, the attack components, the animator and the AI tasks (see How an Enemy Is Built).
+4. Add an animation controller component and the sprite atlas for the enemy.
+5. Register its spawn name in `EnemyFactory.registerEnemySpawns()` so maps and the `spawn` command can create it.
+6. Add tests: a case in `EnemyFactoryTest`, the config loading and design rules tests, and an animation controller test.
 
 ## Known gaps
 
-- **Every platformer enemy has the base's melee task.** `createBasePlatformerNPC` adds a `MeleeAttackTask` with a reach of 1 to every enemy built from it. The Skeleton relies on that task alone, so it only starts a swing within 1 unit even though its `melee.range` is 2. The Minotaur, Cyclops and Zeus add a second melee task with their real range. The Ranged Skeleton and the Centaur carry the task with no `MeleeAttackComponent`, so it does nothing except hold priority when the player is within 1 unit.
+- **Every platformer enemy has the base's melee task.** `createBasePlatformerEnemy` adds a `MeleeAttackTask` with a reach of 1 to every enemy built from it. The Skeleton relies on that task alone, so it only starts a swing within 1 unit even though its `melee.range` is 2. The Minotaur, Cyclops and Zeus add a second melee task with their real range. The Ranged Skeleton and the Centaur carry the task with no `MeleeAttackComponent`, so it does nothing except hold priority when the player is within 1 unit.
 - **Harpies ignore hazards.** See Hazards above.
-- **Medusa's petrify does not use `PetrifyEffectComponent`.** The component is designed to sit on the gaze projectile and petrify whatever that projectile hits. The `GAZE` projectile type it was written for was removed, so Medusa fires a normal arrow-type projectile and the factory applies the speed effect itself. Both routes trigger the same `"applySpeedEffect"` event, so the player sees no difference. To use the component, attach it to Medusa's projectile and remove the listener from `createMedusa`.
 
 # Entity animations
 
 Entity animations are handled using an `AnimationController` which directly extends from a `Component`. As of now there are the following `AnimationController` classes:
 
-* [SkeletonAnimationController](SkeletonAnimationController)
+* [[SkeletonAnimationController](https://claude.ai/chat/SkeletonAnimationController)](SkeletonAnimationController)
 * `SkeletonWeaponAnimationController`
 * `MinotaurAnimationController`
 * `CentaurAnimationController`
@@ -233,25 +330,29 @@ Entity animations are handled using an `AnimationController` which directly exte
 * `CerberusAnimationController`
 * `ZeusAnimationController`
 * `HarpyAnimationController`
-* `GhostAnimationController`
+
+Animation Controllers UML Class Diagram:
+<p align="center">
+<img src="https://raw.githubusercontent.com/UQcsse3200/2026-studio-1/main/assets/wiki/Enemies/EnemyAnimationsUML.png" width="800">
+</p>
 
 # Entity Attack Types and Effects
 
 Enemies attack through attack components, each of which directly extends from a `Component`, and can carry an attachable special effect handled by `OnHitEffectComponent`. The attack classes and the effect component are:
 
-* [Melee-Attacks](https://github.com/UQcsse3200/2026-studio-1/wiki/Melee-Attacks)
-* [Range-Attack](https://github.com/UQcsse3200/2026-studio-1/wiki/Range-Attack)
-* [Lightning-Attack](https://github.com/UQcsse3200/2026-studio-1/wiki/Lightning-Attack)
-* [On-Hit-Effect-Component](https://github.com/UQcsse3200/2026-studio-1/wiki/On-Hit-Effect-Component)
-* [Charge-Action](https://github.com/UQcsse3200/2026-studio-1/wiki/Charge-Component-and-Task)
-* [Enemy-Attack-System](https://github.com/UQcsse3200/2026-studio-1/wiki/Enemy-Attack-System) (how all the attack components fit together)
-* [Enemy-AI-Tasks](https://github.com/UQcsse3200/2026-studio-1/wiki/Enemy-AI-Tasks) (how an enemy chooses what to do)
+* [[Melee-Attacks](https://github.com/UQcsse3200/2026-studio-1/wiki/Melee-Attacks)](https://github.com/UQcsse3200/2026-studio-1/wiki/Melee-Attacks)
+* [[Range-Attack](https://github.com/UQcsse3200/2026-studio-1/wiki/Range-Attack)](https://github.com/UQcsse3200/2026-studio-1/wiki/Range-Attack)
+* [[Lightning-Attack](https://github.com/UQcsse3200/2026-studio-1/wiki/Lightning-Attack)](https://github.com/UQcsse3200/2026-studio-1/wiki/Lightning-Attack)
+* [[On-Hit-Effect-Component](https://github.com/UQcsse3200/2026-studio-1/wiki/On-Hit-Effect-Component)](https://github.com/UQcsse3200/2026-studio-1/wiki/On-Hit-Effect-Component)
+* [[Charge-Action](https://github.com/UQcsse3200/2026-studio-1/wiki/Charge-Component-and-Task)](https://github.com/UQcsse3200/2026-studio-1/wiki/Charge-Component-and-Task)
+* [[Enemy-Attack-System](https://github.com/UQcsse3200/2026-studio-1/wiki/Enemy-Attack-System)](https://github.com/UQcsse3200/2026-studio-1/wiki/Enemy-Attack-System) (how all the attack components fit together)
+* [[Enemy-AI-Tasks](https://github.com/UQcsse3200/2026-studio-1/wiki/Enemy-AI-Tasks)](https://github.com/UQcsse3200/2026-studio-1/wiki/Enemy-AI-Tasks) (how an enemy chooses what to do)
 
 The following are the special Effect classes that add additional damage to the attacks above:
 
-* [Status-Effects](https://github.com/UQcsse3200/2026-studio-1/wiki/Status-Effects)
+* [[Status-Effects](https://github.com/UQcsse3200/2026-studio-1/wiki/Status-Effects)](https://github.com/UQcsse3200/2026-studio-1/wiki/Status-Effects)
 
-The [MeleeAttackTask](Melee-Attack-Task) creates an AI task to detect when the enemy is within the reasonable range to attack its target.
+The [[MeleeAttackTask](https://claude.ai/chat/Melee-Attack-Task)](Melee-Attack-Task) creates an AI task to detect when the enemy is within the reasonable range to attack its target.
 
 # Enemy Inventories and Deaths
 Enemies are given an `InventoryComponent` to store the items and amount of gold that they will drop on their death. On their deaths, any weapons, consumables, or currency in the enemy's inventory will be dropped for the player to be able to pick up.
