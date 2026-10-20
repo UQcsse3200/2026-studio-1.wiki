@@ -10,22 +10,14 @@ This is largely thanks to the <em>PlatformWanderTask</em>, which extends off Wan
 Using dual raycasts downwards, the ground can be detected by the entity using the task and reset its wandering starting point from the ground instead of the air. It also waits to be grounded before attempting to move, and attempts to stay on the ground while it's on a platform.
 The Platform Wander Task, and by extension the platformer base enemy, are built around the use of the Physics Engine's gravity, and therefore will have unintended effects in environments without it.</p>
 <h4>UML Diagrams:</h4>
-<p>AI Task UML Class Diagram:</p>
-&lt;p align="center"&gt;
-&lt;img src="https://raw.githubusercontent.com/UQcsse3200/2026-studio-1/main/assets/wiki/Enemies/AITaskUMLDiagram.png" width="800"&gt;
-&lt;/p&gt;
-Task Component UML Class Diagram:
-&lt;p align="center"&gt;
-&lt;img src="https://raw.githubusercontent.com/UQcsse3200/2026-studio-1/main/assets/wiki/Enemies/ComponentTaskUMLDiagram.png" width="800"&gt;
-&lt;/p&gt;
-Enemy Factory and Configs UML Class Diagram:
-&lt;p align="center"&gt;
-&lt;img src="https://raw.githubusercontent.com/UQcsse3200/2026-studio-1/main/assets/wiki/Enemies/NPCFactoryAndConfigsUMLDiagram.png" width="800"&gt;
-&lt;/p&gt;
-Attack Components UML Class Diagram:
-&lt;p align="center"&gt;
-&lt;img src="https://raw.githubusercontent.com/UQcsse3200/2026-studio-1/main/assets/wiki/Enemies/AttackUML.png" width="800"&gt;
-&lt;/p&gt;
+<p>AI Task UML Class Diagram:
+<a href="https://raw.githubusercontent.com/UQcsse3200/2026-studio-1/main/assets/wiki/Enemies/AITaskUMLDiagram.png">AI task class diagram</a></p>
+<p>Task Component UML Class Diagram:
+<a href="https://raw.githubusercontent.com/UQcsse3200/2026-studio-1/main/assets/wiki/Enemies/ComponentTaskUMLDiagram.png">Task and component class diagram</a></p>
+<p>Enemy Factory and Configs UML Class Diagram:
+<a href="https://raw.githubusercontent.com/UQcsse3200/2026-studio-1/main/assets/wiki/Enemies/NPCFactoryAndConfigsUMLDiagram.png">Enemy factory and configs class diagram</a></p>
+<p>Attack Components UML Class Diagram:
+<a href="https://raw.githubusercontent.com/UQcsse3200/2026-studio-1/main/assets/wiki/Enemies/AttackUML.png">Attack components class diagram</a></p>
 <h4>Tests:</h4>
 <p>JUnit tests have mock components and services to ensure that gravity has an effect on the NPC and is working as intended.
 JUnit also tests PlatformWanderTask for the wanderStart event is still sent just as if it were its superclass.
@@ -119,22 +111,30 @@ Using dual raycasts downwards, the ground can be detected by the entity using th
 The Platform Wander Task, and by extension the platformer base enemy, are built around the use of the Physics Engine's gravity, and therefore will have unintended effects in environments without it.
 
 #### UML Diagrams:
+An overall enemies UML class diagram:
+
+<img width="11841" height="5964" alt="Full Enemies Overview" src="https://github.com/user-attachments/assets/1e05b6ba-cec8-4e1a-8a4f-a179f467e7af" />
+
+Where each section is then split into the following:
+
 AI Task UML Class Diagram:
-<p align="center">
-<img src="https://raw.githubusercontent.com/UQcsse3200/2026-studio-1/main/assets/wiki/Enemies/AITaskUMLDiagram.png" width="800">
-</p>
+
+![[AI task class diagram](https://raw.githubusercontent.com/UQcsse3200/2026-studio-1/main/assets/wiki/Enemies/AITaskUMLDiagram.png)](https://raw.githubusercontent.com/UQcsse3200/2026-studio-1/main/assets/wiki/Enemies/AITaskUMLDiagram.png)
+
 Task Component UML Class Diagram:
-<p align="center">
-<img src="https://raw.githubusercontent.com/UQcsse3200/2026-studio-1/main/assets/wiki/Enemies/ComponentTaskUMLDiagram.png" width="800">
-</p>
+
+<img width="3353" height="2029" alt="ComponentTaskUMLDiagram" src="https://github.com/user-attachments/assets/c4b8863c-6681-488c-911c-42c14c656087" />
+
+
 Enemy Factory and Configs UML Class Diagram:
-<p align="center">
-<img src="https://raw.githubusercontent.com/UQcsse3200/2026-studio-1/main/assets/wiki/Enemies/NPCFactoryAndConfigsUMLDiagram.png" width="800">
-</p>
+
+<img width="2188" height="5618" alt="NPCFactoryAndConfigsUMLDiagram" src="https://github.com/user-attachments/assets/028792e0-c050-4d1e-b1b9-78ccfd9c7904" />
+
+
 Attack Components UML Class Diagram:
-<p align="center">
-<img src="https://raw.githubusercontent.com/UQcsse3200/2026-studio-1/main/assets/wiki/Enemies/AttackUML.png" width="800">
-</p>
+
+<img width="5081" height="3241" alt="AttackUML" src="https://github.com/user-attachments/assets/1109839a-9235-47c8-b34d-afb405ed86f7" />
+
 
 #### Tests:
 JUnit tests have mock components and services to ensure that gravity has an effect on the NPC and is working as intended.
@@ -243,7 +243,6 @@ Flying enemies. They are built from the flying base, which adds a `FlightCompone
 - Harpy: Melee (`MeleeAttackComponent`, range 1.5, cooldown 4 s) with a generated tier 1 sword.
 - Ranged Harpy: Ranged (`RangedAttackComponent`, range 8, cooldown 5 s) with a generated tier 1 bow. Its shots are aimed, so they travel up or down towards the target.
 
-
 # How an Enemy Is Built
 
 `EnemyFactory` has three private base builders. Each public `create...` method starts from one of them. (`NPCFactory` now builds friendly NPCs only: the shop keeper, wizard, philosopher and satyr.)
@@ -332,9 +331,8 @@ Entity animations are handled using an `AnimationController` which directly exte
 * `HarpyAnimationController`
 
 Animation Controllers UML Class Diagram:
-<p align="center">
-<img src="https://raw.githubusercontent.com/UQcsse3200/2026-studio-1/main/assets/wiki/Enemies/EnemyAnimationsUML.png" width="800">
-</p>
+
+<img width="5001" height="2630" alt="Enemy Animation Controllers UML Diagram" src="https://github.com/user-attachments/assets/27d5d960-41ca-471d-b618-8971011eccd9" />
 
 # Entity Attack Types and Effects
 
