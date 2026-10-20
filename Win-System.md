@@ -19,23 +19,7 @@ Making "kill every mini boss" a second route to the ending would make the final 
 
 # What happens when Zeus dies
 
-```
-Zeus (Level 3) dies
-   |  BossDefeatedWinComponent hears his "death" event and announces "finalBossDefeated"
-   |  on a listener entity owned by the LevelGameArea
-   v
-LevelGameArea.isFinalBossDefeated() becomes true
-   v
-MainGameScreen, each frame: WinCountdown.update(defeated, frame time)
-   |  waits 2.5 seconds so the death is seen
-   v
-WinEvaluator.evaluateNow(true)
-   |  reads EnemyRegistry (kills), QuestLedger (quests), TortoiseLedger (tortoises)
-   v
-WinResult (tier, counts, what is missing)
-   v
-WinScreenDisplay.showWinScreen(result)
-```
+![Win system sequence diagram](https://raw.githubusercontent.com/UQcsse3200/2026-studio-1/main/assets/wiki/Enemies/WinSequence.png)
 
 The announcement goes to an entity owned by the area, not to the boss and not to the player. The boss is disposed the moment it dies, and reviving the player creates a new player entity, so neither outlives the moment reliably.
 
