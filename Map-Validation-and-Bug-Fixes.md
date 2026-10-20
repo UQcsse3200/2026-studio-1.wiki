@@ -1,5 +1,3 @@
-# Map Validation and Bug Fixes
-
 ## Overview
 
 The map validation system detects structural and gameplay issues before they reach manual playtesting. It validates all shipped maps, including Level 1, Level 2, Level 3, and secret rooms.
