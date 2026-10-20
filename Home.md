@@ -35,7 +35,6 @@ You can use the navigation bar on the right to find the page you're looking for.
   * [Level 2: Climb Mount Olympus](Maps-Level-2)
   * [Level 3: Zeus's Palace](Maps-Level-3)
   * [Map Debugging Commands](Map-Debugging-Commands)
-  * [[Map Validation and Bug Fixes]]
 
 
 * [Inventory](Inventory)
