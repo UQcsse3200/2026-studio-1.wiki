@@ -119,10 +119,17 @@ The `win` package now has 139 test methods in 11 classes (it had fewer at the en
 
 # UML
 
-Class diagram of the `win` package.
+## Class diagram
+
+Class diagram of the `win` package: `WinEvaluator`, `WinResult`, `WinTier`, `WinCountdown`, `BossRoster`, `BossDefeatedWinComponent` and the two ledgers.
 
 ![Win system class diagram](https://raw.githubusercontent.com/UQcsse3200/2026-studio-1/main/assets/wiki/Enemies/WinSystem.png)
 
+## Sequence diagram
+
+What happens from the moment Zeus dies to the win screen showing. Zeus announces `finalBossDefeated` once, `LevelGameArea` remembers it, `MainGameScreen` waits for `WinCountdown` (2.5 seconds), then `WinEvaluator.evaluateNow(true)` reads the enemy registry, the quest ledger and the tortoise ledger and returns a `WinResult` for `WinScreenDisplay`.
+
+![Win system sequence diagram](https://raw.githubusercontent.com/UQcsse3200/2026-studio-1/main/assets/wiki/Enemies/WinSequence.png)
 ---
 
 # Win System: Testing Plan
