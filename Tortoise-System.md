@@ -94,6 +94,20 @@ Bug #347 (a tortoise found without saving could never be found again) is why loa
 | `TortoiseComponent` | component | marks the tortoise found when the player touches it |
 | `TortoiseRegistry` | static state | which ids have been found |
 
+# UML
+
+## Class diagram
+
+Class diagram of `com.csse3200.game.perks.tortoises`: the planner and plan, the carrier assigner, the factory, the registry, and the drop and pickup components.
+
+![Tortoise system class diagram](https://raw.githubusercontent.com/UQcsse3200/2026-studio-1/main/assets/wiki/Enemies/TortoiseClassDiagram.png)
+
+## Sequence diagram
+
+How a tortoise gets from the plan to being found. At the start of a new game `TortoisePlanner.newGame` rolls the total and stores the plan in `TortoisePlan`. When a map is built, `LevelGameArea` asks `TortoiseCarrierAssigner.assign` for carriers, which reads the count for that map and adds a `TortoiseDropComponent` to easy enemies. Any tortoise with no carrier is handed back and placed on the ground. When a carrier dies, the drop component spawns the tortoise at its feet, and when the player touches it, `TortoiseComponent` marks it found.
+
+![Tortoise planner and random spawn sequence diagram](https://raw.githubusercontent.com/UQcsse3200/2026-studio-1/main/assets/wiki/Enemies/TortoiseSequence.png)
+
 # Tuning
 
 | To change | Edit |
