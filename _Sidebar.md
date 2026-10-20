@@ -83,6 +83,7 @@
   * [Maps Migration Guide](Maps-Migration-Guide)
   * [Level 1: Out of the Underworld](Maps-Level-1)
   * [Level 2: Climb Mount Olympus](Maps-Level-2)
+  * [Level 3: Zeus's Palace](Maps-Level-3)
   * [Platform](Platform)
   * [Progression Mini-Map](Progression-Mini-Map)
 
